@@ -23,6 +23,10 @@ cells/
 # ---- Derived / regenerable analysis dumps ----
 ensemble_lp_*.json
 
+# ---- Markdown docs (ignore all except README.md) ----
+*.md
+!README.md
+
 # ---- Experiment results (large JSON) ----
 results_*.pt
 
