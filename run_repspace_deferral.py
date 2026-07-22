@@ -28,14 +28,20 @@ from __future__ import annotations
 import argparse, json, os, glob
 import numpy as np
 
+# ---- THE PROTOCOL (screen.py) --------------------------------------------
+# Every cell is scored by literally the same code path, so verdicts are
+# comparable across cells. These are imported, never re-implemented here —
+# see the frozen-file note at the top of screen.py.
+from screen import (aurc, stc, compose_aurc_fixed, aurc_gap_bootstrap,
+                    verdict_from_ci)
+
 # ---- rsuq.extract utilities (optional; needed for --model mode) -----------
-# These are imported here so the script can call collect_states,
-# logits_from_states, and embedding_matrix directly. The import is guarded
-# so the script remains runnable standalone if the rsuq package is absent
-# (the cached-.pt path doesn't need any of these).
+# These are imported here so the script can call collect_states and
+# logits_from_states directly. The import is guarded so the script remains
+# runnable standalone if the rsuq package is absent (the cached-.pt path
+# doesn't need any of these).
 try:
-    from rsuq.extract import (collect_states, logits_from_states,
-                               embedding_matrix, chunk_texts, StateCache)
+    from rsuq.extract import collect_states, logits_from_states, chunk_texts
     _HAS_EXTRACT = True
 except Exception:
     _HAS_EXTRACT = False
@@ -133,7 +139,14 @@ def build_repspace_frame(H_all: np.ndarray, K: int, seed: int):
 
 
 def mass_geometric(H, frame, tau=1.0):
-    d = np.linalg.norm(H[:, None, :] - frame["centroids"][None], axis=-1)
+    """Softmin-over-distance mass assignment: m_k ∝ exp(-(d_k - min_j d_j)/tau).
+
+    Distances via cdist rather than an (N, K, d) broadcast — the broadcast
+    form allocates N*K*d floats, which is ~86 GB at N=13k, K=200, d=4096 and
+    OOMs on any real cache. cdist is O(N*K) memory and numerically identical.
+    """
+    from scipy.spatial.distance import cdist
+    d = cdist(H, frame["centroids"])
     e = np.exp(-(d - d.min(-1, keepdims=True)) / tau)
     return e / e.sum(-1, keepdims=True)
 
@@ -166,25 +179,6 @@ def train_mass_head(H_tr, frame, mode, y_tr=None, seed=0):
     return f
 
 
-# ----------------------------------------------------------------- deferral screen
-def aurc(unc, err, n=50):
-    """Risk-coverage AUC, vectorized: all n prefix-means via a single
-    cumsum + gather, instead of a Python list comprehension. Equivalent
-    to the old implementation up to float ordering."""
-    e = np.asarray(err)[np.argsort(unc)]
-    m = len(e)
-    cs = np.concatenate(([0.0], np.cumsum(e)))           # (m+1,)
-    ks = np.maximum(1, (np.linspace(1, n, n) * m / n).astype(int))
-    risks = cs[ks] / ks                                   # (n,)
-    covs = np.linspace(1/n, 1, n)
-    return float(np.trapezoid(risks, covs))
-
-
-def stc(W, err):
-    from scipy.stats import pointbiserialr
-    return float(pointbiserialr(err, (W > np.median(W)).astype(float))[0])
-
-
 # ---- FIX 5: shape/label sanity asserts (call at top of run_cell) ---------
 def assert_cell_ok(h_pos, h_neg, y, lp_pos=None, lp_neg=None):
     assert h_pos.shape == h_neg.shape, "pos/neg must be paired, equal shape"
@@ -194,68 +188,6 @@ def assert_cell_ok(h_pos, h_neg, y, lp_pos=None, lp_neg=None):
     assert (y[:N] == 0).all() and (y[N:] == 1).all(), "label/order mismatch"
     if lp_pos is not None:
         assert len(lp_pos) == N and len(lp_neg) == N, "logprob foil misaligned"
-
-
-# ---- FIX 4: compute geometric once; real arms are 3 not 4 ----------------
-def arms_for_cell():
-    """The distinct measurements. geometric does NOT depend on head mode."""
-    return ["geometric", "trained_supervised", "trained_unsupervised"]
-
-
-# ---- FIX 1 + FIX 2: single split, train-only standardization -------------
-def compose_aurc_fixed(sigs_tr, y_tr, sigs_te, y_te):
-    """Fit composite on the TRAIN signals/labels, score AURC on TEST.
-    sigs_tr / sigs_te: list of 1-D arrays already restricted to that split.
-    Returns (aurc_on_test, unc_on_test) so callers can run the bootstrap on
-    already-fit scores. Returns (None, None) if train is single-class.
-    """
-    if len(set(y_tr.tolist())) < 2:
-        return None, None
-    from sklearn.linear_model import LogisticRegression
-    Xtr = np.column_stack(sigs_tr)
-    Xte = np.column_stack(sigs_te)
-    mu, sd = Xtr.mean(0), Xtr.std(0) + 1e-8      # FIX 2: train-only stats
-    Xtr = (Xtr - mu) / sd
-    Xte = (Xte - mu) / sd
-    lr = LogisticRegression(max_iter=500).fit(Xtr, y_tr)
-    unc = lr.predict_proba(Xte)[:, 1]
-    return aurc(unc, y_te), unc
-
-
-# ---- FIX 3: bootstrap CI on the paired AURC gap, not a sign count --------
-def aurc_gap_bootstrap(unc_conf_te, unc_confW_te, y_te, B=2000, seed=0):
-    """Paired item-bootstrap of  AURC(conf) - AURC(conf+W)  on the test set,
-    using *already-fit* per-item uncertainty scores. Positive gap = W reduces
-    AURC (helps).
-
-    Design note: we deliberately do NOT refit the logistic inside each
-    bootstrap iteration. Refitting on resampled data would (i) be O(B) more
-    expensive and (ii) change the estimand — we want the uncertainty about
-    *this* fitted composite's test-set gap, not the gap of a refit procedure.
-    Bootstrap of the sorted-prefix AUC of fixed scores is the standard
-    non-parametric CI for a fixed ranking.
-    """
-    rng = np.random.default_rng(seed)
-    y_te = np.asarray(y_te)
-    n = len(y_te)
-    gaps = np.empty(B)
-    for b in range(B):
-        idx = rng.integers(0, n, n)
-        a_conf  = aurc(unc_conf_te[idx],  y_te[idx])
-        a_confW = aurc(unc_confW_te[idx], y_te[idx])
-        gaps[b] = a_conf - a_confW
-    lo, hi = np.nanpercentile(gaps, [2.5, 97.5])
-    return float(np.nanmean(gaps)), float(lo), float(hi)
-
-
-def verdict_from_ci(gap_mean, lo, hi, noise_floor=0.02):
-    """Honest verdict: helps only if CI excludes 0 AND beats the deferral
-    paper's own seed-noise floor (~0.02 AURC)."""
-    if lo > 0 and gap_mean > noise_floor:
-        return "HELPS (CI>0 and > noise floor)"
-    if lo > 0:
-        return "SIGNIFICANT-BUT-TINY (CI>0 but < noise floor)"
-    return "NULL (CI includes 0)"
 
 
 # ----------------------------------------------------------------- per-cell run

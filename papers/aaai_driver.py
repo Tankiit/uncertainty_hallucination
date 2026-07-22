@@ -26,8 +26,6 @@ Run order (each step gates the next):
 """
 
 from __future__ import annotations
-import torch
-import numpy as np
 
 # from rsuq.core.frame import FixedFrame, ContextFrame
 # from rsuq.core.senses import (pool_last4, detect_polysemous, build_senses,

@@ -1,0 +1,64 @@
+{
+  "routing_diagnostics": {
+    "n_total": 1600,
+    "n_in_P": 330,
+    "frac_in_P": 0.20625,
+    "frac_P_routed": 0.7878787878787878,
+    "mean_dW_when_routed": 0.0001827329397201538,
+    "max_dW_when_routed": 0.006640255451202393,
+    "mean_dW_all": 0.002140054292976856,
+    "mean_size_fixed": 50.54875,
+    "mean_size_ctx_when_routed": 25.51153846153846,
+    "likely_cause": "ROUTING FIRES BUT W BARELY MOVES: clusters too large/similar-sized (K=200). Fix: smaller K."
+  },
+  "P": {
+    "n": 330,
+    "EC_auroc_delta_ctx_minus_fixed": {
+      "delta": 0.007494786235662243,
+      "ci": [
+        0.0004154894101671497,
+        0.017985362653526935
+      ],
+      "significant": true
+    },
+    "ED_screen_fixed": {
+      "STC": 0.16145842093015667,
+      "rho_conf": -0.4797493100697682,
+      "partial_W_err_given_conf": 0.07839840939682526
+    },
+    "ED_screen_ctx": {
+      "STC": 0.16145842093015667,
+      "rho_conf": -0.4956425682683867,
+      "partial_W_err_given_conf": 0.08918256590115117
+    }
+  },
+  "M": {
+    "n": 1270,
+    "EC_auroc_delta_ctx_minus_fixed": {
+      "delta": -0.015163130136146175,
+      "ci": [
+        -0.02330528015166459,
+        -0.008099280728376476
+      ],
+      "significant": false
+    },
+    "ED_screen_fixed": {
+      "STC": -0.06074412167109429,
+      "rho_conf": -0.07000597932755061,
+      "partial_W_err_given_conf": 0.0379068580825086
+    },
+    "ED_screen_ctx": {
+      "STC": -0.06394118070641505,
+      "rho_conf": -0.061230321241027716,
+      "partial_W_err_given_conf": 0.01049007610161469
+    }
+  },
+  "surgical_claim": "PASS",
+  "meta": {
+    "model": "gpt2",
+    "dataset": "halueval",
+    "n_rows": 1600,
+    "span_mode": "first",
+    "n_stratum_P_tokens": 100
+  }
+}

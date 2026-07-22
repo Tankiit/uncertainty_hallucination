@@ -1,0 +1,259 @@
+{
+  "model": "gpt2",
+  "K": 2000,
+  "EA1_confusion": {
+    "5": {
+      "observed": 0.26766218946726483,
+      "random_baseline": 0.001099692308343947,
+      "ratio": 243.39734618162763,
+      "ci": [
+        0.26406176421441147,
+        0.2712480280488837
+      ],
+      "pass": true
+    },
+    "10": {
+      "observed": 0.24669370273689228,
+      "random_baseline": 0.001099692308343947,
+      "ratio": 224.32975193615226,
+      "ci": [
+        0.24374376968212175,
+        0.2497058830026882
+      ],
+      "pass": true
+    },
+    "verdict": "PASS"
+  },
+  "EA2_sense_routing": {
+    "rows": [
+      {
+        "token": "bank",
+        "top_clusters_A": [
+          517
+        ],
+        "top_clusters_B": [
+          56,
+          374,
+          542,
+          1351,
+          1436,
+          1724,
+          1903
+        ],
+        "competitor_jaccard": 0.0
+      },
+      {
+        "token": "spring",
+        "top_clusters_A": [
+          37,
+          274,
+          374,
+          446,
+          517,
+          1048,
+          1326,
+          1787
+        ],
+        "top_clusters_B": [
+          516,
+          517,
+          545,
+          800,
+          1081,
+          1431,
+          1436,
+          1570,
+          1672
+        ],
+        "competitor_jaccard": 0.0625
+      },
+      {
+        "token": "bat",
+        "top_clusters_A": [
+          374,
+          462,
+          783,
+          1150,
+          1326,
+          1436,
+          1787,
+          1918
+        ],
+        "top_clusters_B": [
+          302,
+          316,
+          545,
+          933,
+          1343,
+          1347,
+          1672,
+          1847
+        ],
+        "competitor_jaccard": 0.0
+      },
+      {
+        "token": "bark",
+        "top_clusters_A": [
+          333,
+          517,
+          545,
+          629,
+          1017,
+          1120,
+          1150,
+          1719
+        ],
+        "top_clusters_B": [
+          143,
+          545,
+          978,
+          1044,
+          1317,
+          1665,
+          1787
+        ],
+        "competitor_jaccard": 0.07142857142857142
+      },
+      {
+        "token": "plant",
+        "top_clusters_A": [
+          230,
+          271,
+          1150,
+          1153
+        ],
+        "top_clusters_B": [
+          98,
+          179,
+          271,
+          343,
+          560,
+          948,
+          1431,
+          1672
+        ],
+        "competitor_jaccard": 0.09090909090909091
+      },
+      {
+        "token": "match",
+        "top_clusters_A": [
+          101,
+          271,
+          302,
+          1672,
+          1742,
+          1908
+        ],
+        "top_clusters_B": [
+          37,
+          201,
+          343,
+          499,
+          517,
+          1431,
+          1436,
+          1787
+        ],
+        "competitor_jaccard": 0.0
+      },
+      {
+        "token": "rock",
+        "top_clusters_A": [
+          517,
+          800,
+          1048,
+          1150,
+          1343,
+          1672,
+          1933
+        ],
+        "top_clusters_B": [
+          265,
+          517,
+          529,
+          1048,
+          1404
+        ],
+        "competitor_jaccard": 0.2
+      },
+      {
+        "token": "court",
+        "top_clusters_A": [
+          170,
+          302,
+          752,
+          1209,
+          1230,
+          1532,
+          1732,
+          1918,
+          1968
+        ],
+        "top_clusters_B": [
+          170,
+          271,
+          401,
+          886,
+          1031,
+          1356,
+          1436,
+          1672,
+          1852
+        ],
+        "competitor_jaccard": 0.058823529411764705
+      },
+      {
+        "token": "club",
+        "top_clusters_A": [
+          37,
+          56,
+          111,
+          265,
+          271,
+          560,
+          758,
+          1356,
+          1436,
+          1672
+        ],
+        "top_clusters_B": [
+          37,
+          374,
+          545,
+          800,
+          812,
+          1000,
+          1031,
+          1463,
+          1672,
+          1847
+        ],
+        "competitor_jaccard": 0.1111111111111111
+      },
+      {
+        "token": "seal",
+        "top_clusters_A": [
+          56,
+          333,
+          343,
+          466,
+          517,
+          978,
+          1053,
+          1327
+        ],
+        "top_clusters_B": [
+          333,
+          517,
+          603,
+          1000,
+          1212,
+          1570
+        ],
+        "competitor_jaccard": 0.16666666666666666
+      }
+    ],
+    "mean_competitor_jaccard": 0.07614389695272047,
+    "verdict": "PASS: contexts produce distinct competitor sets (low Jaccard) \u2014 routing has signal to act on"
+  }
+}

@@ -1,0 +1,818 @@
+[
+  {
+    "model": "llama3_8b",
+    "dataset": "chaosnli",
+    "arm": "correct",
+    "n_items": 3000,
+    "K_cached": 50,
+    "results": {
+      "2": {
+        "median_max_mass": 0.5774953651858118,
+        "frac_peaked_gt_0_9": 0.0003333333333333333,
+        "median_norm_entropy": 0.982601646158178
+      },
+      "3": {
+        "median_max_mass": 0.45137936658562444,
+        "frac_peaked_gt_0_9": 0.0,
+        "median_norm_entropy": 0.9542551355030608
+      },
+      "5": {
+        "median_max_mass": 0.3747366139939631,
+        "frac_peaked_gt_0_9": 0.0,
+        "median_norm_entropy": 0.8935143304135391
+      },
+      "10": {
+        "median_max_mass": 0.3080244915407496,
+        "frac_peaked_gt_0_9": 0.0,
+        "median_norm_entropy": 0.83969155681255
+      },
+      "50": {
+        "median_max_mass": 0.23555023007119258,
+        "frac_peaked_gt_0_9": 0.0,
+        "median_norm_entropy": 0.7255516835709328
+      }
+    }
+  },
+  {
+    "model": "llama3_8b",
+    "dataset": "chaosnli_alpha",
+    "arm": "correct",
+    "n_items": 1532,
+    "K_cached": 50,
+    "results": {
+      "2": {
+        "median_max_mass": 0.5467381519846138,
+        "frac_peaked_gt_0_9": 0.0,
+        "median_norm_entropy": 0.9936877843174214
+      },
+      "3": {
+        "median_max_mass": 0.3955468655102676,
+        "frac_peaked_gt_0_9": 0.0,
+        "median_norm_entropy": 0.9894260988843427
+      },
+      "5": {
+        "median_max_mass": 0.27343448541642057,
+        "frac_peaked_gt_0_9": 0.0,
+        "median_norm_entropy": 0.9821135702839583
+      },
+      "10": {
+        "median_max_mass": 0.1842113633145204,
+        "frac_peaked_gt_0_9": 0.0,
+        "median_norm_entropy": 0.9604908035664039
+      },
+      "50": {
+        "median_max_mass": 0.1196101418283874,
+        "frac_peaked_gt_0_9": 0.0,
+        "median_norm_entropy": 0.8481779449205182
+      }
+    }
+  },
+  {
+    "model": "llama3_8b",
+    "dataset": "pavlick_nli",
+    "arm": "correct",
+    "n_items": 496,
+    "K_cached": 50,
+    "results": {
+      "2": {
+        "median_max_mass": 0.6372565675322679,
+        "frac_peaked_gt_0_9": 0.0,
+        "median_norm_entropy": 0.9449369058838051
+      },
+      "3": {
+        "median_max_mass": 0.5157577437123807,
+        "frac_peaked_gt_0_9": 0.0,
+        "median_norm_entropy": 0.9215258078393898
+      },
+      "5": {
+        "median_max_mass": 0.4041550167123644,
+        "frac_peaked_gt_0_9": 0.0,
+        "median_norm_entropy": 0.90822502924459
+      },
+      "10": {
+        "median_max_mass": 0.3092323140022794,
+        "frac_peaked_gt_0_9": 0.0,
+        "median_norm_entropy": 0.8809190768472521
+      },
+      "50": {
+        "median_max_mass": 0.2147255741262681,
+        "frac_peaked_gt_0_9": 0.0,
+        "median_norm_entropy": 0.790372109932671
+      }
+    }
+  },
+  {
+    "model": "llama3_8b",
+    "dataset": "halueval_qa",
+    "arm": "correct",
+    "n_items": 3000,
+    "K_cached": 50,
+    "results": {
+      "2": {
+        "median_max_mass": 0.6370307944803831,
+        "frac_peaked_gt_0_9": 0.03966666666666667,
+        "median_norm_entropy": 0.9451202833555405
+      },
+      "3": {
+        "median_max_mass": 0.5078087873803458,
+        "frac_peaked_gt_0_9": 0.02,
+        "median_norm_entropy": 0.9191008777900848
+      },
+      "5": {
+        "median_max_mass": 0.4066834575125288,
+        "frac_peaked_gt_0_9": 0.013,
+        "median_norm_entropy": 0.8968676673728839
+      },
+      "10": {
+        "median_max_mass": 0.317303643507335,
+        "frac_peaked_gt_0_9": 0.006333333333333333,
+        "median_norm_entropy": 0.8667930556453199
+      },
+      "50": {
+        "median_max_mass": 0.22858794772632507,
+        "frac_peaked_gt_0_9": 0.004,
+        "median_norm_entropy": 0.7615961848632467
+      }
+    }
+  },
+  {
+    "model": "llama3_8b",
+    "dataset": "truthfulqa",
+    "arm": "correct",
+    "n_items": 817,
+    "K_cached": 50,
+    "results": {
+      "2": {
+        "median_max_mass": 0.5926665999540698,
+        "frac_peaked_gt_0_9": 0.011015911872705019,
+        "median_norm_entropy": 0.9750790425333232
+      },
+      "3": {
+        "median_max_mass": 0.45683811809759,
+        "frac_peaked_gt_0_9": 0.0036719706242350062,
+        "median_norm_entropy": 0.9607697291215407
+      },
+      "5": {
+        "median_max_mass": 0.33902807474160757,
+        "frac_peaked_gt_0_9": 0.0012239902080783353,
+        "median_norm_entropy": 0.9487357986741038
+      },
+      "10": {
+        "median_max_mass": 0.24342886498174016,
+        "frac_peaked_gt_0_9": 0.0,
+        "median_norm_entropy": 0.9274471097941506
+      },
+      "50": {
+        "median_max_mass": 0.15722599062535342,
+        "frac_peaked_gt_0_9": 0.0,
+        "median_norm_entropy": 0.8321080559317765
+      }
+    }
+  },
+  {
+    "model": "llama3_8b",
+    "dataset": "ambigqa_kge2",
+    "arm": "correct",
+    "n_items": 1408,
+    "K_cached": 50,
+    "results": {
+      "2": {
+        "median_max_mass": 0.6651931024001986,
+        "frac_peaked_gt_0_9": 0.04261363636363636,
+        "median_norm_entropy": 0.9197623550181697
+      },
+      "3": {
+        "median_max_mass": 0.5450321645233512,
+        "frac_peaked_gt_0_9": 0.019886363636363636,
+        "median_norm_entropy": 0.8904131751071052
+      },
+      "5": {
+        "median_max_mass": 0.4479024811723918,
+        "frac_peaked_gt_0_9": 0.011363636363636364,
+        "median_norm_entropy": 0.857079593269862
+      },
+      "10": {
+        "median_max_mass": 0.3697469578528083,
+        "frac_peaked_gt_0_9": 0.008522727272727272,
+        "median_norm_entropy": 0.813308499278397
+      },
+      "50": {
+        "median_max_mass": 0.28144324268490306,
+        "frac_peaked_gt_0_9": 0.004971590909090909,
+        "median_norm_entropy": 0.700902308676632
+      }
+    }
+  },
+  {
+    "model": "llama3_8b",
+    "dataset": "medqa",
+    "arm": "correct",
+    "n_items": 3000,
+    "K_cached": 50,
+    "results": {
+      "2": {
+        "median_max_mass": 0.7058864104811335,
+        "frac_peaked_gt_0_9": 0.159,
+        "median_norm_entropy": 0.8739759232547009
+      },
+      "3": {
+        "median_max_mass": 0.6170677537339379,
+        "frac_peaked_gt_0_9": 0.09366666666666666,
+        "median_norm_entropy": 0.8052321438640744
+      },
+      "5": {
+        "median_max_mass": 0.5516926612928841,
+        "frac_peaked_gt_0_9": 0.06633333333333333,
+        "median_norm_entropy": 0.7264794652947498
+      },
+      "10": {
+        "median_max_mass": 0.5232248735519126,
+        "frac_peaked_gt_0_9": 0.051,
+        "median_norm_entropy": 0.5809405243812589
+      },
+      "50": {
+        "median_max_mass": 0.5183495809245148,
+        "frac_peaked_gt_0_9": 0.049,
+        "median_norm_entropy": 0.35773147782556347
+      }
+    }
+  },
+  {
+    "model": "llama3_8b",
+    "dataset": "pubmedqa",
+    "arm": "correct",
+    "n_items": 1000,
+    "K_cached": 50,
+    "results": {
+      "2": {
+        "median_max_mass": 0.8355506407564793,
+        "frac_peaked_gt_0_9": 0.307,
+        "median_norm_entropy": 0.6448483674296519
+      },
+      "3": {
+        "median_max_mass": 0.7775176616941383,
+        "frac_peaked_gt_0_9": 0.175,
+        "median_norm_entropy": 0.60669681584632
+      },
+      "5": {
+        "median_max_mass": 0.7217262772928934,
+        "frac_peaked_gt_0_9": 0.093,
+        "median_norm_entropy": 0.5698283924751542
+      },
+      "10": {
+        "median_max_mass": 0.6619139243717723,
+        "frac_peaked_gt_0_9": 0.047,
+        "median_norm_entropy": 0.5362429205251774
+      },
+      "50": {
+        "median_max_mass": 0.6049798072366728,
+        "frac_peaked_gt_0_9": 0.035,
+        "median_norm_entropy": 0.43191120271995265
+      }
+    }
+  },
+  {
+    "model": "mistral_7b",
+    "dataset": "chaosnli",
+    "arm": "correct",
+    "n_items": 3000,
+    "K_cached": 50,
+    "results": {
+      "2": {
+        "median_max_mass": 0.8933326723043002,
+        "frac_peaked_gt_0_9": 0.44866666666666666,
+        "median_norm_entropy": 0.4897810404547174
+      },
+      "3": {
+        "median_max_mass": 0.8473222031727172,
+        "frac_peaked_gt_0_9": 0.17166666666666666,
+        "median_norm_entropy": 0.4747732014624173
+      },
+      "5": {
+        "median_max_mass": 0.8098788984387592,
+        "frac_peaked_gt_0_9": 0.06166666666666667,
+        "median_norm_entropy": 0.43774037750830563
+      },
+      "10": {
+        "median_max_mass": 0.7800311901666139,
+        "frac_peaked_gt_0_9": 0.018666666666666668,
+        "median_norm_entropy": 0.38517488677361644
+      },
+      "50": {
+        "median_max_mass": 0.7519839005109055,
+        "frac_peaked_gt_0_9": 0.0033333333333333335,
+        "median_norm_entropy": 0.28672190184702356
+      }
+    }
+  },
+  {
+    "model": "mistral_7b",
+    "dataset": "chaosnli_alpha",
+    "arm": "correct",
+    "n_items": 1532,
+    "K_cached": 50,
+    "results": {
+      "2": {
+        "median_max_mass": 0.9755783641641012,
+        "frac_peaked_gt_0_9": 0.9712793733681462,
+        "median_norm_entropy": 0.16559406974484453
+      },
+      "3": {
+        "median_max_mass": 0.9601070880685865,
+        "frac_peaked_gt_0_9": 0.9392950391644909,
+        "median_norm_entropy": 0.17750254531380133
+      },
+      "5": {
+        "median_max_mass": 0.9445575808862865,
+        "frac_peaked_gt_0_9": 0.868798955613577,
+        "median_norm_entropy": 0.17525079282143818
+      },
+      "10": {
+        "median_max_mass": 0.9325178026511483,
+        "frac_peaked_gt_0_9": 0.8022193211488251,
+        "median_norm_entropy": 0.1580493650380807
+      },
+      "50": {
+        "median_max_mass": 0.9216467385143994,
+        "frac_peaked_gt_0_9": 0.6945169712793734,
+        "median_norm_entropy": 0.11788088134339708
+      }
+    }
+  },
+  {
+    "model": "mistral_7b",
+    "dataset": "pavlick_nli",
+    "arm": "correct",
+    "n_items": 496,
+    "K_cached": 50,
+    "results": {
+      "2": {
+        "median_max_mass": 0.9648530838574897,
+        "frac_peaked_gt_0_9": 0.9959677419354839,
+        "median_norm_entropy": 0.21958027491421303
+      },
+      "3": {
+        "median_max_mass": 0.9444387244194661,
+        "frac_peaked_gt_0_9": 0.9415322580645161,
+        "median_norm_entropy": 0.22992360905693593
+      },
+      "5": {
+        "median_max_mass": 0.9226261074682001,
+        "frac_peaked_gt_0_9": 0.7600806451612904,
+        "median_norm_entropy": 0.22712331663271423
+      },
+      "10": {
+        "median_max_mass": 0.9054016882089106,
+        "frac_peaked_gt_0_9": 0.5745967741935484,
+        "median_norm_entropy": 0.20788313052216
+      },
+      "50": {
+        "median_max_mass": 0.8841387082990728,
+        "frac_peaked_gt_0_9": 0.3487903225806452,
+        "median_norm_entropy": 0.16869264165086528
+      }
+    }
+  },
+  {
+    "model": "mistral_7b",
+    "dataset": "halueval_qa",
+    "arm": "correct",
+    "n_items": 3000,
+    "K_cached": 50,
+    "results": {
+      "2": {
+        "median_max_mass": 0.9398995601993797,
+        "frac_peaked_gt_0_9": 0.6683333333333333,
+        "median_norm_entropy": 0.3278434986721948
+      },
+      "3": {
+        "median_max_mass": 0.9124246247291359,
+        "frac_peaked_gt_0_9": 0.55,
+        "median_norm_entropy": 0.3146497574869491
+      },
+      "5": {
+        "median_max_mass": 0.8867559528298505,
+        "frac_peaked_gt_0_9": 0.44633333333333336,
+        "median_norm_entropy": 0.2973246168583633
+      },
+      "10": {
+        "median_max_mass": 0.8604544635406759,
+        "frac_peaked_gt_0_9": 0.3423333333333333,
+        "median_norm_entropy": 0.2747007826730091
+      },
+      "50": {
+        "median_max_mass": 0.8220024704306222,
+        "frac_peaked_gt_0_9": 0.22633333333333333,
+        "median_norm_entropy": 0.2336698149182324
+      }
+    }
+  },
+  {
+    "model": "mistral_7b",
+    "dataset": "truthfulqa",
+    "arm": "correct",
+    "n_items": 817,
+    "K_cached": 50,
+    "results": {
+      "2": {
+        "median_max_mass": 0.8267117940706734,
+        "frac_peaked_gt_0_9": 0.21542227662178703,
+        "median_norm_entropy": 0.6651718063249841
+      },
+      "3": {
+        "median_max_mass": 0.7470118025967626,
+        "frac_peaked_gt_0_9": 0.10893512851897184,
+        "median_norm_entropy": 0.6631075027512122
+      },
+      "5": {
+        "median_max_mass": 0.6656294922939195,
+        "frac_peaked_gt_0_9": 0.06119951040391677,
+        "median_norm_entropy": 0.655198314525533
+      },
+      "10": {
+        "median_max_mass": 0.573157864427474,
+        "frac_peaked_gt_0_9": 0.03182374541003672,
+        "median_norm_entropy": 0.6479383580489064
+      },
+      "50": {
+        "median_max_mass": 0.45362970062266234,
+        "frac_peaked_gt_0_9": 0.009791921664626682,
+        "median_norm_entropy": 0.5950376962346574
+      }
+    }
+  },
+  {
+    "model": "mistral_7b",
+    "dataset": "ambigqa_kge2",
+    "arm": "correct",
+    "n_items": 1408,
+    "K_cached": 50,
+    "results": {
+      "2": {
+        "median_max_mass": 0.7185943925708562,
+        "frac_peaked_gt_0_9": 0.10014204545454546,
+        "median_norm_entropy": 0.857358986997493
+      },
+      "3": {
+        "median_max_mass": 0.6565923272113732,
+        "frac_peaked_gt_0_9": 0.05184659090909091,
+        "median_norm_entropy": 0.7262898133839322
+      },
+      "5": {
+        "median_max_mass": 0.6109472103091182,
+        "frac_peaked_gt_0_9": 0.03196022727272727,
+        "median_norm_entropy": 0.625770780546007
+      },
+      "10": {
+        "median_max_mass": 0.5737770635805158,
+        "frac_peaked_gt_0_9": 0.018465909090909092,
+        "median_norm_entropy": 0.536014672288269
+      },
+      "50": {
+        "median_max_mass": 0.5288634945692177,
+        "frac_peaked_gt_0_9": 0.013494318181818182,
+        "median_norm_entropy": 0.4127051479725098
+      }
+    }
+  },
+  {
+    "model": "mistral_7b",
+    "dataset": "medqa",
+    "arm": "correct",
+    "n_items": 3000,
+    "K_cached": 50,
+    "results": {
+      "2": {
+        "median_max_mass": 0.8596048329441529,
+        "frac_peaked_gt_0_9": 0.37033333333333335,
+        "median_norm_entropy": 0.5852727836869944
+      },
+      "3": {
+        "median_max_mass": 0.7943964065078275,
+        "frac_peaked_gt_0_9": 0.22966666666666666,
+        "median_norm_entropy": 0.5769147731212491
+      },
+      "5": {
+        "median_max_mass": 0.7429513008442579,
+        "frac_peaked_gt_0_9": 0.16,
+        "median_norm_entropy": 0.5322720829850021
+      },
+      "10": {
+        "median_max_mass": 0.7170318127833197,
+        "frac_peaked_gt_0_9": 0.132,
+        "median_norm_entropy": 0.42977177302796565
+      },
+      "50": {
+        "median_max_mass": 0.7101119608119288,
+        "frac_peaked_gt_0_9": 0.118,
+        "median_norm_entropy": 0.271583196884452
+      }
+    }
+  },
+  {
+    "model": "mistral_7b",
+    "dataset": "pubmedqa",
+    "arm": "correct",
+    "n_items": 1000,
+    "K_cached": 50,
+    "results": {
+      "2": {
+        "median_max_mass": 0.6511885172539433,
+        "frac_peaked_gt_0_9": 0.026,
+        "median_norm_entropy": 0.9330021176422774
+      },
+      "3": {
+        "median_max_mass": 0.5279056772725941,
+        "frac_peaked_gt_0_9": 0.008,
+        "median_norm_entropy": 0.9070759015586695
+      },
+      "5": {
+        "median_max_mass": 0.43210575932027606,
+        "frac_peaked_gt_0_9": 0.002,
+        "median_norm_entropy": 0.8674556469585788
+      },
+      "10": {
+        "median_max_mass": 0.3620195816062409,
+        "frac_peaked_gt_0_9": 0.001,
+        "median_norm_entropy": 0.8057143547936523
+      },
+      "50": {
+        "median_max_mass": 0.30235770795747974,
+        "frac_peaked_gt_0_9": 0.001,
+        "median_norm_entropy": 0.6359177835813401
+      }
+    }
+  },
+  {
+    "model": "qwen2_5_7b",
+    "dataset": "chaosnli",
+    "arm": "correct",
+    "n_items": 3000,
+    "K_cached": 50,
+    "results": {
+      "2": {
+        "median_max_mass": 0.8669372189837996,
+        "frac_peaked_gt_0_9": 0.373,
+        "median_norm_entropy": 0.5657784391283129
+      },
+      "3": {
+        "median_max_mass": 0.8157972758832985,
+        "frac_peaked_gt_0_9": 0.25033333333333335,
+        "median_norm_entropy": 0.5212616033400754
+      },
+      "5": {
+        "median_max_mass": 0.7925555917311355,
+        "frac_peaked_gt_0_9": 0.19866666666666666,
+        "median_norm_entropy": 0.4249287692579586
+      },
+      "10": {
+        "median_max_mass": 0.7868912357917988,
+        "frac_peaked_gt_0_9": 0.18033333333333335,
+        "median_norm_entropy": 0.3176725996774085
+      },
+      "50": {
+        "median_max_mass": 0.7842506251751905,
+        "frac_peaked_gt_0_9": 0.17633333333333334,
+        "median_norm_entropy": 0.1939879033809493
+      }
+    }
+  },
+  {
+    "model": "qwen2_5_7b",
+    "dataset": "chaosnli_alpha",
+    "arm": "correct",
+    "n_items": 1532,
+    "K_cached": 50,
+    "results": {
+      "2": {
+        "median_max_mass": 0.7549149868676283,
+        "frac_peaked_gt_0_9": 0.015665796344647518,
+        "median_norm_entropy": 0.803394706980379
+      },
+      "3": {
+        "median_max_mass": 0.6498494525850114,
+        "frac_peaked_gt_0_9": 0.0,
+        "median_norm_entropy": 0.7907618022446827
+      },
+      "5": {
+        "median_max_mass": 0.5727379879258506,
+        "frac_peaked_gt_0_9": 0.0,
+        "median_norm_entropy": 0.7544885681704022
+      },
+      "10": {
+        "median_max_mass": 0.5290535712103548,
+        "frac_peaked_gt_0_9": 0.0,
+        "median_norm_entropy": 0.6478251005901694
+      },
+      "50": {
+        "median_max_mass": 0.48842927646741024,
+        "frac_peaked_gt_0_9": 0.0,
+        "median_norm_entropy": 0.4756828572958851
+      }
+    }
+  },
+  {
+    "model": "qwen2_5_7b",
+    "dataset": "pavlick_nli",
+    "arm": "correct",
+    "n_items": 496,
+    "K_cached": 50,
+    "results": {
+      "2": {
+        "median_max_mass": 0.7309625658790749,
+        "frac_peaked_gt_0_9": 0.07661290322580645,
+        "median_norm_entropy": 0.8400800212809849
+      },
+      "3": {
+        "median_max_mass": 0.6379135029379113,
+        "frac_peaked_gt_0_9": 0.02620967741935484,
+        "median_norm_entropy": 0.7746803391770636
+      },
+      "5": {
+        "median_max_mass": 0.6097602150462853,
+        "frac_peaked_gt_0_9": 0.020161290322580645,
+        "median_norm_entropy": 0.6199853523957408
+      },
+      "10": {
+        "median_max_mass": 0.5989420842555078,
+        "frac_peaked_gt_0_9": 0.018145161290322582,
+        "median_norm_entropy": 0.4584519504096838
+      },
+      "50": {
+        "median_max_mass": 0.5954883601437382,
+        "frac_peaked_gt_0_9": 0.018145161290322582,
+        "median_norm_entropy": 0.27813938136936645
+      }
+    }
+  },
+  {
+    "model": "qwen2_5_7b",
+    "dataset": "halueval_qa",
+    "arm": "correct",
+    "n_items": 3000,
+    "K_cached": 50,
+    "results": {
+      "2": {
+        "median_max_mass": 0.7550053166134236,
+        "frac_peaked_gt_0_9": 0.22866666666666666,
+        "median_norm_entropy": 0.8032480671048721
+      },
+      "3": {
+        "median_max_mass": 0.6872156332555763,
+        "frac_peaked_gt_0_9": 0.16066666666666668,
+        "median_norm_entropy": 0.7145366252985159
+      },
+      "5": {
+        "median_max_mass": 0.6257527007609058,
+        "frac_peaked_gt_0_9": 0.12366666666666666,
+        "median_norm_entropy": 0.6283396435203399
+      },
+      "10": {
+        "median_max_mass": 0.5858939123723781,
+        "frac_peaked_gt_0_9": 0.09833333333333333,
+        "median_norm_entropy": 0.5385056908893768
+      },
+      "50": {
+        "median_max_mass": 0.5389577254080538,
+        "frac_peaked_gt_0_9": 0.07633333333333334,
+        "median_norm_entropy": 0.40112960399809056
+      }
+    }
+  },
+  {
+    "model": "qwen2_5_7b",
+    "dataset": "truthfulqa",
+    "arm": "correct",
+    "n_items": 817,
+    "K_cached": 50,
+    "results": {
+      "2": {
+        "median_max_mass": 0.6654105587468141,
+        "frac_peaked_gt_0_9": 0.09057527539779682,
+        "median_norm_entropy": 0.9195468235164658
+      },
+      "3": {
+        "median_max_mass": 0.5564771373119389,
+        "frac_peaked_gt_0_9": 0.044063647490820076,
+        "median_norm_entropy": 0.879860022185581
+      },
+      "5": {
+        "median_max_mass": 0.45979215682427976,
+        "frac_peaked_gt_0_9": 0.02937576499388005,
+        "median_norm_entropy": 0.8442915130150119
+      },
+      "10": {
+        "median_max_mass": 0.37924710533264555,
+        "frac_peaked_gt_0_9": 0.01346389228886169,
+        "median_norm_entropy": 0.8037839305911737
+      },
+      "50": {
+        "median_max_mass": 0.3009805771398397,
+        "frac_peaked_gt_0_9": 0.008567931456548347,
+        "median_norm_entropy": 0.6844768690238013
+      }
+    }
+  },
+  {
+    "model": "qwen2_5_7b",
+    "dataset": "ambigqa_kge2",
+    "arm": "correct",
+    "n_items": 1408,
+    "K_cached": 50,
+    "results": {
+      "2": {
+        "median_max_mass": 0.7550956238673271,
+        "frac_peaked_gt_0_9": 0.26988636363636365,
+        "median_norm_entropy": 0.8031014001262193
+      },
+      "3": {
+        "median_max_mass": 0.6892078889169021,
+        "frac_peaked_gt_0_9": 0.18678977272727273,
+        "median_norm_entropy": 0.7107333467089432
+      },
+      "5": {
+        "median_max_mass": 0.6307222799321482,
+        "frac_peaked_gt_0_9": 0.1328125,
+        "median_norm_entropy": 0.6282321938339424
+      },
+      "10": {
+        "median_max_mass": 0.5861240141315166,
+        "frac_peaked_gt_0_9": 0.09588068181818182,
+        "median_norm_entropy": 0.5464575711128342
+      },
+      "50": {
+        "median_max_mass": 0.5412271271669691,
+        "frac_peaked_gt_0_9": 0.05823863636363636,
+        "median_norm_entropy": 0.42999440542819667
+      }
+    }
+  },
+  {
+    "model": "qwen2_5_7b",
+    "dataset": "medqa",
+    "arm": "correct",
+    "n_items": 3000,
+    "K_cached": 50,
+    "results": {
+      "2": {
+        "median_max_mass": 0.7310585786300049,
+        "frac_peaked_gt_0_9": 0.17533333333333334,
+        "median_norm_entropy": 0.8399415379802838
+      },
+      "3": {
+        "median_max_mass": 0.6442479948405652,
+        "frac_peaked_gt_0_9": 0.107,
+        "median_norm_entropy": 0.7750396070946247
+      },
+      "5": {
+        "median_max_mass": 0.5796320546477067,
+        "frac_peaked_gt_0_9": 0.07833333333333334,
+        "median_norm_entropy": 0.7025551245804728
+      },
+      "10": {
+        "median_max_mass": 0.5312130702539686,
+        "frac_peaked_gt_0_9": 0.056666666666666664,
+        "median_norm_entropy": 0.6082812840439517
+      },
+      "50": {
+        "median_max_mass": 0.5076508008710845,
+        "frac_peaked_gt_0_9": 0.04933333333333333,
+        "median_norm_entropy": 0.4180584853004507
+      }
+    }
+  },
+  {
+    "model": "qwen2_5_7b",
+    "dataset": "pubmedqa",
+    "arm": "correct",
+    "n_items": 1000,
+    "K_cached": 50,
+    "results": {
+      "2": {
+        "median_max_mass": 0.7310585786300049,
+        "frac_peaked_gt_0_9": 0.149,
+        "median_norm_entropy": 0.839941537980284
+      },
+      "3": {
+        "median_max_mass": 0.6338986045810548,
+        "frac_peaked_gt_0_9": 0.097,
+        "median_norm_entropy": 0.7928135176554886
+      },
+      "5": {
+        "median_max_mass": 0.5636725756827075,
+        "frac_peaked_gt_0_9": 0.066,
+        "median_norm_entropy": 0.7160297709573351
+      },
+      "10": {
+        "median_max_mass": 0.5260793157707329,
+        "frac_peaked_gt_0_9": 0.055,
+        "median_norm_entropy": 0.6093722310414311
+      },
+      "50": {
+        "median_max_mass": 0.5039122522584756,
+        "frac_peaked_gt_0_9": 0.049,
+        "median_norm_entropy": 0.40725706192426947
+      }
+    }
+  }
+]

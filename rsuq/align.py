@@ -20,7 +20,6 @@ the failure is loud, not a silent wrong-position bug.
 """
 
 from __future__ import annotations
-import torch
 
 
 def _require_fast(tokenizer):

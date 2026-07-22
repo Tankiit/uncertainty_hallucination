@@ -29,7 +29,7 @@ Run:
       --load_in_4bit --k 8000 --tau 0.5
 """
 from __future__ import annotations
-import argparse, json, sys, os, re
+import argparse, json, sys, os
 import numpy as np
 import torch
 
@@ -56,7 +56,6 @@ def coqa_prompt(rec, turn: int = 0) -> tuple[str, str]:
 # ----------------------------------------------------- OBQA: option-token scoring
 @torch.inference_mode()
 def score_obqa(model, tok, frame, ctx_frame, head, recs, device, pool="last4_mean"):
-    from rsuq.core.beliefs import within_cluster_q
     from rsuq.core.signals import credal_width
     # Llama option-letter token ids (single tokens after a space)
     letters = ["A", "B", "C", "D"]
@@ -81,7 +80,6 @@ def score_obqa(model, tok, frame, ctx_frame, head, recs, device, pool="last4_mea
 
         p = torch.softmax(logits, -1).cpu()
         m = head.masses(h.to(device)).cpu()
-        q = within_cluster_q(p, frame.kappa, frame.K)
         W_fix = float(credal_width(m, frame.sizes))
         kap_t, sz_t = ctx_frame.assignments(h.to(device))
         W_ctx = float(credal_width(m, sz_t.cpu()))
@@ -96,9 +94,7 @@ def score_obqa(model, tok, frame, ctx_frame, head, recs, device, pool="last4_mea
 def score_coqa(model, tok, frame, ctx_frame, head, recs, device,
                pool="last4_mean", span_mode="first"):
     from rsuq.align import map_span_to_tokens
-    from rsuq.core.beliefs import within_cluster_q
     from rsuq.core.signals import credal_width
-    from rsuq.qa_data import _appended_span
     rows = []
     poly = set(ctx_frame.poly_tokens.tolist())
     for rec in recs:
@@ -122,7 +118,6 @@ def score_coqa(model, tok, frame, ctx_frame, head, recs, device,
         for t in tok_idx:
             p = torch.softmax(logits[t], -1).cpu()
             m = head.masses(H[t].to(device)).cpu()
-            q = within_cluster_q(p, frame.kappa, frame.K)
             gold_tok = int(ids[0, t]) if t < ids.shape[1] else -1
             err = int(int(logits[t].argmax()) != gold_tok)
             W_fix = float(credal_width(m, frame.sizes))
@@ -184,7 +179,6 @@ def analyse(rows):
             continue
         Wf = [r["W_fixed"] for r in rs]; Wc = [r["W_ctx"] for r in rs]
         cf = [r["conf"] for r in rs]; er = [r["error"] for r in rs]
-        from rsuq.deferral import deferral_battery
         out[s] = {"n": len(rs),
                   "EC_auroc_delta": auroc_delta_ci(Wf, Wc, er),
                   "ED_screen_fixed": screen(Wf, cf, er),

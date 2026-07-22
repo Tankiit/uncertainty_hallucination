@@ -29,7 +29,6 @@ PRE-REGISTERED GATES:
 """
 
 from __future__ import annotations
-import json
 import numpy as np
 import torch
 
@@ -97,13 +96,8 @@ def experiment0_confusion_alignment(model, tokenizer, frame, texts,
     results = {}
     for k in ks:
         obs = float(np.mean(same_frac[k]))
-        base = []
-        for _ in range(n_baseline):
-            perm = torch.from_numpy(rng.permutation(len(kappa)))
-            kb = kappa[perm]
-            # expected same-cluster prob under a size-preserving random
-            # partition is sum_k n_k(n_k-1) / (V(V-1)) — analytic, no resample
-            del kb
+        # expected same-cluster prob under a size-preserving random partition
+        # is sum_k n_k(n_k-1) / (V(V-1)) — analytic, so no permutation resample
         szs = frame.sizes.numpy()
         V = float(len(kappa))
         base_analytic = float((szs * (szs - 1)).sum() / (V * (V - 1)))

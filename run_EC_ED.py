@@ -194,7 +194,8 @@ def main():
     from rsuq.core.frame import FixedFrame, ContextFrame
     from rsuq.core.sense_inventory import collect_occurrences, build_inventory
     from rsuq.core.beliefs import MassHead
-    from rsuq.extract import chunk_texts
+    from rsuq.extract import chunk_texts, collect_states
+    from rsuq.train import train_mass_head
 
     tok = AutoTokenizer.from_pretrained(args.model, use_fast=True)
     model = AutoModelForCausalLM.from_pretrained(args.model).to(DEVICE).eval()
@@ -204,10 +205,6 @@ def main():
              else FixedFrame.from_model(model))
 
     from datasets import load_dataset
-    from rsuq.core.sense_inventory import collect_occurrences, build_inventory
-    from rsuq.core.beliefs import MassHead
-    from rsuq.extract import chunk_texts, collect_states
-    from rsuq.train import train_mass_head
     d = model.config.hidden_size
 
     # 1. corpus blocks (WikiText) for occurrences + head training

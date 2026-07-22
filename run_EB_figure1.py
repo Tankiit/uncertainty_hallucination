@@ -122,12 +122,8 @@ def summarise(rows):
     # The key Figure-1 correlation needs dW_ctx (stubbed). Once filled:
     #   corr(turnover, dW_ctx) should be strong; corr(turnover, dW_fixed) ~0.
     out["note"] = ("contextual-W column stubbed; fixed-W + turnover ready. "
-                   "Fill dW_ctx from ContextFrame to complete the figure.")
-    if any(r["dW_ctx"] is not None for r in rows):
-        dwc = np.array([r["dW_ctx"] for r in rows])
-        from scipy.stats import pearsonr
-        out["corr_turnover_dWfixed"] = float(pearsonr(1-jac, dwf)[0])
-        out["corr_turnover_dWctx"] = float(pearsonr(1-jac, dwc)[0])
+                   "Fill dW_ctx from ContextFrame to complete the figure, then "
+                   "add corr(1-jac, dW_ctx) and corr(1-jac, dW_fixed) here.")
     return out
 
 

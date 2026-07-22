@@ -63,10 +63,22 @@ class FixedFrame:
         self.V = int(self.kappa.numel())
         self.sizes = counts.float()
         self.width_coef = _width_coef(self.sizes)
-        self.log_sizes = self.sizes.log()
+        self._members = None
 
     def assignments(self, h=None):
         return self.kappa, self.sizes
+
+    @property
+    def members(self) -> list[torch.Tensor]:
+        """members[k] -> (|F_k|,) long tensor of the token ids in cluster k.
+        The focal sets themselves, as opposed to the token->cluster map kappa.
+        Consumed by the RS-NN compatibility layer, which needs focal sets as
+        explicit index collections. Cached: the frame is immutable after
+        __post_init__."""
+        if self._members is None:
+            order = torch.argsort(self.kappa, stable=True)
+            self._members = list(torch.split(order, self.sizes.long().tolist()))
+        return self._members
 
     # construction from a static embedding matrix (wte) — context-free
     @staticmethod

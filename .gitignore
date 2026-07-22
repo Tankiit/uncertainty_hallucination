@@ -16,9 +16,15 @@ hf_cache/
 outputs/
 latent_cache/
 
+# ---- Downloaded Modal-volume cells (logits shards + index.parquet); regenerable via `modal volume get` ----
+cells/
+*.parquet
+
+# ---- Derived / regenerable analysis dumps ----
+ensemble_lp_*.json
+
 # ---- Experiment results (large JSON) ----
 results_*.pt
-results_*.json
 
 # ---- Logs ----
 *.log

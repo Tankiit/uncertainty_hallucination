@@ -1,0 +1,2240 @@
+{
+  "73": {
+    "separation": 0.5420394539833069,
+    "n_senses": 2,
+    "n_occ": 96,
+    "in_stratum_P": true
+  },
+  "645": {
+    "separation": 0.21350738406181335,
+    "n_senses": 2,
+    "n_occ": 57,
+    "in_stratum_P": false
+  },
+  "569": {
+    "separation": 0.3343335688114166,
+    "n_senses": 2,
+    "n_occ": 85,
+    "in_stratum_P": false
+  },
+  "18354": {
+    "separation": 0.5337240099906921,
+    "n_senses": 2,
+    "n_occ": 57,
+    "in_stratum_P": true
+  },
+  "7496": {
+    "separation": 0.9536892175674438,
+    "n_senses": 2,
+    "n_occ": 55,
+    "in_stratum_P": true
+  },
+  "513": {
+    "separation": 0.9366970658302307,
+    "n_senses": 2,
+    "n_occ": 57,
+    "in_stratum_P": true
+  },
+  "1058": {
+    "separation": 0.9515933990478516,
+    "n_senses": 2,
+    "n_occ": 115,
+    "in_stratum_P": true
+  },
+  "17740": {
+    "separation": 0.19306926429271698,
+    "n_senses": 4,
+    "n_occ": 38,
+    "in_stratum_P": false
+  },
+  "357": {
+    "separation": 0.9538295269012451,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": true
+  },
+  "837": {
+    "separation": 0.9596186280250549,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": true
+  },
+  "764": {
+    "separation": 0.12463579326868057,
+    "n_senses": 3,
+    "n_occ": 200,
+    "in_stratum_P": false
+  },
+  "286": {
+    "separation": 0.061476659029722214,
+    "n_senses": 4,
+    "n_occ": 200,
+    "in_stratum_P": false
+  },
+  "262": {
+    "separation": 0.08754634857177734,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": false
+  },
+  "1267": {
+    "separation": 0.9552287459373474,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": true
+  },
+  "284": {
+    "separation": 0.9496042132377625,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": true
+  },
+  "355": {
+    "separation": 0.950869083404541,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": true
+  },
+  "318": {
+    "separation": 0.9575905799865723,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": true
+  },
+  "257": {
+    "separation": 0.11016541719436646,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": false
+  },
+  "2597": {
+    "separation": 0.13185976445674896,
+    "n_senses": 4,
+    "n_occ": 38,
+    "in_stratum_P": false
+  },
+  "2488": {
+    "separation": 0.9575103521347046,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": true
+  },
+  "12": {
+    "separation": 0.24371670186519623,
+    "n_senses": 3,
+    "n_occ": 200,
+    "in_stratum_P": false
+  },
+  "31": {
+    "separation": 0.14255332946777344,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": false
+  },
+  "983": {
+    "separation": 0.9467393755912781,
+    "n_senses": 2,
+    "n_occ": 87,
+    "in_stratum_P": true
+  },
+  "416": {
+    "separation": 0.9537165760993958,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": true
+  },
+  "290": {
+    "separation": 0.9561651349067688,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": true
+  },
+  "13": {
+    "separation": 0.9481353163719177,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": true
+  },
+  "329": {
+    "separation": 0.9528143405914307,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": true
+  },
+  "287": {
+    "separation": 0.9537866115570068,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": true
+  },
+  "2813": {
+    "separation": 0.22165924310684204,
+    "n_senses": 2,
+    "n_occ": 36,
+    "in_stratum_P": false
+  },
+  "340": {
+    "separation": 0.9502431750297546,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": true
+  },
+  "2368": {
+    "separation": 0.17134076356887817,
+    "n_senses": 4,
+    "n_occ": 32,
+    "in_stratum_P": false
+  },
+  "2168": {
+    "separation": 0.17627492547035217,
+    "n_senses": 2,
+    "n_occ": 55,
+    "in_stratum_P": false
+  },
+  "278": {
+    "separation": 0.11877851188182831,
+    "n_senses": 4,
+    "n_occ": 63,
+    "in_stratum_P": false
+  },
+  "976": {
+    "separation": 0.14507167041301727,
+    "n_senses": 2,
+    "n_occ": 48,
+    "in_stratum_P": false
+  },
+  "640": {
+    "separation": 0.9449830055236816,
+    "n_senses": 2,
+    "n_occ": 108,
+    "in_stratum_P": true
+  },
+  "663": {
+    "separation": 0.05791642889380455,
+    "n_senses": 4,
+    "n_occ": 154,
+    "in_stratum_P": false
+  },
+  "717": {
+    "separation": 0.11307178437709808,
+    "n_senses": 2,
+    "n_occ": 130,
+    "in_stratum_P": false
+  },
+  "366": {
+    "separation": 0.9533738493919373,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": true
+  },
+  "2422": {
+    "separation": 0.07004090398550034,
+    "n_senses": 3,
+    "n_occ": 33,
+    "in_stratum_P": false
+  },
+  "544": {
+    "separation": 0.17430168390274048,
+    "n_senses": 3,
+    "n_occ": 79,
+    "in_stratum_P": false
+  },
+  "1141": {
+    "separation": 0.09594587981700897,
+    "n_senses": 2,
+    "n_occ": 79,
+    "in_stratum_P": false
+  },
+  "1810": {
+    "separation": 0.932113528251648,
+    "n_senses": 2,
+    "n_occ": 33,
+    "in_stratum_P": true
+  },
+  "508": {
+    "separation": 0.10144317895174026,
+    "n_senses": 2,
+    "n_occ": 154,
+    "in_stratum_P": false
+  },
+  "4560": {
+    "separation": 0.09749550372362137,
+    "n_senses": 2,
+    "n_occ": 39,
+    "in_stratum_P": false
+  },
+  "389": {
+    "separation": 0.17170463502407074,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": false
+  },
+  "1028": {
+    "separation": 0.9609878063201904,
+    "n_senses": 2,
+    "n_occ": 52,
+    "in_stratum_P": true
+  },
+  "265": {
+    "separation": 0.9378793239593506,
+    "n_senses": 2,
+    "n_occ": 44,
+    "in_stratum_P": true
+  },
+  "220": {
+    "separation": 0.2928454279899597,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": false
+  },
+  "198": {
+    "separation": 0.9780581593513489,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": true
+  },
+  "383": {
+    "separation": 0.9630618095397949,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": true
+  },
+  "2540": {
+    "separation": 0.17342516779899597,
+    "n_senses": 3,
+    "n_occ": 60,
+    "in_stratum_P": false
+  },
+  "625": {
+    "separation": 0.18482060730457306,
+    "n_senses": 2,
+    "n_occ": 81,
+    "in_stratum_P": false
+  },
+  "1588": {
+    "separation": 0.11983701586723328,
+    "n_senses": 3,
+    "n_occ": 32,
+    "in_stratum_P": false
+  },
+  "670": {
+    "separation": 0.09370157867670059,
+    "n_senses": 2,
+    "n_occ": 60,
+    "in_stratum_P": false
+  },
+  "319": {
+    "separation": 0.9560566544532776,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": true
+  },
+  "2893": {
+    "separation": 0.9389650821685791,
+    "n_senses": 2,
+    "n_occ": 30,
+    "in_stratum_P": true
+  },
+  "635": {
+    "separation": 0.9527211785316467,
+    "n_senses": 2,
+    "n_occ": 180,
+    "in_stratum_P": true
+  },
+  "884": {
+    "separation": 0.4124546945095062,
+    "n_senses": 2,
+    "n_occ": 70,
+    "in_stratum_P": false
+  },
+  "517": {
+    "separation": 0.08836910128593445,
+    "n_senses": 2,
+    "n_occ": 122,
+    "in_stratum_P": false
+  },
+  "371": {
+    "separation": 0.14501461386680603,
+    "n_senses": 2,
+    "n_occ": 59,
+    "in_stratum_P": false
+  },
+  "64": {
+    "separation": 0.3638855516910553,
+    "n_senses": 2,
+    "n_occ": 84,
+    "in_stratum_P": false
+  },
+  "1111": {
+    "separation": 0.9604594111442566,
+    "n_senses": 2,
+    "n_occ": 72,
+    "in_stratum_P": true
+  },
+  "422": {
+    "separation": 0.053879573941230774,
+    "n_senses": 3,
+    "n_occ": 200,
+    "in_stratum_P": false
+  },
+  "1863": {
+    "separation": 0.3180188238620758,
+    "n_senses": 2,
+    "n_occ": 39,
+    "in_stratum_P": false
+  },
+  "351": {
+    "separation": 0.07905496656894684,
+    "n_senses": 4,
+    "n_occ": 200,
+    "in_stratum_P": false
+  },
+  "317": {
+    "separation": 0.2915312647819519,
+    "n_senses": 3,
+    "n_occ": 103,
+    "in_stratum_P": false
+  },
+  "1074": {
+    "separation": 0.10066608339548111,
+    "n_senses": 2,
+    "n_occ": 64,
+    "in_stratum_P": false
+  },
+  "705": {
+    "separation": 0.9598103165626526,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": true
+  },
+  "82": {
+    "separation": 0.9505767226219177,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": true
+  },
+  "373": {
+    "separation": 0.9543219208717346,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": true
+  },
+  "1737": {
+    "separation": 0.9419118762016296,
+    "n_senses": 2,
+    "n_occ": 57,
+    "in_stratum_P": true
+  },
+  "77": {
+    "separation": 0.3501420021057129,
+    "n_senses": 2,
+    "n_occ": 41,
+    "in_stratum_P": false
+  },
+  "632": {
+    "separation": 0.18112213909626007,
+    "n_senses": 2,
+    "n_occ": 96,
+    "in_stratum_P": false
+  },
+  "2293": {
+    "separation": 0.11634241044521332,
+    "n_senses": 4,
+    "n_occ": 54,
+    "in_stratum_P": false
+  },
+  "2722": {
+    "separation": 0.29955339431762695,
+    "n_senses": 2,
+    "n_occ": 41,
+    "in_stratum_P": false
+  },
+  "281": {
+    "separation": 0.048733189702034,
+    "n_senses": 4,
+    "n_occ": 200,
+    "in_stratum_P": false
+  },
+  "3389": {
+    "separation": 0.2736643850803375,
+    "n_senses": 2,
+    "n_occ": 38,
+    "in_stratum_P": false
+  },
+  "326": {
+    "separation": 0.9532079100608826,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": true
+  },
+  "614": {
+    "separation": 0.1662749946117401,
+    "n_senses": 3,
+    "n_occ": 85,
+    "in_stratum_P": false
+  },
+  "656": {
+    "separation": 0.07962677627801895,
+    "n_senses": 3,
+    "n_occ": 96,
+    "in_stratum_P": false
+  },
+  "2656": {
+    "separation": 0.10882432758808136,
+    "n_senses": 2,
+    "n_occ": 31,
+    "in_stratum_P": false
+  },
+  "407": {
+    "separation": 0.9488785266876221,
+    "n_senses": 2,
+    "n_occ": 175,
+    "in_stratum_P": true
+  },
+  "475": {
+    "separation": 0.9557110667228699,
+    "n_senses": 2,
+    "n_occ": 154,
+    "in_stratum_P": true
+  },
+  "2716": {
+    "separation": 0.3259851038455963,
+    "n_senses": 2,
+    "n_occ": 47,
+    "in_stratum_P": false
+  },
+  "561": {
+    "separation": 0.07822462916374207,
+    "n_senses": 2,
+    "n_occ": 80,
+    "in_stratum_P": false
+  },
+  "604": {
+    "separation": 0.20541821420192719,
+    "n_senses": 2,
+    "n_occ": 61,
+    "in_stratum_P": false
+  },
+  "1081": {
+    "separation": 0.947717547416687,
+    "n_senses": 2,
+    "n_occ": 43,
+    "in_stratum_P": true
+  },
+  "1830": {
+    "separation": 0.2710771858692169,
+    "n_senses": 2,
+    "n_occ": 38,
+    "in_stratum_P": false
+  },
+  "810": {
+    "separation": 0.10470817983150482,
+    "n_senses": 3,
+    "n_occ": 56,
+    "in_stratum_P": false
+  },
+  "636": {
+    "separation": 0.33551400899887085,
+    "n_senses": 2,
+    "n_occ": 57,
+    "in_stratum_P": false
+  },
+  "832": {
+    "separation": 0.13350482285022736,
+    "n_senses": 3,
+    "n_occ": 57,
+    "in_stratum_P": false
+  },
+  "588": {
+    "separation": 0.1330193132162094,
+    "n_senses": 4,
+    "n_occ": 49,
+    "in_stratum_P": false
+  },
+  "2095": {
+    "separation": 0.13133060932159424,
+    "n_senses": 2,
+    "n_occ": 39,
+    "in_stratum_P": false
+  },
+  "460": {
+    "separation": 0.13889259099960327,
+    "n_senses": 2,
+    "n_occ": 55,
+    "in_stratum_P": false
+  },
+  "307": {
+    "separation": 0.9512127637863159,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": true
+  },
+  "302": {
+    "separation": 0.21611694991588593,
+    "n_senses": 2,
+    "n_occ": 44,
+    "in_stratum_P": false
+  },
+  "484": {
+    "separation": 0.07246387749910355,
+    "n_senses": 3,
+    "n_occ": 106,
+    "in_stratum_P": false
+  },
+  "1123": {
+    "separation": 0.1273108571767807,
+    "n_senses": 4,
+    "n_occ": 56,
+    "in_stratum_P": false
+  },
+  "618": {
+    "separation": 0.0856538712978363,
+    "n_senses": 2,
+    "n_occ": 70,
+    "in_stratum_P": false
+  },
+  "530": {
+    "separation": 0.9470059275627136,
+    "n_senses": 2,
+    "n_occ": 165,
+    "in_stratum_P": true
+  },
+  "584": {
+    "separation": 0.9503539204597473,
+    "n_senses": 2,
+    "n_occ": 126,
+    "in_stratum_P": true
+  },
+  "572": {
+    "separation": 0.12179231643676758,
+    "n_senses": 4,
+    "n_occ": 31,
+    "in_stratum_P": false
+  },
+  "1388": {
+    "separation": 0.1405300498008728,
+    "n_senses": 3,
+    "n_occ": 47,
+    "in_stratum_P": false
+  },
+  "617": {
+    "separation": 0.09971829503774643,
+    "n_senses": 2,
+    "n_occ": 77,
+    "in_stratum_P": false
+  },
+  "606": {
+    "separation": 0.10757481306791306,
+    "n_senses": 2,
+    "n_occ": 70,
+    "in_stratum_P": false
+  },
+  "621": {
+    "separation": 0.9420925974845886,
+    "n_senses": 2,
+    "n_occ": 79,
+    "in_stratum_P": true
+  },
+  "1043": {
+    "separation": 0.1970680058002472,
+    "n_senses": 2,
+    "n_occ": 37,
+    "in_stratum_P": false
+  },
+  "1318": {
+    "separation": 0.485299289226532,
+    "n_senses": 2,
+    "n_occ": 35,
+    "in_stratum_P": false
+  },
+  "734": {
+    "separation": 0.9525977969169617,
+    "n_senses": 2,
+    "n_occ": 156,
+    "in_stratum_P": true
+  },
+  "3584": {
+    "separation": 0.1072322428226471,
+    "n_senses": 2,
+    "n_occ": 37,
+    "in_stratum_P": false
+  },
+  "72": {
+    "separation": 0.1429874151945114,
+    "n_senses": 2,
+    "n_occ": 84,
+    "in_stratum_P": false
+  },
+  "866": {
+    "separation": 0.929062008857727,
+    "n_senses": 2,
+    "n_occ": 37,
+    "in_stratum_P": true
+  },
+  "1088": {
+    "separation": 0.24181883037090302,
+    "n_senses": 2,
+    "n_occ": 36,
+    "in_stratum_P": false
+  },
+  "691": {
+    "separation": 0.9435093402862549,
+    "n_senses": 2,
+    "n_occ": 93,
+    "in_stratum_P": true
+  },
+  "583": {
+    "separation": 0.3702487349510193,
+    "n_senses": 2,
+    "n_occ": 35,
+    "in_stratum_P": false
+  },
+  "379": {
+    "separation": 0.08154170960187912,
+    "n_senses": 3,
+    "n_occ": 200,
+    "in_stratum_P": false
+  },
+  "468": {
+    "separation": 0.9555034041404724,
+    "n_senses": 2,
+    "n_occ": 180,
+    "in_stratum_P": true
+  },
+  "511": {
+    "separation": 0.07920940220355988,
+    "n_senses": 2,
+    "n_occ": 190,
+    "in_stratum_P": false
+  },
+  "2060": {
+    "separation": 0.927931010723114,
+    "n_senses": 2,
+    "n_occ": 30,
+    "in_stratum_P": true
+  },
+  "503": {
+    "separation": 0.10608125478029251,
+    "n_senses": 3,
+    "n_occ": 75,
+    "in_stratum_P": false
+  },
+  "393": {
+    "separation": 0.06942496448755264,
+    "n_senses": 3,
+    "n_occ": 185,
+    "in_stratum_P": false
+  },
+  "852": {
+    "separation": 0.07787424325942993,
+    "n_senses": 2,
+    "n_occ": 83,
+    "in_stratum_P": false
+  },
+  "1119": {
+    "separation": 0.11273694783449173,
+    "n_senses": 2,
+    "n_occ": 41,
+    "in_stratum_P": false
+  },
+  "543": {
+    "separation": 0.9604418873786926,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": true
+  },
+  "282": {
+    "separation": 0.2429022490978241,
+    "n_senses": 2,
+    "n_occ": 42,
+    "in_stratum_P": false
+  },
+  "1912": {
+    "separation": 0.2696247696876526,
+    "n_senses": 2,
+    "n_occ": 36,
+    "in_stratum_P": false
+  },
+  "973": {
+    "separation": 0.17336875200271606,
+    "n_senses": 2,
+    "n_occ": 61,
+    "in_stratum_P": false
+  },
+  "423": {
+    "separation": 0.950116753578186,
+    "n_senses": 2,
+    "n_occ": 140,
+    "in_stratum_P": true
+  },
+  "465": {
+    "separation": 0.06587528437376022,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": false
+  },
+  "607": {
+    "separation": 0.0787309929728508,
+    "n_senses": 3,
+    "n_occ": 200,
+    "in_stratum_P": false
+  },
+  "981": {
+    "separation": 0.10179062932729721,
+    "n_senses": 3,
+    "n_occ": 66,
+    "in_stratum_P": false
+  },
+  "1936": {
+    "separation": 0.929180920124054,
+    "n_senses": 2,
+    "n_occ": 35,
+    "in_stratum_P": true
+  },
+  "1398": {
+    "separation": 0.14916279911994934,
+    "n_senses": 2,
+    "n_occ": 31,
+    "in_stratum_P": false
+  },
+  "1903": {
+    "separation": 0.9326027631759644,
+    "n_senses": 2,
+    "n_occ": 40,
+    "in_stratum_P": true
+  },
+  "1295": {
+    "separation": 0.9308522343635559,
+    "n_senses": 2,
+    "n_occ": 39,
+    "in_stratum_P": true
+  },
+  "1900": {
+    "separation": 0.2158726304769516,
+    "n_senses": 2,
+    "n_occ": 49,
+    "in_stratum_P": false
+  },
+  "263": {
+    "separation": 0.09629848599433899,
+    "n_senses": 4,
+    "n_occ": 33,
+    "in_stratum_P": false
+  },
+  "612": {
+    "separation": 0.22326289117336273,
+    "n_senses": 3,
+    "n_occ": 54,
+    "in_stratum_P": false
+  },
+  "749": {
+    "separation": 0.9456498026847839,
+    "n_senses": 2,
+    "n_occ": 89,
+    "in_stratum_P": true
+  },
+  "510": {
+    "separation": 0.9405366778373718,
+    "n_senses": 2,
+    "n_occ": 84,
+    "in_stratum_P": true
+  },
+  "1115": {
+    "separation": 0.12348973006010056,
+    "n_senses": 2,
+    "n_occ": 79,
+    "in_stratum_P": false
+  },
+  "1400": {
+    "separation": 0.4273569583892822,
+    "n_senses": 2,
+    "n_occ": 47,
+    "in_stratum_P": false
+  },
+  "2241": {
+    "separation": 0.18626001477241516,
+    "n_senses": 2,
+    "n_occ": 32,
+    "in_stratum_P": false
+  },
+  "2162": {
+    "separation": 0.9575484991073608,
+    "n_senses": 2,
+    "n_occ": 179,
+    "in_stratum_P": true
+  },
+  "360": {
+    "separation": 0.24664072692394257,
+    "n_senses": 2,
+    "n_occ": 60,
+    "in_stratum_P": false
+  },
+  "271": {
+    "separation": 0.12827159464359283,
+    "n_senses": 4,
+    "n_occ": 40,
+    "in_stratum_P": false
+  },
+  "276": {
+    "separation": 0.08352643251419067,
+    "n_senses": 3,
+    "n_occ": 65,
+    "in_stratum_P": false
+  },
+  "777": {
+    "separation": 0.06138986349105835,
+    "n_senses": 2,
+    "n_occ": 78,
+    "in_stratum_P": false
+  },
+  "1502": {
+    "separation": 0.9236363768577576,
+    "n_senses": 2,
+    "n_occ": 32,
+    "in_stratum_P": true
+  },
+  "1175": {
+    "separation": 0.11887697130441666,
+    "n_senses": 2,
+    "n_occ": 42,
+    "in_stratum_P": false
+  },
+  "428": {
+    "separation": 0.062463775277137756,
+    "n_senses": 2,
+    "n_occ": 135,
+    "in_stratum_P": false
+  },
+  "523": {
+    "separation": 0.1571670025587082,
+    "n_senses": 2,
+    "n_occ": 51,
+    "in_stratum_P": false
+  },
+  "339": {
+    "separation": 0.09584760665893555,
+    "n_senses": 4,
+    "n_occ": 200,
+    "in_stratum_P": false
+  },
+  "1629": {
+    "separation": 0.33148446679115295,
+    "n_senses": 2,
+    "n_occ": 39,
+    "in_stratum_P": false
+  },
+  "1626": {
+    "separation": 0.1382243037223816,
+    "n_senses": 2,
+    "n_occ": 38,
+    "in_stratum_P": false
+  },
+  "898": {
+    "separation": 0.13853678107261658,
+    "n_senses": 2,
+    "n_occ": 39,
+    "in_stratum_P": false
+  },
+  "367": {
+    "separation": 0.2930409014225006,
+    "n_senses": 2,
+    "n_occ": 31,
+    "in_stratum_P": false
+  },
+  "770": {
+    "separation": 0.11651868373155594,
+    "n_senses": 4,
+    "n_occ": 69,
+    "in_stratum_P": false
+  },
+  "1566": {
+    "separation": 0.08519156277179718,
+    "n_senses": 4,
+    "n_occ": 30,
+    "in_stratum_P": false
+  },
+  "550": {
+    "separation": 0.9610628485679626,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": true
+  },
+  "587": {
+    "separation": 0.9503748416900635,
+    "n_senses": 2,
+    "n_occ": 109,
+    "in_stratum_P": true
+  },
+  "739": {
+    "separation": 0.09305194020271301,
+    "n_senses": 3,
+    "n_occ": 66,
+    "in_stratum_P": false
+  },
+  "2233": {
+    "separation": 0.9269037246704102,
+    "n_senses": 2,
+    "n_occ": 32,
+    "in_stratum_P": true
+  },
+  "2995": {
+    "separation": 0.9368880987167358,
+    "n_senses": 2,
+    "n_occ": 35,
+    "in_stratum_P": true
+  },
+  "886": {
+    "separation": 0.1643100082874298,
+    "n_senses": 3,
+    "n_occ": 53,
+    "in_stratum_P": false
+  },
+  "1708": {
+    "separation": 0.2585861086845398,
+    "n_senses": 2,
+    "n_occ": 45,
+    "in_stratum_P": false
+  },
+  "938": {
+    "separation": 0.14742973446846008,
+    "n_senses": 2,
+    "n_occ": 35,
+    "in_stratum_P": false
+  },
+  "649": {
+    "separation": 0.08700668066740036,
+    "n_senses": 3,
+    "n_occ": 75,
+    "in_stratum_P": false
+  },
+  "655": {
+    "separation": 0.17344634234905243,
+    "n_senses": 3,
+    "n_occ": 31,
+    "in_stratum_P": false
+  },
+  "477": {
+    "separation": 0.08118492364883423,
+    "n_senses": 2,
+    "n_occ": 123,
+    "in_stratum_P": false
+  },
+  "788": {
+    "separation": 0.0954352617263794,
+    "n_senses": 3,
+    "n_occ": 47,
+    "in_stratum_P": false
+  },
+  "706": {
+    "separation": 0.9617906808853149,
+    "n_senses": 2,
+    "n_occ": 106,
+    "in_stratum_P": true
+  },
+  "1718": {
+    "separation": 0.14803437888622284,
+    "n_senses": 2,
+    "n_occ": 38,
+    "in_stratum_P": false
+  },
+  "5081": {
+    "separation": 0.3525256812572479,
+    "n_senses": 2,
+    "n_occ": 31,
+    "in_stratum_P": false
+  },
+  "554": {
+    "separation": 0.11561256647109985,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": false
+  },
+  "509": {
+    "separation": 0.18650737404823303,
+    "n_senses": 2,
+    "n_occ": 36,
+    "in_stratum_P": false
+  },
+  "547": {
+    "separation": 0.9609267711639404,
+    "n_senses": 2,
+    "n_occ": 200,
+    "in_stratum_P": true
+  },
+  "925": {
+    "separation": 0.1697964072227478,
+    "n_senses": 2,
+    "n_occ": 84,
+    "in_stratum_P": false
+  },
+  "1271": {
+    "separation": 0.31368008255958557,
+    "n_senses": 2,
+    "n_occ": 46,
+    "in_stratum_P": false
+  },
+  "1218": {
+    "separation": 0.13207709789276123,
+    "n_senses": 4,
+    "n_occ": 44,
+    "in_stratum_P": false
+  },
+  "714": {
+    "separation": 0.12435340881347656,
+    "n_senses": 2,
+    "n_occ": 72,
+    "in_stratum_P": false
+  },
+  "683": {
+    "separation": 0.9573886394500732,
+    "n_senses": 2,
+    "n_occ": 65,
+    "in_stratum_P": true
+  },
+  "995": {
+    "separation": 0.21286419034004211,
+    "n_senses": 2,
+    "n_occ": 49,
+    "in_stratum_P": false
+  },
+  "4635": {
+    "separation": 0.19988201558589935,
+    "n_senses": 2,
+    "n_occ": 35,
+    "in_stratum_P": false
+  },
+  "314": {
+    "separation": 0.9453579783439636,
+    "n_senses": 2,
+    "n_occ": 96,
+    "in_stratum_P": true
+  },
+  "2647": {
+    "separation": 0.08335083723068237,
+    "n_senses": 3,
+    "n_occ": 42,
+    "in_stratum_P": false
+  },
+  "546": {
+    "separation": 0.28792881965637207,
+    "n_senses": 2,
+    "n_occ": 74,
+    "in_stratum_P": false
+  },
+  "1628": {
+    "separation": 0.09757538884878159,
+    "n_senses": 3,
+    "n_occ": 35,
+    "in_stratum_P": false
+  },
+  "881": {
+    "separation": 0.12437925487756729,
+    "n_senses": 2,
+    "n_occ": 31,
+    "in_stratum_P": false
+  },
+  "1052": {
+    "separation": 0.40403422713279724,
+    "n_senses": 3,
+    "n_occ": 38,
+    "in_stratum_P": false
+  },
+  "679": {
+    "separation": 0.2985270321369171,
+    "n_senses": 2,
+    "n_occ": 120,
+    "in_stratum_P": false
+  },
+  "878": {
+    "separation": 0.9398865103721619,
+    "n_senses": 2,
+    "n_occ": 49,
+    "in_stratum_P": true
+  },
+  "2826": {
+    "separation": 0.20357339084148407,
+    "n_senses": 2,
+    "n_occ": 40,
+    "in_stratum_P": false
+  },
+  "2107": {
+    "separation": 0.29499906301498413,
+    "n_senses": 2,
+    "n_occ": 30,
+    "in_stratum_P": false
+  },
+  "337": {
+    "separation": 0.16689527034759521,
+    "n_senses": 4,
+    "n_occ": 32,
+    "in_stratum_P": false
+  },
+  "1811": {
+    "separation": 0.11265697330236435,
+    "n_senses": 4,
+    "n_occ": 54,
+    "in_stratum_P": false
+  },
+  "1568": {
+    "separation": 0.9404280185699463,
+    "n_senses": 2,
+    "n_occ": 63,
+    "in_stratum_P": true
+  },
+  "399": {
+    "separation": 0.30062273144721985,
+    "n_senses": 2,
+    "n_occ": 54,
+    "in_stratum_P": false
+  },
+  "1171": {
+    "separation": 0.14497165381908417,
+    "n_senses": 2,
+    "n_occ": 30,
+    "in_stratum_P": false
+  },
+  "309": {
+    "separation": 0.9406191110610962,
+    "n_senses": 2,
+    "n_occ": 40,
+    "in_stratum_P": true
+  },
+  "5337": {
+    "separation": 0.15116840600967407,
+    "n_senses": 2,
+    "n_occ": 37,
+    "in_stratum_P": false
+  },
+  "531": {
+    "separation": 0.4884267747402191,
+    "n_senses": 2,
+    "n_occ": 40,
+    "in_stratum_P": false
+  },
+  "1022": {
+    "separation": 0.9442591071128845,
+    "n_senses": 2,
+    "n_occ": 68,
+    "in_stratum_P": true
+  },
+  "3945": {
+    "separation": 0.23212352395057678,
+    "n_senses": 2,
+    "n_occ": 30,
+    "in_stratum_P": false
+  },
+  "3035": {
+    "separation": 0.9325354695320129,
+    "n_senses": 2,
+    "n_occ": 34,
+    "in_stratum_P": true
+  },
+  "1550": {
+    "separation": 0.9494592547416687,
+    "n_senses": 2,
+    "n_occ": 48,
+    "in_stratum_P": true
+  },
+  "1110": {
+    "separation": 0.09544560313224792,
+    "n_senses": 4,
+    "n_occ": 37,
+    "in_stratum_P": false
+  },
+  "11": {
+    "separation": 0.36879512667655945,
+    "n_senses": 3,
+    "n_occ": 117,
+    "in_stratum_P": false
+  },
+  "767": {
+    "separation": 0.9358820915222168,
+    "n_senses": 2,
+    "n_occ": 48,
+    "in_stratum_P": true
+  },
+  "3482": {
+    "separation": 0.11622802913188934,
+    "n_senses": 3,
+    "n_occ": 44,
+    "in_stratum_P": false
+  },
+  "402": {
+    "separation": 0.9418449997901917,
+    "n_senses": 2,
+    "n_occ": 47,
+    "in_stratum_P": true
+  },
+  "274": {
+    "separation": 0.08037655055522919,
+    "n_senses": 2,
+    "n_occ": 71,
+    "in_stratum_P": false
+  },
+  "1364": {
+    "separation": 0.26190119981765747,
+    "n_senses": 2,
+    "n_occ": 48,
+    "in_stratum_P": false
+  },
+  "1296": {
+    "separation": 0.17788010835647583,
+    "n_senses": 2,
+    "n_occ": 41,
+    "in_stratum_P": false
+  },
+  "311": {
+    "separation": 0.09945867955684662,
+    "n_senses": 3,
+    "n_occ": 30,
+    "in_stratum_P": false
+  },
+  "2932": {
+    "separation": 0.3197582960128784,
+    "n_senses": 2,
+    "n_occ": 31,
+    "in_stratum_P": false
+  },
+  "4518": {
+    "separation": 0.5474489331245422,
+    "n_senses": 2,
+    "n_occ": 41,
+    "in_stratum_P": true
+  },
+  "352": {
+    "separation": 0.13375139236450195,
+    "n_senses": 2,
+    "n_occ": 113,
+    "in_stratum_P": false
+  },
+  "750": {
+    "separation": 0.07997004687786102,
+    "n_senses": 3,
+    "n_occ": 46,
+    "in_stratum_P": false
+  },
+  "7703": {
+    "separation": 0.9456943273544312,
+    "n_senses": 2,
+    "n_occ": 46,
+    "in_stratum_P": true
+  },
+  "4631": {
+    "separation": 0.22750972211360931,
+    "n_senses": 2,
+    "n_occ": 63,
+    "in_stratum_P": false
+  },
+  "2615": {
+    "separation": 0.12608599662780762,
+    "n_senses": 3,
+    "n_occ": 34,
+    "in_stratum_P": false
+  },
+  "1248": {
+    "separation": 0.30522698163986206,
+    "n_senses": 2,
+    "n_occ": 111,
+    "in_stratum_P": false
+  },
+  "1438": {
+    "separation": 0.14261268079280853,
+    "n_senses": 2,
+    "n_occ": 34,
+    "in_stratum_P": false
+  },
+  "2627": {
+    "separation": 0.10962072014808655,
+    "n_senses": 2,
+    "n_occ": 50,
+    "in_stratum_P": false
+  },
+  "2520": {
+    "separation": 0.9414390325546265,
+    "n_senses": 2,
+    "n_occ": 42,
+    "in_stratum_P": true
+  },
+  "2159": {
+    "separation": 0.28494200110435486,
+    "n_senses": 2,
+    "n_occ": 31,
+    "in_stratum_P": false
+  },
+  "838": {
+    "separation": 0.172795370221138,
+    "n_senses": 3,
+    "n_occ": 31,
+    "in_stratum_P": false
+  },
+  "1181": {
+    "separation": 0.08583078533411026,
+    "n_senses": 4,
+    "n_occ": 36,
+    "in_stratum_P": false
+  },
+  "1204": {
+    "separation": 0.48819291591644287,
+    "n_senses": 2,
+    "n_occ": 30,
+    "in_stratum_P": false
+  },
+  "867": {
+    "separation": 0.0916995108127594,
+    "n_senses": 3,
+    "n_occ": 82,
+    "in_stratum_P": false
+  },
+  "347": {
+    "separation": 0.3027661442756653,
+    "n_senses": 2,
+    "n_occ": 40,
+    "in_stratum_P": false
+  },
+  "720": {
+    "separation": 0.1436883956193924,
+    "n_senses": 3,
+    "n_occ": 39,
+    "in_stratum_P": false
+  },
+  "12877": {
+    "separation": 0.14763878285884857,
+    "n_senses": 2,
+    "n_occ": 50,
+    "in_stratum_P": false
+  },
+  "1542": {
+    "separation": 0.2094050794839859,
+    "n_senses": 2,
+    "n_occ": 35,
+    "in_stratum_P": false
+  },
+  "3170": {
+    "separation": 0.23707567155361176,
+    "n_senses": 3,
+    "n_occ": 35,
+    "in_stratum_P": false
+  },
+  "657": {
+    "separation": 0.20034834742546082,
+    "n_senses": 2,
+    "n_occ": 32,
+    "in_stratum_P": false
+  },
+  "285": {
+    "separation": 0.9454313516616821,
+    "n_senses": 2,
+    "n_occ": 63,
+    "in_stratum_P": true
+  },
+  "1444": {
+    "separation": 0.1794838309288025,
+    "n_senses": 2,
+    "n_occ": 54,
+    "in_stratum_P": false
+  },
+  "812": {
+    "separation": 0.12819240987300873,
+    "n_senses": 2,
+    "n_occ": 48,
+    "in_stratum_P": false
+  },
+  "1230": {
+    "separation": 0.12284313887357712,
+    "n_senses": 3,
+    "n_occ": 30,
+    "in_stratum_P": false
+  },
+  "1578": {
+    "separation": 0.4130679965019226,
+    "n_senses": 2,
+    "n_occ": 42,
+    "in_stratum_P": false
+  },
+  "1829": {
+    "separation": 0.1257137805223465,
+    "n_senses": 2,
+    "n_occ": 34,
+    "in_stratum_P": false
+  },
+  "1315": {
+    "separation": 0.23891563713550568,
+    "n_senses": 2,
+    "n_occ": 35,
+    "in_stratum_P": false
+  },
+  "291": {
+    "separation": 0.124118372797966,
+    "n_senses": 4,
+    "n_occ": 30,
+    "in_stratum_P": false
+  },
+  "642": {
+    "separation": 0.14244040846824646,
+    "n_senses": 2,
+    "n_occ": 55,
+    "in_stratum_P": false
+  },
+  "597": {
+    "separation": 0.07571059465408325,
+    "n_senses": 2,
+    "n_occ": 45,
+    "in_stratum_P": false
+  },
+  "376": {
+    "separation": 0.27922743558883667,
+    "n_senses": 2,
+    "n_occ": 32,
+    "in_stratum_P": false
+  },
+  "718": {
+    "separation": 0.09970015287399292,
+    "n_senses": 2,
+    "n_occ": 50,
+    "in_stratum_P": false
+  },
+  "400": {
+    "separation": 0.1953943818807602,
+    "n_senses": 4,
+    "n_occ": 48,
+    "in_stratum_P": false
+  },
+  "890": {
+    "separation": 0.14263175427913666,
+    "n_senses": 2,
+    "n_occ": 44,
+    "in_stratum_P": false
+  },
+  "807": {
+    "separation": 0.28989720344543457,
+    "n_senses": 2,
+    "n_occ": 34,
+    "in_stratum_P": false
+  },
+  "1182": {
+    "separation": 0.2077334076166153,
+    "n_senses": 2,
+    "n_occ": 50,
+    "in_stratum_P": false
+  },
+  "1021": {
+    "separation": 0.2311849147081375,
+    "n_senses": 3,
+    "n_occ": 31,
+    "in_stratum_P": false
+  },
+  "779": {
+    "separation": 0.243682399392128,
+    "n_senses": 3,
+    "n_occ": 33,
+    "in_stratum_P": false
+  },
+  "880": {
+    "separation": 0.9360376596450806,
+    "n_senses": 2,
+    "n_occ": 64,
+    "in_stratum_P": true
+  },
+  "1440": {
+    "separation": 0.11988210678100586,
+    "n_senses": 2,
+    "n_occ": 76,
+    "in_stratum_P": false
+  },
+  "1220": {
+    "separation": 0.9284518361091614,
+    "n_senses": 2,
+    "n_occ": 31,
+    "in_stratum_P": true
+  },
+  "362": {
+    "separation": 0.14388969540596008,
+    "n_senses": 4,
+    "n_occ": 80,
+    "in_stratum_P": false
+  },
+  "1105": {
+    "separation": 0.15602658689022064,
+    "n_senses": 4,
+    "n_occ": 32,
+    "in_stratum_P": false
+  },
+  "7627": {
+    "separation": 0.17983762919902802,
+    "n_senses": 3,
+    "n_occ": 32,
+    "in_stratum_P": false
+  },
+  "327": {
+    "separation": 0.29607492685317993,
+    "n_senses": 2,
+    "n_occ": 68,
+    "in_stratum_P": false
+  },
+  "1194": {
+    "separation": 0.10761027783155441,
+    "n_senses": 3,
+    "n_occ": 38,
+    "in_stratum_P": false
+  },
+  "1402": {
+    "separation": 0.2706744968891144,
+    "n_senses": 2,
+    "n_occ": 49,
+    "in_stratum_P": false
+  },
+  "5366": {
+    "separation": 0.1790466159582138,
+    "n_senses": 2,
+    "n_occ": 30,
+    "in_stratum_P": false
+  },
+  "743": {
+    "separation": 0.12126445025205612,
+    "n_senses": 2,
+    "n_occ": 31,
+    "in_stratum_P": false
+  },
+  "75": {
+    "separation": 0.2066017985343933,
+    "n_senses": 3,
+    "n_occ": 50,
+    "in_stratum_P": false
+  },
+  "515": {
+    "separation": 0.14511007070541382,
+    "n_senses": 3,
+    "n_occ": 32,
+    "in_stratum_P": false
+  },
+  "65": {
+    "separation": 0.9323071837425232,
+    "n_senses": 2,
+    "n_occ": 34,
+    "in_stratum_P": true
+  },
+  "1390": {
+    "separation": 0.06569979339838028,
+    "n_senses": 4,
+    "n_occ": 45,
+    "in_stratum_P": false
+  },
+  "2988": {
+    "separation": 0.9320622086524963,
+    "n_senses": 2,
+    "n_occ": 31,
+    "in_stratum_P": true
+  },
+  "1466": {
+    "separation": 0.10002097487449646,
+    "n_senses": 4,
+    "n_occ": 36,
+    "in_stratum_P": false
+  },
+  "784": {
+    "separation": 0.946273684501648,
+    "n_senses": 2,
+    "n_occ": 141,
+    "in_stratum_P": true
+  },
+  "2106": {
+    "separation": 0.1930384784936905,
+    "n_senses": 4,
+    "n_occ": 35,
+    "in_stratum_P": false
+  },
+  "4097": {
+    "separation": 0.13805317878723145,
+    "n_senses": 4,
+    "n_occ": 41,
+    "in_stratum_P": false
+  },
+  "2254": {
+    "separation": 0.20761094987392426,
+    "n_senses": 3,
+    "n_occ": 33,
+    "in_stratum_P": false
+  },
+  "36933": {
+    "separation": 0.21344749629497528,
+    "n_senses": 2,
+    "n_occ": 42,
+    "in_stratum_P": false
+  },
+  "272": {
+    "separation": 0.14465442299842834,
+    "n_senses": 3,
+    "n_occ": 33,
+    "in_stratum_P": false
+  },
+  "1375": {
+    "separation": 0.20787782967090607,
+    "n_senses": 2,
+    "n_occ": 95,
+    "in_stratum_P": false
+  },
+  "520": {
+    "separation": 0.18509668111801147,
+    "n_senses": 2,
+    "n_occ": 35,
+    "in_stratum_P": false
+  },
+  "673": {
+    "separation": 0.12068291008472443,
+    "n_senses": 4,
+    "n_occ": 136,
+    "in_stratum_P": false
+  },
+  "83": {
+    "separation": 0.24762320518493652,
+    "n_senses": 4,
+    "n_occ": 32,
+    "in_stratum_P": false
+  },
+  "1641": {
+    "separation": 0.160533145070076,
+    "n_senses": 3,
+    "n_occ": 31,
+    "in_stratum_P": false
+  },
+  "905": {
+    "separation": 0.18385431170463562,
+    "n_senses": 4,
+    "n_occ": 32,
+    "in_stratum_P": false
+  },
+  "736": {
+    "separation": 0.21658296883106232,
+    "n_senses": 3,
+    "n_occ": 48,
+    "in_stratum_P": false
+  },
+  "364": {
+    "separation": 0.12104153633117676,
+    "n_senses": 4,
+    "n_occ": 38,
+    "in_stratum_P": false
+  },
+  "3417": {
+    "separation": 0.2531759440898895,
+    "n_senses": 2,
+    "n_occ": 34,
+    "in_stratum_P": false
+  },
+  "1690": {
+    "separation": 0.12479642778635025,
+    "n_senses": 2,
+    "n_occ": 35,
+    "in_stratum_P": false
+  },
+  "292": {
+    "separation": 0.9424335360527039,
+    "n_senses": 2,
+    "n_occ": 61,
+    "in_stratum_P": true
+  },
+  "996": {
+    "separation": 0.1578749567270279,
+    "n_senses": 3,
+    "n_occ": 31,
+    "in_stratum_P": false
+  },
+  "851": {
+    "separation": 0.14780867099761963,
+    "n_senses": 2,
+    "n_occ": 53,
+    "in_stratum_P": false
+  },
+  "363": {
+    "separation": 0.369005024433136,
+    "n_senses": 3,
+    "n_occ": 33,
+    "in_stratum_P": false
+  },
+  "2547": {
+    "separation": 0.37520915269851685,
+    "n_senses": 2,
+    "n_occ": 38,
+    "in_stratum_P": false
+  },
+  "10117": {
+    "separation": 0.9429711699485779,
+    "n_senses": 2,
+    "n_occ": 39,
+    "in_stratum_P": true
+  },
+  "1692": {
+    "separation": 0.12277477979660034,
+    "n_senses": 3,
+    "n_occ": 32,
+    "in_stratum_P": false
+  },
+  "1448": {
+    "separation": 0.13523587584495544,
+    "n_senses": 2,
+    "n_occ": 35,
+    "in_stratum_P": false
+  },
+  "968": {
+    "separation": 0.9504808187484741,
+    "n_senses": 2,
+    "n_occ": 71,
+    "in_stratum_P": true
+  },
+  "375": {
+    "separation": 0.278131365776062,
+    "n_senses": 4,
+    "n_occ": 43,
+    "in_stratum_P": false
+  },
+  "350": {
+    "separation": 0.14442770183086395,
+    "n_senses": 3,
+    "n_occ": 37,
+    "in_stratum_P": false
+  },
+  "2312": {
+    "separation": 0.13028301298618317,
+    "n_senses": 4,
+    "n_occ": 36,
+    "in_stratum_P": false
+  },
+  "14939": {
+    "separation": 0.9400332570075989,
+    "n_senses": 2,
+    "n_occ": 38,
+    "in_stratum_P": true
+  },
+  "41324": {
+    "separation": 0.9406547546386719,
+    "n_senses": 2,
+    "n_occ": 39,
+    "in_stratum_P": true
+  },
+  "1622": {
+    "separation": 0.10651441663503647,
+    "n_senses": 4,
+    "n_occ": 60,
+    "in_stratum_P": false
+  },
+  "9481": {
+    "separation": 0.1382262408733368,
+    "n_senses": 4,
+    "n_occ": 36,
+    "in_stratum_P": false
+  },
+  "1700": {
+    "separation": 0.20147378742694855,
+    "n_senses": 3,
+    "n_occ": 47,
+    "in_stratum_P": false
+  },
+  "1029": {
+    "separation": 0.17607806622982025,
+    "n_senses": 2,
+    "n_occ": 35,
+    "in_stratum_P": false
+  },
+  "1971": {
+    "separation": 0.9295121431350708,
+    "n_senses": 2,
+    "n_occ": 32,
+    "in_stratum_P": true
+  },
+  "1176": {
+    "separation": 0.0966181755065918,
+    "n_senses": 4,
+    "n_occ": 44,
+    "in_stratum_P": false
+  },
+  "1775": {
+    "separation": 0.2229306697845459,
+    "n_senses": 2,
+    "n_occ": 47,
+    "in_stratum_P": false
+  },
+  "1031": {
+    "separation": 0.16130331158638,
+    "n_senses": 3,
+    "n_occ": 32,
+    "in_stratum_P": false
+  },
+  "4074": {
+    "separation": 0.155250683426857,
+    "n_senses": 3,
+    "n_occ": 43,
+    "in_stratum_P": false
+  },
+  "5062": {
+    "separation": 0.11611700057983398,
+    "n_senses": 4,
+    "n_occ": 118,
+    "in_stratum_P": false
+  },
+  "7526": {
+    "separation": 0.18851666152477264,
+    "n_senses": 3,
+    "n_occ": 34,
+    "in_stratum_P": false
+  },
+  "1593": {
+    "separation": 0.15746134519577026,
+    "n_senses": 3,
+    "n_occ": 36,
+    "in_stratum_P": false
+  },
+  "81": {
+    "separation": 0.3945179879665375,
+    "n_senses": 2,
+    "n_occ": 43,
+    "in_stratum_P": false
+  },
+  "2493": {
+    "separation": 0.18744762241840363,
+    "n_senses": 2,
+    "n_occ": 31,
+    "in_stratum_P": false
+  },
+  "7937": {
+    "separation": 0.11156311631202698,
+    "n_senses": 2,
+    "n_occ": 31,
+    "in_stratum_P": false
+  },
+  "1633": {
+    "separation": 0.06710999459028244,
+    "n_senses": 4,
+    "n_occ": 68,
+    "in_stratum_P": false
+  },
+  "7425": {
+    "separation": 0.2148643434047699,
+    "n_senses": 2,
+    "n_occ": 34,
+    "in_stratum_P": false
+  },
+  "305": {
+    "separation": 0.2913016378879547,
+    "n_senses": 4,
+    "n_occ": 34,
+    "in_stratum_P": false
+  },
+  "39692": {
+    "separation": 0.25016123056411743,
+    "n_senses": 2,
+    "n_occ": 41,
+    "in_stratum_P": false
+  },
+  "2646": {
+    "separation": 0.20146223902702332,
+    "n_senses": 3,
+    "n_occ": 37,
+    "in_stratum_P": false
+  },
+  "430": {
+    "separation": 0.1719978302717209,
+    "n_senses": 2,
+    "n_occ": 43,
+    "in_stratum_P": false
+  },
+  "1168": {
+    "separation": 0.4667758345603943,
+    "n_senses": 2,
+    "n_occ": 72,
+    "in_stratum_P": false
+  },
+  "4627": {
+    "separation": 0.5400201678276062,
+    "n_senses": 2,
+    "n_occ": 44,
+    "in_stratum_P": true
+  },
+  "47681": {
+    "separation": 0.18029488623142242,
+    "n_senses": 2,
+    "n_occ": 43,
+    "in_stratum_P": false
+  },
+  "89": {
+    "separation": 0.938029408454895,
+    "n_senses": 2,
+    "n_occ": 61,
+    "in_stratum_P": true
+  },
+  "3517": {
+    "separation": 0.1812620460987091,
+    "n_senses": 3,
+    "n_occ": 38,
+    "in_stratum_P": false
+  },
+  "6215": {
+    "separation": 0.06398327648639679,
+    "n_senses": 4,
+    "n_occ": 91,
+    "in_stratum_P": false
+  },
+  "14075": {
+    "separation": 0.1059761568903923,
+    "n_senses": 2,
+    "n_occ": 70,
+    "in_stratum_P": false
+  },
+  "43844": {
+    "separation": 0.1395830512046814,
+    "n_senses": 2,
+    "n_occ": 100,
+    "in_stratum_P": false
+  },
+  "11858": {
+    "separation": 0.9596585631370544,
+    "n_senses": 2,
+    "n_occ": 175,
+    "in_stratum_P": true
+  },
+  "22215": {
+    "separation": 0.9673213958740234,
+    "n_senses": 2,
+    "n_occ": 32,
+    "in_stratum_P": true
+  },
+  "6365": {
+    "separation": 0.12238343805074692,
+    "n_senses": 2,
+    "n_occ": 30,
+    "in_stratum_P": false
+  },
+  "11871": {
+    "separation": 0.09124014526605606,
+    "n_senses": 2,
+    "n_occ": 51,
+    "in_stratum_P": false
+  },
+  "26462": {
+    "separation": 0.9330492615699768,
+    "n_senses": 2,
+    "n_occ": 31,
+    "in_stratum_P": true
+  },
+  "5770": {
+    "separation": 0.09896598011255264,
+    "n_senses": 2,
+    "n_occ": 83,
+    "in_stratum_P": false
+  },
+  "1703": {
+    "separation": 0.269790381193161,
+    "n_senses": 2,
+    "n_occ": 31,
+    "in_stratum_P": false
+  },
+  "7348": {
+    "separation": 0.9665897488594055,
+    "n_senses": 2,
+    "n_occ": 37,
+    "in_stratum_P": true
+  },
+  "826": {
+    "separation": 0.24932318925857544,
+    "n_senses": 2,
+    "n_occ": 30,
+    "in_stratum_P": false
+  },
+  "3869": {
+    "separation": 0.10735640674829483,
+    "n_senses": 2,
+    "n_occ": 93,
+    "in_stratum_P": false
+  },
+  "6147": {
+    "separation": 0.20082813501358032,
+    "n_senses": 4,
+    "n_occ": 32,
+    "in_stratum_P": false
+  },
+  "27076": {
+    "separation": 0.1016826257109642,
+    "n_senses": 3,
+    "n_occ": 31,
+    "in_stratum_P": false
+  },
+  "14545": {
+    "separation": 0.12913858890533447,
+    "n_senses": 3,
+    "n_occ": 86,
+    "in_stratum_P": false
+  },
+  "9551": {
+    "separation": 0.1628524512052536,
+    "n_senses": 3,
+    "n_occ": 45,
+    "in_stratum_P": false
+  },
+  "3701": {
+    "separation": 0.485737144947052,
+    "n_senses": 2,
+    "n_occ": 32,
+    "in_stratum_P": false
+  },
+  "8836": {
+    "separation": 0.45900171995162964,
+    "n_senses": 3,
+    "n_occ": 55,
+    "in_stratum_P": false
+  },
+  "8872": {
+    "separation": 0.09629188477993011,
+    "n_senses": 2,
+    "n_occ": 72,
+    "in_stratum_P": false
+  },
+  "10752": {
+    "separation": 0.08873666077852249,
+    "n_senses": 4,
+    "n_occ": 35,
+    "in_stratum_P": false
+  },
+  "10796": {
+    "separation": 0.0869474858045578,
+    "n_senses": 3,
+    "n_occ": 38,
+    "in_stratum_P": false
+  },
+  "6317": {
+    "separation": 0.1254698634147644,
+    "n_senses": 2,
+    "n_occ": 30,
+    "in_stratum_P": false
+  },
+  "3529": {
+    "separation": 0.2064531296491623,
+    "n_senses": 2,
+    "n_occ": 43,
+    "in_stratum_P": false
+  },
+  "7142": {
+    "separation": 0.09560858458280563,
+    "n_senses": 4,
+    "n_occ": 38,
+    "in_stratum_P": false
+  },
+  "44684": {
+    "separation": 0.5674177408218384,
+    "n_senses": 2,
+    "n_occ": 30,
+    "in_stratum_P": true
+  },
+  "18315": {
+    "separation": 0.6494805216789246,
+    "n_senses": 2,
+    "n_occ": 30,
+    "in_stratum_P": true
+  },
+  "8546": {
+    "separation": 0.22624936699867249,
+    "n_senses": 2,
+    "n_occ": 30,
+    "in_stratum_P": false
+  },
+  "13616": {
+    "separation": 0.4723573625087738,
+    "n_senses": 2,
+    "n_occ": 82,
+    "in_stratum_P": false
+  },
+  "16111": {
+    "separation": 0.1409372240304947,
+    "n_senses": 3,
+    "n_occ": 82,
+    "in_stratum_P": false
+  },
+  "33287": {
+    "separation": 0.5194364786148071,
+    "n_senses": 2,
+    "n_occ": 37,
+    "in_stratum_P": true
+  },
+  "48471": {
+    "separation": 0.9477508664131165,
+    "n_senses": 2,
+    "n_occ": 53,
+    "in_stratum_P": true
+  },
+  "43": {
+    "separation": 0.12907180190086365,
+    "n_senses": 2,
+    "n_occ": 31,
+    "in_stratum_P": false
+  },
+  "47": {
+    "separation": 0.30702781677246094,
+    "n_senses": 3,
+    "n_occ": 30,
+    "in_stratum_P": false
+  },
+  "39775": {
+    "separation": 0.22292020916938782,
+    "n_senses": 3,
+    "n_occ": 118,
+    "in_stratum_P": false
+  },
+  "11346": {
+    "separation": 0.4587361216545105,
+    "n_senses": 2,
+    "n_occ": 30,
+    "in_stratum_P": false
+  },
+  "46811": {
+    "separation": 0.9587805867195129,
+    "n_senses": 2,
+    "n_occ": 143,
+    "in_stratum_P": true
+  },
+  "30923": {
+    "separation": 0.13101379573345184,
+    "n_senses": 4,
+    "n_occ": 41,
+    "in_stratum_P": false
+  },
+  "33995": {
+    "separation": 0.10678023099899292,
+    "n_senses": 3,
+    "n_occ": 84,
+    "in_stratum_P": false
+  },
+  "11527": {
+    "separation": 0.0980149507522583,
+    "n_senses": 3,
+    "n_occ": 34,
+    "in_stratum_P": false
+  },
+  "36868": {
+    "separation": 0.13489121198654175,
+    "n_senses": 2,
+    "n_occ": 31,
+    "in_stratum_P": false
+  },
+  "37081": {
+    "separation": 0.34767740964889526,
+    "n_senses": 4,
+    "n_occ": 30,
+    "in_stratum_P": false
+  },
+  "15195": {
+    "separation": 0.9369329214096069,
+    "n_senses": 2,
+    "n_occ": 31,
+    "in_stratum_P": true
+  },
+  "2105": {
+    "separation": 0.4551597237586975,
+    "n_senses": 3,
+    "n_occ": 31,
+    "in_stratum_P": false
+  },
+  "6960": {
+    "separation": 0.9262527227401733,
+    "n_senses": 2,
+    "n_occ": 31,
+    "in_stratum_P": true
+  }
+}

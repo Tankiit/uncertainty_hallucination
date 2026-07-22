@@ -142,8 +142,8 @@ def verdict_from_ci(gap_mean: float, lo: float, hi: float,
     return "NULL (CI includes 0)"
 
 
-def single_split_indices(n: int, seed: int,
-                         train_frac: float = 0.6) -> np.ndarray:
+def single_split_indices(n: int, seed: int, train_frac: float = 0.6
+                         ) -> tuple[np.ndarray, np.ndarray]:
     """One permutation, sliced into one train/test split. Same split for every
     arm in a cell, so arms are directly comparable on identical test items."""
     rng = np.random.default_rng(seed)
