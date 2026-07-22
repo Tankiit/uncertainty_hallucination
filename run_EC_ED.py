@@ -1,31 +1,4 @@
 #!/usr/bin/env python3
-"""run_EC_ED.py — E-C (headline) + E-D (screen), the AAAI main experiments.
-
-E-C: hallucination detection AUROC of sense-routed width vs context-blind
-     width, STRATIFIED by position type. Surgical-improvement claim:
-         Stratum P (polysemous, measured-separation): ctx-W > fixed-W
-         Stratum M (monosemous):                      no difference
-     + controls: random-sense, placebo (freq-matched mono), shared/retrained.
-
-E-D: at Stratum P, sense-routed width passes the redundancy screen vs
-     max-BetP_R confidence (the parameter-free foil) where fixed-W does not.
-
-Substrate: TriviaQA (primary) / HaluEval (secondary), answer-span tokens,
-offset-aligned. Frozen GPT-2 (or any AutoModelForCausalLM via --model).
-
-Run order:
-  0. reuse frame from run_EA_gate.py (results_EA_frame.pt)
-  1. collect occurrences -> sense inventory (OD-1 measured separation)
-  2. build ContextFrame; train mass head on cluster CE (shared across frames)
-  3. label answer-span tokens (hallucinated vs correct)
-  4. compute fixed-W and ctx-W per answer-span token; stratify by P/M
-  5. E-C: paired-bootstrap AUROC delta per stratum + controls
-  6. E-D: screen (STC, rho_conf, partial W⊥err|conf) per stratum, both widths
-
-This is a SKELETON with the measurement code wired and the data-loading /
-training loops stubbed where they reuse existing RSUQ components. Stubs are
-marked TODO and point at the component to reuse.
-"""
 from __future__ import annotations
 import argparse, json, sys, os
 import numpy as np
@@ -37,16 +10,13 @@ DEVICE = ("mps" if torch.backends.mps.is_available()
           else "cuda" if torch.cuda.is_available() else "cpu")
 
 
-# ============================================================ data + labels
-from rsuq.qa_data import load_qa_instances   # real loaders (HaluEval/TriviaQA)
+                                                                            
+from rsuq.qa_data import load_qa_instances                                     
 
 
 @torch.inference_mode()
 def score_answer_tokens(model, tokenizer, frame, ctx_frame, mass_head,
                         instances, pool="last4_mean", span_mode="first"):
-    """Per answer-span token: fixed-W, ctx-W, max-BetP_R confidence, error
-    label, and whether the token is in Stratum P. Uses offset alignment to
-    map the answer char span to token positions (rsuq.align)."""
     from rsuq.align import map_span_to_tokens
     from rsuq.core.beliefs import within_cluster_q, ranked_pignistic
     from rsuq.core.signals import credal_width
@@ -61,8 +31,8 @@ def score_answer_tokens(model, tokenizer, frame, ctx_frame, mass_head,
         tok_idx = map_span_to_tokens(tokenizer, text, span[0], span[1], enc)
         if not tok_idx:
             continue
-        # span_mode: 'first' = first answer-span token (deferral-honest, the
-        # per-token correctness convention); 'span' = all answer-span tokens.
+                                                                            
+                                                                             
         if span_mode == "first":
             tok_idx = tok_idx[:1]
         out = model(ids, output_hidden_states=(pool == "last4_mean"))
@@ -76,9 +46,9 @@ def score_answer_tokens(model, tokenizer, frame, ctx_frame, mass_head,
             p_t = torch.softmax(logits[t], -1).cpu()
             m_t = mass_head.masses(h_t.to(DEVICE)).cpu()
             q_t = within_cluster_q(p_t, frame.kappa, frame.K)
-            # fixed frame
+                         
             W_fix = float(credal_width(m_t, frame.sizes))
-            # context frame: per-position kappa_t, sizes_t from h_t
+                                                                   
             kap_t, sz_t = ctx_frame.assignments(h_t.to(DEVICE))
             W_ctx = float(credal_width(m_t, sz_t.cpu()))
             bp = ranked_pignistic(m_t, q_t, frame.kappa, frame.sizes, 1.0)
@@ -96,7 +66,7 @@ def score_answer_tokens(model, tokenizer, frame, ctx_frame, mass_head,
     return rows
 
 
-# ================================================================= E-C / E-D
+                                                                             
 def auroc_delta_ci(a, b, y, B=2000, seed=0):
     from sklearn.metrics import roc_auc_score
     a, b, y = map(np.asarray, (a, b, y))
@@ -207,12 +177,12 @@ def main():
     from datasets import load_dataset
     d = model.config.hidden_size
 
-    # 1. corpus blocks (WikiText) for occurrences + head training
+                                                                 
     wt = load_dataset("wikitext", "wikitext-2-raw-v1", split="train")
     texts = [t for t in wt["text"] if len(t.strip()) > 200][:args.n_docs]
     blocks = chunk_texts(tok, texts, block_size=256, max_blocks=args.train_blocks)
 
-    # candidate tokens for senses: the most frequent token ids in the corpus
+                                                                            
     flat = blocks.flatten()
     freq = torch.bincount(flat, minlength=model.config.vocab_size)
     candidate_ids = set(torch.topk(freq, args.n_candidates).indices.tolist())
@@ -229,20 +199,20 @@ def main():
                              sense_centroids=inv["sense_centroids"],
                              sense_cluster=inv["sense_cluster"])
 
-    # 2. train the (shared) mass head on cached cluster-CE
+                                                          
     print("caching states + training mass head ...")
     cache = collect_states(model, blocks, device=DEVICE)
     head = MassHead(d_model=d, K=frame.K)
     train_mass_head(head, cache.h, cache.gold, frame, device=DEVICE,
                     epochs=args.epochs)
 
-    # 3-4. QA instances + per-answer-token scoring
+                                                  
     print(f"loading {args.dataset} + scoring answer tokens ...")
     instances = load_qa_instances(args.dataset, args.n)
     rows = score_answer_tokens(model, tok, frame, ctx_frame, head,
                                instances, span_mode=args.span_mode)
 
-    # 5-6. stratified E-C / E-D
+                               
     results = analyse(rows)
     results["meta"] = {"model": args.model, "dataset": args.dataset,
                        "n_rows": len(rows), "span_mode": args.span_mode,

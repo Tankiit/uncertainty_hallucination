@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-# check_tau_is_uninformative_smoothing.py
-# Formalizes why raising tau can't be the fix: shows tau-induced spread
-# is unconditional on input identity (same effect on every item), vs
-# genuine spread (input-dependent). Reuses the existing tau-sweep frame.
+                                         
+                                                                       
+                                                                    
+                                                                        
 
 import argparse
 import numpy as np
@@ -10,32 +10,24 @@ from scipy import stats
 
 
 def tau_smoothing_diagnostic(m_by_tau, item_ids):
-    """
-    m_by_tau: dict[tau] -> (n_items, K) mass matrix, from the existing
-              tau-sweep run (already computed, just re-load).
-    Tests: does raising tau change EVERY item's peakedness by roughly the
-    same multiplicative amount (= pure smoothing, input-independent),
-    or does it change peakedness differentially depending on the item
-    (= tau is revealing something input-specific)?
-    """
     taus = sorted(m_by_tau.keys())
     max_mass = {t: m_by_tau[t].max(axis=1) for t in taus}
 
-    # if smoothing is uniform, log(max_mass) at different taus should be
-    # near-perfectly rank-correlated (same ordering of items, just shifted)
+                                                                        
+                                                                           
     results = {}
     for i in range(1, len(taus)):
         t0, t1 = taus[i-1], taus[i]
         rho = stats.spearmanr(max_mass[t0], max_mass[t1])[0]
         results[(t0, t1)] = rho
     return results
-    # DECISION: rho ~1.0 across all tau pairs -> confirms tau reorders
-    # nothing, it's pure monotone smoothing, same item ranking throughout.
-    # rho meaningfully < 1 somewhere -> tau IS revealing input-specific
-    # structure at that transition; worth inspecting which items flip.
+                                                                      
+                                                                          
+                                                                       
+                                                                      
 
 
-# ------------------------------------------------------------- frame + data
+                                                                            
 def fit_frame(H, K, seed):
     from sklearn.cluster import KMeans
     km = KMeans(K, random_state=seed, n_init=5).fit(H)
@@ -77,9 +69,9 @@ def main():
         centroids, sizes = fit_frame(H, args.k, sd)
         m_by_tau = {t: soft_mass(H, centroids, t) for t in args.taus}
         res = tau_smoothing_diagnostic(m_by_tau, item_ids)
-        # also record how far the median max-mass itself moves, so a high rho
-        # is not mistaken for "nothing changed" — the LEVEL shifts a lot even
-        # though the ORDER does not.
+                                                                             
+                                                                             
+                                    
         mm = {t: float(np.median(m_by_tau[t].max(1))) for t in args.taus}
         print(f"--- seed {sd} ---")
         print(f"  median max-mass by tau: " +

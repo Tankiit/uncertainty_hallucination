@@ -1,50 +1,3 @@
-"""
-toy_near_miss_discrimination_demo.py
-
-Third AAAI toy demo. Tests a claim NOT covered by
-toy_synthetic_mechanism_demo.py (which only tests r(W, density)).
-
-THE PRECISE CLAIM, STATED CORRECTLY (see chat -- the logical gap in the
-draft abstract): Claim C guarantees the SCALAR width W(m) is not a
-function of the SCALAR BetP(m). It says nothing about whether W, or the
-mass vector m, can identify WHICH alternative a model risks confusing.
-That's a separate claim, about the FULL MASS VECTOR's focal-set
-targeting -- NOT about scalar W, which cannot in principle carry
-"which alternative" information (two situations with identical W but
-mass on different focal sets are indistinguishable to the scalar).
-This demo tests the mass-vector claim on its own terms.
-
-OPERATIONALIZATION:
-  - K_confusion ground-truth confusion groups; each = several
-    "candidate answers" mutually confusable BY DEFINITION, independent
-    of representation-space position (same decoupling as the density
-    demo).
-  - For each item i: near_miss(i) = another item, SAME confusion group.
-    unrelated(i) = another item, DIFFERENT confusion group.
-  - THE TEST: does m_confusion(i) assign more mass to the focal set
-    containing near_miss(i) than to the one containing unrelated(i)?
-    Does m_geometric(i) do the same, or fail to, since its focal sets
-    are driven by spatial proximity, not true confusability?
-
-HONESTY NOTE: for the confusion construction, "mass concentrates on the
-true confusion group" is close to true BY DESIGN (Dirichlet-peaked on
-the ground-truth label) -- that's a construction check, not a finding.
-The real, could-go-either-way question is the GEOMETRIC arm: does
-spatial proximity happen to partially track true confusability too
-(e.g. if confusable items tend to sit closer for unrelated reasons), or
-does it fail as expected? Report both numbers; don't assume geometric
-fails.
-
-ASSUMPTIONS -- confirm before trusting output:
-  A1. Confusion-group size distribution not yet tuned to resemble any
-      real dataset's actual confusability structure -- purely
-      illustrative until calibrated against something real.
-  A2. Items with no same-group partner are dropped and counted, not
-      silently padded.
-  A3. Post-filter re-indexing (dropping invalid items) does not
-      currently re-check whether a DROPPED item was itself someone
-      else's near_miss/unrelated target -- flagged, not yet handled.
-"""
 
 import numpy as np
 from scipy import stats
@@ -109,8 +62,6 @@ def confusion_mass(confusion_group, k_confusion_groups, seed=0):
 
 
 def mass_on_partner(mass, partner_idx, item_hard_labels):
-    """mass[i, hard_label_of(partner_idx[i])] -- mass item i's own
-    vector assigns to the focal set partner_idx[i] itself landed in."""
     partner_labels = item_hard_labels[partner_idx]
     return mass[np.arange(len(mass)), partner_labels]
 
@@ -122,8 +73,8 @@ def run_discrimination_test(n=500, k_confusion_groups=20, k_geometric=20,
 
     X, confusion_group = X[valid], confusion_group[valid]
     near_miss_idx, unrelated_idx = near_miss_idx[valid], unrelated_idx[valid]
-    # TODO (A3): re-indexing after filtering doesn't yet re-check whether a
-    # DROPPED item was itself referenced as someone else's partner.
+                                                                           
+                                                                   
 
     m_geo, geo_hard_labels = geometric_mass(X, k_geometric, tau, seed=seed)
     m_conf = confusion_mass(confusion_group, k_confusion_groups, seed=seed)

@@ -1,11 +1,4 @@
 #!/usr/bin/env python3
-"""summarise_tier01.py — render results_tier01.json as the decision tables
-that Priority Experiments.md asks each experiment to produce.
-
-Reports mean +/- across seeds, and for the gap-based experiments carries the
-per-seed CI verdicts through so a result that is only significant on one seed
-cannot masquerade as a stable effect.
-"""
 from __future__ import annotations
 import json, sys
 import numpy as np
@@ -26,7 +19,7 @@ def main(path="results_tier01.json"):
       f"noise floor={cfg['noise_floor']}.")
     P(f"Confidence foil: {cfg['conf_foil']}. Split: {cfg['split']}.\n")
 
-    # ---------------------------------------------------------------- T0.2
+                                                                           
     P("## T0.2 — focal-set size distribution (is the cardinality channel alive?)\n")
     P("| K | pts/cluster | singletons | size min/med/max | width_coef range | width_coef std |")
     P("|---|---|---|---|---|---|")
@@ -39,7 +32,7 @@ def main(path="results_tier01.json"):
           f"[{r['width_coef_min']:.4f}, {r['width_coef_max']:.4f}] | "
           f"{r['width_coef_std']:.4f} |")
 
-    # ---------------------------------------------------------------- T0.1
+                                                                           
     P("\n## T0.1 — rho(W, err | conf) per arm (width vs supervised probe)\n")
     P("| arm | partial rho (mean±sd) | 95% CI (seed 0) | rho(W,err) | rho(W,conf) |")
     P("|---|---|---|---|---|")
@@ -51,7 +44,7 @@ def main(path="results_tier01.json"):
         P(f"| {arm} | {m:+.4f} ± {s:.4f} | [{r0['ci_lo']:+.4f}, {r0['ci_hi']:+.4f}] "
           f"| {mm:+.4f} | {mc:+.4f} |")
 
-    # ---------------------------------------------------------------- T0.3
+                                                                           
     P("\n## T0.3 — geometric vs recon mass (are two arms secretly one arm?)\n")
     rows = R["T0.3_geo_vs_recon"]
     for k, lbl in [("mean_total_variation", "mean TV(m_geo, m_recon)"),
@@ -61,7 +54,7 @@ def main(path="results_tier01.json"):
         m, s = agg(rows, k)
         P(f"- **{lbl}**: {m:.4f} ± {s:.4f}")
 
-    # ---------------------------------------------------------------- T1.1
+                                                                           
     P("\n## T1.1 — A7: cardinality vs cardinality-blind functionals\n")
     P("All four scalars come off the SAME mass vector; only `credal_width` uses |F_k|.\n")
     for arm, fns in R["T1.1_A7_cardinality"].items():
@@ -75,7 +68,7 @@ def main(path="results_tier01.json"):
             P(f"| {label} | {m:+.4f} ± {s:.4f} | "
               f"[{r0['gap_lo']:+.4f}, {r0['gap_hi']:+.4f}] | {vs} |")
 
-    # ---------------------------------------------------------------- T1.2
+                                                                           
     P("\n## T1.2 — A3: signal integrity (W vs permuted / moment-matched Gaussian)\n")
     for arm, vars_ in R["T1.2_A3_signal_integrity"].items():
         P(f"\n**arm: {arm}**\n")
@@ -88,7 +81,7 @@ def main(path="results_tier01.json"):
             P(f"| {label} | {m:+.4f} ± {s:.4f} | "
               f"[{r0['gap_lo']:+.4f}, {r0['gap_hi']:+.4f}] | {vs} |")
 
-    # ---------------------------------------------------------------- T1.3
+                                                                           
     P("\n## T1.3 — same-conf stratum: P(W_wrong > W_correct) at matched confidence\n")
     P("Chance = 0.500. `conf` column shows how well the logprob foil separates "
       "the same pairs (it collapses to chance as the band tightens, by construction).\n")

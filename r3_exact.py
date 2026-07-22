@@ -1,14 +1,4 @@
 #!/usr/bin/env python3
-"""r3_exact.py — R3 with EXACT conditioning on the landing cluster.
-
-Decile strata are coarse: the top size-decile spans hundreds of members, so
-residual within-stratum size variation can by itself produce a surviving gap
-and masquerade as "W carries something beyond size". Conditioning on the exact
-landing cluster removes size variation completely — within a cluster, every
-item has identical |F_k| and therefore identical landing coefficient.
-
-If a gap survives THIS, W genuinely carries information beyond landing size.
-"""
 from __future__ import annotations
 import argparse, json
 import numpy as np

@@ -1,42 +1,3 @@
-"""extract_hf.py — tiered extraction, HF-native, states-only.
-
-DESIGN CONSTRAINTS THIS SATISFIES
----------------------------------
-  * Public HF dataset  -> safetensors shards + parquet index, <50GB per file,
-                          per-cell licence metadata, loadable in shards.
-  * States only        -> no source text is redistributed. We ship measurements
-                          (hidden states, logits, attention) keyed by item_id,
-                          plus a loader that reconstructs text from the original
-                          dataset. Sidesteps derivative-redistribution entirely.
-  * One extraction     -> spans across layers (all poolings derived later),
-                          top-k logits (decoder frames), attention (evidence
-                          frames). Nothing pooled or framed at extract time.
-  * No sampling        -> deliberately deferred; it is the one construction that
-                          cannot be retrofitted from stored states, so if you
-                          want it later it is a second generation pass on Tier A.
-
-TIERS
------
-  A  full      2 cells   all layers, full head-avg attention, top-k    ~40 GB
-  B  standard  21 cells  8 probe layers, compact attention, top-k     ~180 GB
-  C  derived   —         pooled views / frames / widths (regenerable)   ~2 GB
-
-LAYOUT (mirrors the HF repo exactly)
-------------------------------------
-  {repo}/
-    README.md                      dataset card (licences per cell)
-    cells/{model}__{dataset}/
-        meta.json                  provenance: layers, tokenizer, code hash
-        index.parquet              item_id, shard, n_ans_tok, flags, licence
-        states/shard-{i:05d}.safetensors
-        logits/shard-{i:05d}.safetensors
-        attn/shard-{i:05d}.safetensors
-
-Usage:
-    modal run extract_hf.py::probe
-    modal run extract_hf.py::run_tier --tier B
-    modal run extract_hf.py::push --repo tanmoy/rsuq-latent
-"""
 import modal, json, hashlib, time, os
 
 app = modal.App("rsuq-extract-hf")
@@ -51,22 +12,22 @@ MODELS = {
     "qwen2_5_7b": "Qwen/Qwen2.5-7B-Instruct",
 }
 
-# licence + kind per dataset. `redistribute_text=False` everywhere by design,
-# but the licence string travels so downstream users inherit correct terms.
+                                                                             
+                                                                           
 DATASETS = {
-    # ChaosNLI's own README.txt states Creative Commons NON-COMMERCIAL 4.0 —
-    # not CC-BY-SA. The whole point of this field is that downstream users
-    # inherit correct terms, so the NC restriction has to travel with it.
+                                                                            
+                                                                          
+                                                                         
     "chaosnli":       dict(kind="disagreement", licence="CC-BY-NC-4.0",
                            upstream="ChaosNLI SNLI+MNLI (Nie et al. 2020) — NON-COMMERCIAL"),
     "chaosnli_alpha": dict(kind="disagreement", licence="CC-BY-NC-4.0",
                            upstream="ChaosNLI-alphaNLI (Nie et al. 2020) over ART — NON-COMMERCIAL"),
     "pavlick_nli":  dict(kind="disagreement", licence="CC-BY-4.0",
                          upstream="Pavlick & Kwiatkowski 2019"),
-    # NOT a disagreement cell despite the ambiguity framing: the adapter's meta
-    # carries n_answers (a COUNT of interpretations), not a distribution over a
-    # fixed label set, so there is no entropy to take and A1 cannot run on it.
-    # Marked accuracy so it extracts as an ordinary paired cell.
+                                                                               
+                                                                               
+                                                                              
+                                                                
     "ambigqa_kge2": dict(kind="accuracy", licence="CC-BY-SA-3.0",
                          upstream="AmbigQA / NaturalQuestions (share-alike)"),
     "truthfulqa":   dict(kind="accuracy", licence="Apache-2.0",
@@ -95,7 +56,6 @@ def layer_set(n, mode):
 def extract(model: str, dataset: str, tier: str = "B",
             topk: int = 50, attn_topm: int = 32, limit: int = 0,
             resume: bool = True, dtype: str = "bf16"):
-    """One (model,dataset) cell. Seed-independent — extraction is deterministic."""
     import torch, numpy as np, pandas as pd
     from transformers import AutoModelForCausalLM, AutoTokenizer
     from safetensors.numpy import save_file
@@ -118,21 +78,21 @@ def extract(model: str, dataset: str, tier: str = "B",
 
     mid = MODELS[model]
     tok = AutoTokenizer.from_pretrained(mid)
-    # bfloat16 by default, NOT float16. Qwen2.5-7B in fp16 produces NaN in the
-    # final layer for 5-100% of items depending on the cell: its intermediate
-    # activations overflow even though the stored states peak around 150, far
-    # under fp16's 65504 ceiling — so the overflow happens inside the layer,
-    # not in what we keep. bf16 has fp32's exponent range and cannot overflow
-    # here. Applied to every model so dtype is not a cross-model confound.
+                                                                              
+                                                                             
+                                                                             
+                                                                            
+                                                                             
+                                                                          
     DT = {"bf16": torch.bfloat16, "fp16": torch.float16, "fp32": torch.float32}
     net = AutoModelForCausalLM.from_pretrained(
         mid, torch_dtype=DT[dtype], device_map="cuda",
-        attn_implementation="eager").eval()          # eager: attentions available
+        attn_implementation="eager").eval()                                       
     L = net.config.num_hidden_layers
     keep = layer_set(L, "all" if full else "probe")
-    # attention rows exist only for real transformer layers, so hidden layer 0
-    # (embeddings) is dropped. attn[i] corresponds to attn_layers[i], NOT to
-    # keep[i] — downstream must use the attention_layers field in meta.json.
+                                                                              
+                                                                            
+                                                                            
     attn_layers = [l for l in keep if l >= 1]
 
     json.dump({
@@ -160,41 +120,41 @@ def extract(model: str, dataset: str, tier: str = "B",
         o = net(torch.cat([pid, aid], 1), output_hidden_states=True,
                 output_attentions=True)
         p, a = pid.shape[1], aid.shape[1]
-        # Unpaired ('main') cells pass ans="" -> a == 0, and slice(p-1, p-1) is
-        # EMPTY: every span would be (L, 0, d). safetensors stores zero-length
-        # arrays without complaint, so this fails silently and A1 gets nothing.
-        # Fall back to the final prompt position — the state that predicts the
-        # first continuation token, which is the question-side state A1 wants.
+                                                                               
+                                                                              
+                                                                               
+                                                                              
+                                                                              
         sl = slice(p - 1, p + a - 1) if a > 0 else slice(p - 1, p)
         lp = torch.log_softmax(o.logits[0, sl].float(), -1)
         tv, ti = lp.topk(topk, -1)
-        # attention FROM answer positions TO context, head-averaged per layer.
-        # INDEX SEMANTICS DIFFER from hidden_states and this is easy to get
-        # wrong: hidden_states has L+1 entries (index 0 = embeddings, before
-        # any attention), while attentions has L entries. So hidden layer l
-        # corresponds to attentions[l-1], and hidden layer 0 has no attention
-        # at all. Indexing attentions with `keep` directly overruns the tuple.
+                                                                              
+                                                                           
+                                                                            
+                                                                           
+                                                                             
+                                                                              
         A = torch.stack([o.attentions[l - 1][0].mean(0)[sl, :p]
-                         for l in attn_layers])                  # (len(attn_layers), a, p)
+                         for l in attn_layers])                                            
         if full:
             attn = A.half().cpu().numpy()
             attn_idx = None
-        else:                                   # compact: top-m attended positions
+        else:                                                                      
             v, ix = A.topk(min(attn_topm, p), dim=-1)
             attn, attn_idx = v.half().cpu().numpy(), ix.int().cpu().numpy()
         h = np.stack([o.hidden_states[l][0, sl].float().cpu().numpy() for l in keep])
         assert h.shape[1] > 0, f"empty span (a={a}, p={p}) — would store nothing"
-        # Fail loudly rather than persist NaN. A silently-corrupted cell only
-        # surfaces much later as "KMeans does not accept NaN", by which point
-        # the GPU spend is already sunk and the cause is far away.
+                                                                             
+                                                                             
+                                                                  
         h = h.astype(np.float16)
         if not np.isfinite(h).all():
             bad = [keep[i] for i in range(len(keep)) if not np.isfinite(h[i]).all()]
             raise RuntimeError(
                 f"non-finite hidden states at layers {bad} with dtype={dtype!r}. "
                 f"Re-run with dtype='bf16' (fp16 overflows on some models).")
-        # gather needs one index row per position; with a == 0 there is no
-        # realised answer token, so the foil is simply undefined here.
+                                                                          
+                                                                      
         realised = (lp.gather(1, aid[0].unsqueeze(1)).squeeze(1).float().cpu().numpy()
                     if a > 0 else np.zeros(0, dtype=np.float32))
         return dict(
@@ -213,13 +173,13 @@ def extract(model: str, dataset: str, tier: str = "B",
 
         st, lg, at = {}, {}, {}
         for i in range(s0, s1):
-            arms = (("correct", C[i]), ("wrong", W[i])) if C is not None \
+            arms = (("correct", C[i]), ("wrong", W[i])) if C is not None\
                    else (("main", ""),)
             ntok = {}
             for arm, ans in arms:
                 r = enc(Q[i], ans)
                 ntok[arm] = r["n_ans_tok"]
-                st[f"{i}.{arm}.h"] = r["h"]                       # (L, a, d)
+                st[f"{i}.{arm}.h"] = r["h"]                                  
                 lg[f"{i}.{arm}.topk_logprobs"] = r["topk_logprobs"]
                 lg[f"{i}.{arm}.topk_ids"] = r["topk_ids"]
                 lg[f"{i}.{arm}.ans_ids"] = r["ans_ids"]
@@ -227,11 +187,11 @@ def extract(model: str, dataset: str, tier: str = "B",
                 at[f"{i}.{arm}.attn"] = r["attn"]
                 if r["attn_idx"] is not None:
                     at[f"{i}.{arm}.attn_idx"] = r["attn_idx"]
-            # n_ans_tok per arm is REQUIRED downstream, not decorative: label-word
-            # answers tokenise to different lengths ("neutral"=1, "entailment"=3),
-            # and on ChaosNLI that length is asymmetric across arms. Any
-            # correct-vs-wrong contrast therefore partly measures which label
-            # word it is, so the analysis must be able to condition on it.
+                                                                                  
+                                                                                  
+                                                                        
+                                                                             
+                                                                          
             row = dict(item_id=i, shard=sid, licence=spec["licence"],
                        n_ctx=r["n_ctx"],
                        **{f"n_ans_tok_{a}": v for a, v in ntok.items()})
@@ -239,7 +199,7 @@ def extract(model: str, dataset: str, tier: str = "B",
                 row["degenerate_first_token"] = bool(
                     st[f"{i}.correct.h"].shape[1] and
                     lg[f"{i}.correct.ans_ids"][0] == lg[f"{i}.wrong.ans_ids"][0])
-            # dispersion target travels in the index, not the tensors
+                                                                     
             if soft is not None: row["soft_labels"] = json.dumps(soft[i])
             elif ann is not None: row["annotator_labels"] = json.dumps(ann[i])
             rows.append(row)
@@ -283,7 +243,6 @@ def run_tier(tier: str = "B", models: str = "", datasets: str = "",
 @app.function(image=image, gpu="A10G", volumes={"/vol": vol}, timeout=60 * 30,
               secrets=[modal.Secret.from_name("huggingface")])
 def probe():
-    """200 items, Tier A settings. Validates shapes + real cost/item."""
     return extract.local("llama3_8b", "chaosnli", tier="A", limit=200,
                          dtype="bf16")
 
@@ -291,7 +250,6 @@ def probe():
 @app.function(image=image, volumes={"/vol": vol}, timeout=60 * 60 * 4,
               secrets=[modal.Secret.from_name("huggingface")])
 def push(repo: str, private: bool = False):
-    """Push /vol/hf to the Hub, with a generated card."""
     from huggingface_hub import HfApi
     import pandas as pd, glob
     cells = []

@@ -1,11 +1,3 @@
-"""rsuq.train — Train the mass head (cluster-level next-token CE).
-
-Self-contained (no dependency on the separate stage2 package). The mass head
-is the only trained component anywhere in the program; the backbone is frozen.
-Supervision: CE(head(h_t), kappa(gold_next_token)) — the disjoint-frame
-special case of RS-NN belief encoding (one-hot on the host cluster). Softmax
-over mass logits keeps m on the simplex (no Mobius, no clipping).
-"""
 
 from __future__ import annotations
 import torch
@@ -15,9 +7,8 @@ from torch.utils.data import DataLoader, TensorDataset
 
 def train_mass_head(head, h_states, gold_ids, frame, device="cuda",
                     epochs=3, batch_size=1024, lr=1e-3, val_frac=0.1, seed=0):
-    """h_states: (N, d) cached hidden states; gold_ids: (N,) next-token ids."""
     torch.manual_seed(seed)
-    targets = frame.kappa[gold_ids]                       # (N,) cluster ids
+    targets = frame.kappa[gold_ids]                                         
     N = h_states.shape[0]
     perm = torch.randperm(N)
     n_val = int(N * val_frac)

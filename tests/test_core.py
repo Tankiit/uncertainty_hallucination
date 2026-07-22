@@ -1,4 +1,3 @@
-"""Pinned identities I1-I8 (numerically validated before implementation)."""
 import sys, os, torch, pytest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from rsuq.core.frame import FixedFrame, ContextFrame
@@ -63,10 +62,9 @@ def test_ctx_width_differs_only_via_sizes(fixed, ctx):
     kt, st = ctx.assignments(torch.randn(2, D))
     Wf = credal_width(m, fixed.sizes)
     Wc = credal_width(m.expand(2, -1), st)
-    assert Wc.shape == (2,)   # and generally Wc != Wf — sizes moved
+    assert Wc.shape == (2,)                                         
 
 def test_q11_vertexwise_lemma():
-    """W = (1/2)||p_sigma - BetP||_1 for EVERY vertex (disjoint case)."""
     import numpy as np
     rng = np.random.default_rng(3)
     for _ in range(100):
@@ -77,7 +75,6 @@ def test_q11_vertexwise_lemma():
         assert np.isclose(W, per_vertex, atol=1e-12)
 
 def test_separation_score_splits_poly_mono():
-    """OD-1: separable blobs score high, single blob scores low."""
     import numpy as np
     from rsuq.core.sense_inventory import separation_score
     rng = np.random.default_rng(0)
@@ -87,13 +84,11 @@ def test_separation_score_splits_poly_mono():
     assert separation_score(mono)[0] < 0.5
 
 def test_rsnn_matrix_pignistic_matches_scatter(fixed):
-    """RS-NN final_betp == RSUQ scatter pignistic on a disjoint frame."""
     from rsuq.rsnn_compat import assert_matches_scatter_pignistic
     _, m = _pm()
     assert assert_matches_scatter_pignistic(fixed, m)
 
 def test_rsnn_belief_encoding_is_onehot_disjoint(fixed):
-    """RS-NN groundtruth encoding == one-hot cluster id on a disjoint frame."""
     import numpy as np, torch
     from rsuq.rsnn_compat import groundtruth_belief_encode
     fs = [set(fixed.members[k].tolist()) for k in range(K)]
@@ -103,18 +98,16 @@ def test_rsnn_belief_encoding_is_onehot_disjoint(fixed):
     assert (Y.argmax(1) == fixed.kappa[torch.tensor(labels)].numpy()).all()
 
 def test_deferral_risk_coverage_monotone_ideal():
-    """A perfect uncertainty signal => risk rises with coverage; AURC < random."""
     import numpy as np
     from rsuq.deferral import risk_coverage
     rng = np.random.default_rng(0)
     err = rng.integers(0,2,500).astype(float)
-    perfect = err + 0.01*rng.uniform(0,1,500)   # uncertainty ~ error
+    perfect = err + 0.01*rng.uniform(0,1,500)                        
     _,_,aurc_perfect = risk_coverage(perfect, err)
     _,_,aurc_random  = risk_coverage(rng.uniform(0,1,500), err)
     assert aurc_perfect < aurc_random
 
 def test_deferral_composition_detects_nonredundant():
-    """conf+orthogonal-width composes better than conf+noise-width."""
     import numpy as np
     from rsuq.deferral import deferral_battery
     rng = np.random.default_rng(0); N=1500
@@ -123,4 +116,4 @@ def test_deferral_composition_detects_nonredundant():
     W_ctx = 0.6*extra + 0.2*(1-conf) + 0.2*rng.uniform(0,1,N)
     W_fixed = 0.2*(1-conf) + 0.8*rng.uniform(0,1,N)
     b = deferral_battery(conf, W_fixed, W_ctx, err)
-    assert b["ctx_adds_to_conf"]            # non-redundant width composes
+    assert b["ctx_adds_to_conf"]                                          

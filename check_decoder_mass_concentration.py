@@ -1,56 +1,47 @@
 #!/usr/bin/env python3
-# check_decoder_mass_concentration.py
-# Cheapest possible check of precondition #2 BEFORE building a decoder frame.
-# Uses top-k token logprobs already in the extraction cache (extract_hf.py
-# stores `topk_logprobs`, top-50 log-softmax per answer-span position) —
-# no clustering, no new frame object. Just: if we treated the top-k candidate
-# tokens as a focal set and took softmax(logits) as m over them, would mass
-# actually be spread, or still ~one-hot?
-#
-# The pure-numpy diagnostic below is exactly as specified. The Modal harness
-# under it sources the (n_items, K) top-k logprob matrix from the volume the
-# bf16 extraction wrote (the LOCAL halueval cache stores only a scalar lp, so
-# this check cannot run on disk — it needs /vol/hf/cells).
-#
-#     modal run check_decoder_mass_concentration.py::report
-#     modal run check_decoder_mass_concentration.py::check --model llama3_8b --dataset chaosnli
+                                     
+                                                                             
+                                                                          
+                                                                        
+                                                                             
+                                                                           
+                                        
+ 
+                                                                            
+                                                                            
+                                                                             
+                                                          
+ 
+                                                           
+                                                                                               
 
 import numpy as np
 
 
 def mass_concentration_diagnostic(topk_logprobs, k_values=(2, 3, 5, 10)):
-    """
-    topk_logprobs: (n_items, K) array of top-K token logprobs per item
-                   (K = max you have cached, e.g. 10 or 20)
-    For each k in k_values, take the top-k slice, softmax-normalize as m,
-    and report distribution of max(m) and W = sum(m_i * (1 - 1/k)).
-    Note: uniform coefficient here since all "focal sets" are singletons
-    within the top-k frame — this diagnostic is about MASS shape only,
-    the frame-design question (grouping vs singleton) comes after.
-    """
     results = {}
     for k in k_values:
         sl = topk_logprobs[:, :k]
         m = np.exp(sl) / np.exp(sl).sum(axis=1, keepdims=True)
         max_mass = m.max(axis=1)
-        entropy = -(m * np.log(m + 1e-12)).sum(axis=1) / np.log(k)  # normalized
+        entropy = -(m * np.log(m + 1e-12)).sum(axis=1) / np.log(k)              
         results[k] = dict(
             median_max_mass=np.median(max_mass),
-            frac_peaked_gt_0_9=(max_mass > 0.9).mean(),   # the failure mode
+            frac_peaked_gt_0_9=(max_mass > 0.9).mean(),                     
             median_norm_entropy=np.median(entropy),
         )
     return results
 
 
-# DECISION RULE (pre-registered before running):
-# - median_max_mass > 0.9 at k=5 or k=10 -> decoder frame ALSO peaks;
-#   precondition #2 fails the same way KMeans does. Don't build it either.
-# - median_max_mass meaningfully < 0.9, entropy not near 0 -> genuine
-#   spread exists in the decoder-candidate mass; worth building the
-#   full frame + re-running R1/R5-style checks on it.
+                                                
+                                                                     
+                                                                          
+                                                                     
+                                                                   
+                                                     
 
 
-# =============================================================== Modal harness
+                                                                               
 import modal, json, glob
 
 app = modal.App("rsuq-decoder-mass")
@@ -66,19 +57,13 @@ ALL_CELLS = [f"{m}__{d}" for m in ("llama3_8b", "mistral_7b", "qwen2_5_7b")
 
 
 def _first_pos_topk(root, arm):
-    """-> (n_items, K) top-k logprobs at the FIRST answer-span position.
-
-    Position 0 of topk_logprobs is the model's next-token distribution given
-    the prompt — the decoder branch point. Columns are sorted descending
-    (torch.topk default), so [:, :k] is the true top-k slice.
-    """
     from safetensors.numpy import load_file
     rows = {}
     for p in sorted(glob.glob(f"{root}/logits/shard-*.safetensors")):
         for key, v in load_file(p).items():
             i, a, field = key.split(".")
             if a == arm and field == "topk_logprobs":
-                rows[int(i)] = np.asarray(v, dtype=np.float64)[0]   # first position
+                rows[int(i)] = np.asarray(v, dtype=np.float64)[0]                   
     if not rows:
         return None
     ids = sorted(rows)
@@ -86,9 +71,6 @@ def _first_pos_topk(root, arm):
 
 
 def _pick_arm(root):
-    """Disagreement cells store 'main'; paired cells store 'correct'/'wrong'.
-    First-position top-k is prompt-only so it is arm-invariant on paired cells;
-    'correct' is a fine representative."""
     from safetensors.numpy import safe_open
     for p in sorted(glob.glob(f"{root}/logits/shard-*.safetensors")):
         with safe_open(p, framework="np") as f:
@@ -130,7 +112,6 @@ def check(model: str, dataset: str, arm: str = "", k_values: str = "2,3,5,10,50"
 
 @app.function(image=image, volumes={"/vol": vol}, timeout=60 * 60)
 def report(k_values: str = "2,3,5,10,50"):
-    """Run the diagnostic on every cell and print a decision table."""
     out = []
     present = {p.split("/")[-1] for p in glob.glob(f"{CELLS}/*")}
     for cell in ALL_CELLS:
@@ -141,7 +122,7 @@ def report(k_values: str = "2,3,5,10,50"):
         if r is not None:
             out.append(r)
 
-    # compact decision table at k=5 and k=10 (the pre-registered thresholds)
+                                                                            
     print("\n\n================ DECISION TABLE (median max-mass) ================")
     print(f"{'cell':32} {'kind':13} {'k=2':>7} {'k=5':>7} {'k=10':>7} "
           f"{'k=50':>7}  verdict@k5,k10")

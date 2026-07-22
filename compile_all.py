@@ -1,14 +1,4 @@
 #!/usr/bin/env python3
-"""compile_all.py — assemble every result from the session into one file.
-
-Reads the JSON dumps and run logs produced across Tier 0/1, the paired
-contrastive sweeps, Density_paper §1-4, and the Modal extraction/analysis, and
-writes a single RESULTS_ALL.md. Sources that are missing are reported as
-missing rather than silently skipped, so the document never implies coverage
-it does not have.
-
-    python compile_all.py > RESULTS_ALL.md
-"""
 from __future__ import annotations
 import json, os, re
 import numpy as np
@@ -34,7 +24,7 @@ def missing(label, path):
     P(f"\n> **{label}** — not found (`{path}`); not run or not saved.\n")
 
 
-# ============================================================== 0. header
+                                                                          
 def header():
     P("# RSUQ — consolidated results\n")
     P("Every quantitative result from this session, with the provenance and "
@@ -51,7 +41,7 @@ def header():
       "to the density confound.\n")
 
 
-# ============================================================== 1. provenance
+                                                                              
 def provenance():
     P("\n---\n\n## 1. Data and provenance\n")
     P("### 1.1 The original local cache\n")
@@ -101,7 +91,7 @@ def provenance():
       "`metaeval/nli-disagreement-tasks`, which no longer exists on the Hub.\n")
 
 
-# ============================================================== 2. defects
+                                                                           
 def defects():
     P("\n---\n\n## 2. Defects found, and what each would have done\n")
     P("Recorded because several would have silently produced publishable-looking "
@@ -137,7 +127,7 @@ def defects():
         P(f"| {i} | {d} | {c} |")
 
 
-# ============================================================== 3. tier01
+                                                                          
 def tier01():
     R = load("results_tier01.json")
     P("\n---\n\n## 3. Tier 0 / Tier 1 (HaluEval, local cache)\n")
@@ -208,7 +198,7 @@ def tier01():
       "section 4, which showed the pairing is inert.\n")
 
 
-# ============================================================== 4. paired
+                                                                          
 def paired():
     P("\n---\n\n## 4. Paired contrastive width (independent re-derivation)\n")
     P("`check_paired_width.py` shares no code with `screen.py` or the tier "
@@ -248,7 +238,7 @@ def paired():
       "[0.4906, 0.5065] across all 34 configurations, so the test is calibrated.\n")
 
 
-# ============================================================== 5. density
+                                                                           
 def density():
     R = load("results_density.json")
     P("\n---\n\n## 5. Density & saturation (Density_paper.md §1-§4)\n")
@@ -301,7 +291,7 @@ def density():
       f"reframing of the T1.1/A7 null.\n")
 
 
-# ============================================================== 6. A1
+                                                                      
 def a1():
     P("\n---\n\n## 6. A1 — dispersion validation (9 cells, bf16)\n")
     t = text("a1_pooled.log")
@@ -329,7 +319,7 @@ def a1():
     P("**Multiplicity is uncorrected** across 27 rows.\n")
 
 
-# ============================================================== 7. panels
+                                                                          
 def panels():
     P("\n---\n\n## 7. Multi-baseline UQ panels\n")
     P("Nine metrics in three groups: **mass** (need the frame) credal_width, "
@@ -469,7 +459,7 @@ def panels():
       "claim is about detecting verbose answers, not about credal width.\n")
 
 
-# ============================================================== 8. open
+                                                                        
 def open_issues():
     P("\n---\n\n## 8. Open issues\n")
     P("| # | issue | why it matters |")

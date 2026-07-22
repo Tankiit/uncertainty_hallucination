@@ -1,13 +1,4 @@
 #!/usr/bin/env python3
-"""run_stability.py — Is the +0.0075 Stratum-P delta stable?
-
-Varies frame+head seed together across a tau sweep. Caches the seed/tau-
-INDEPENDENT work once (occurrences, QA instances, state cache).
-
-Decision rule (primary = per-seed sign count, NOT the noisy tau-trend):
-  STABLE : >=4/5 seeds give a positive Stratum-P delta at tau>=0.5
-  FRAGILE: seeds straddle zero -> +0.0075 was a one-seed artifact.
-"""
 from __future__ import annotations
 import argparse, json, math, sys, os
 import numpy as np
@@ -54,7 +45,7 @@ def safe_analyse(rows: list[dict]):
     try:
         return analyse(rows), None
     except ValueError as exc:
-        # Degenerate bootstrap/AUROC cells happen when a stratum has one label.
+                                                                               
         return None, f"analysis failed: {exc}"
 
 
@@ -96,7 +87,7 @@ def main():
         p.requires_grad_(False)
     d = model.config.hidden_size
 
-    # ---- cache the seed/tau-INDEPENDENT work ONCE ----
+                                                        
     print("caching shared work (corpus, occurrences, states, QA) ...")
     wt = load_dataset("wikitext", "wikitext-2-raw-v1", split="train")
     texts = [t for t in wt["text"] if len(t.strip()) > 200][:args.n_docs]
@@ -114,7 +105,7 @@ def main():
     print(f"  device={DEVICE} blocks={blocks.shape[0]} candidates={len(candidate_ids)} "
           f"qa_instances={len(instances)} seeds={seeds}")
 
-    # ---- loop seeds x taus (rebuild frame+inventory+head each seed) ----
+                                                                          
     cells = []
     for seed in seeds:
         print(f"\n=== seed {seed} ===")
@@ -171,7 +162,7 @@ def main():
                   f"nP_tokens={inv['n_stratum_P']} "
                   f"nP_pos={cell['n_P_positions']}")
 
-    # ---- aggregate ----
+                         
     from scipy.stats import spearmanr
     summary = {
         "meta": {

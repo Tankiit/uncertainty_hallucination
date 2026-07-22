@@ -1,13 +1,4 @@
 #!/usr/bin/env python3
-"""compile_paired_results.py — assemble the paired-contrastive sweeps into one
-markdown report.
-
-Reads the JSON dumps written by check_paired_width.py --out and renders the
-tau / trim / K tables side by side, carrying the two controls through so the
-marginal-vs-paired distinction stays visible in every table.
-
-    python compile_paired_results.py > PAIRED_WIDTH_RESULTS.md
-"""
 from __future__ import annotations
 import json, os
 import numpy as np
@@ -24,14 +15,13 @@ def sig(p):
 
 
 def row(r, keycols):
-    """One result row: observed + both controls."""
     obs = r["p_hat"]
     brk = r.get("control_break", {}).get("p_hat", float("nan"))
     swp = r.get("control_swap", {}).get("p_hat", float("nan"))
-    # how much of the effect survives breaking the pairing?
+                                                           
     d_obs, d_brk = CHANCE - obs, CHANCE - brk
-    # ratio is meaningless when the observed effect is itself null — the
-    # denominator is ~0 and the percentage explodes (or goes negative)
+                                                                        
+                                                                      
     share = (f"{d_brk / d_obs * 100:.0f}%"
              if r["binom_p"] < 0.05 and abs(d_obs) > 1e-3 else "n/a")
     return (f"| {keycols} | {obs:.4f} | [{r['ci'][0]:.4f}, {r['ci'][1]:.4f}] | "
@@ -89,7 +79,7 @@ def main():
             sub = [r for r in ks if r["min_size"] == ms]
             print(f"\n**min_size = {ms}**\n")
             table(sub, "K (seed)", lambda r: f"{r['K']} (s{r['seed']})")
-        # stability across seeds
+                                
         print("\n**seed stability** (does the sign hold?)\n")
         print("| K | min_size | mean P | sd across seeds | all below chance |")
         print("|---|---|---|---|---|")

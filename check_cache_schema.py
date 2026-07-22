@@ -1,21 +1,3 @@
-"""
-check_cache_schema.py — settle Decision 3 in one command.
-
-Probes a deferral-cache file (.pt) and reports whether it stores RAW per-layer
-hidden states (A6 can run) or already-POOLED h (A6 -> future work). Makes no
-assumption about exact key names — it inspects what's actually there.
-
-Usage (locally, where torch + the cache live; NOT in the planning container):
-    python check_cache_schema.py outputs/llama3_8b/halueval_qa/hidden_states.pt
-
-Or point it at the Modal volume mount:
-    python check_cache_schema.py /vol/deferral-llm-extract-v1/.../hidden_states.pt
-
-What it decides:
-  - tensor with a layer axis (ndim >= 3, one dim ~= n_layers like 32/33) -> RAW
-  - tensor shaped (N, d) with d a hidden size (e.g. 4096) and no layer axis -> POOLED
-  - prints the verdict + the A6 consequence.
-"""
 import sys
 
 try:
@@ -23,13 +5,12 @@ try:
 except ImportError:
     sys.exit("torch not importable — run this where the cache/env lives, not in the planning sandbox.")
 
-# common hidden sizes / layer counts for the three models in the matrix
-HIDDEN_SIZES = {4096, 3584, 5120, 768, 1024, 2048}          # llama/mistral/qwen-ish + small
-LAYER_COUNTS = set(range(24, 49))                            # 7-8B models ~ 28-48 layers (+embed)
+                                                                       
+HIDDEN_SIZES = {4096, 3584, 5120, 768, 1024, 2048}                                          
+LAYER_COUNTS = set(range(24, 49))                                                                 
 
 
 def describe(obj, prefix="", depth=0):
-    """Recursively print structure of a loaded checkpoint (dict / tensor / list)."""
     pad = "  " * depth
     if isinstance(obj, dict):
         print(f"{pad}{prefix}dict with {len(obj)} keys:")
@@ -46,7 +27,6 @@ def describe(obj, prefix="", depth=0):
 
 
 def classify_tensor(name, shape):
-    """Return ('RAW'|'POOLED'|'UNKNOWN', reason) for an h-like tensor."""
     nd = len(shape)
     has_layer_axis = any(d in LAYER_COUNTS for d in shape)
     has_hidden_axis = any(d in HIDDEN_SIZES for d in shape)
@@ -69,7 +49,7 @@ def main():
     print("\n=== STRUCTURE ===")
     describe(obj)
 
-    # gather h-like tensors (keys containing 'h' / 'hidden' / 'state', or top-level tensors)
+                                                                                            
     print("\n=== h-LIKE TENSOR CLASSIFICATION ===")
     candidates = []
     def collect(o, name):

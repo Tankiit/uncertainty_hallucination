@@ -1,45 +1,20 @@
 #!/usr/bin/env python3
-"""run_repspace_deferral.py — rep-space random-set width as deferral signal.
-
-Loads the deferral-paper Modal cache (h_correct/h_wrong contrastive pairs),
-builds a random-set frame over hidden-state space, computes credal width two
-ways (geometric soft-assign + trained head), and runs the deferral paper's
-screen: STC, gap composition (conf + W vs conf), AURC. Logprobs are the
-confidence foil.
-
-Revised (see repspace_fixes_skeleton): single split, train-only
-standardization, bootstrap-CI verdict instead of sign count, geometric
-computed once per (seed, K), and shape/label asserts at cell entry.
-
-Two input modes:
-  1. Pre-cached .pt (default): --cache path/to/hidden_states.pt
-  2. Live HF model: --model <hf_id> --dataset <name> (uses rsuq.extract
-     to collect states on-the-fly via collect_states / logits_from_states)
-
-Run (cached):
-  python run_repspace_deferral.py --cache "outputs/llama3_8b/halueval_qa/hidden_states.pt" \
-      --k 50 --seeds 5 --head_mode both
-
-Run (live model):
-  python run_repspace_deferral.py --model "gpt2" --dataset "triviaqa" \
-      --k 50 --seeds 5
-"""
 from __future__ import annotations
 import argparse, json, os, glob
 import numpy as np
 
-# ---- THE PROTOCOL (screen.py) --------------------------------------------
-# Every cell is scored by literally the same code path, so verdicts are
-# comparable across cells. These are imported, never re-implemented here —
-# see the frozen-file note at the top of screen.py.
+                                                                            
+                                                                       
+                                                                          
+                                                   
 from screen import (aurc, stc, compose_aurc_fixed, aurc_gap_bootstrap,
                     verdict_from_ci)
 
-# ---- rsuq.extract utilities (optional; needed for --model mode) -----------
-# These are imported here so the script can call collect_states and
-# logits_from_states directly. The import is guarded so the script remains
-# runnable standalone if the rsuq package is absent (the cached-.pt path
-# doesn't need any of these).
+                                                                             
+                                                                   
+                                                                          
+                                                                        
+                             
 try:
     from rsuq.extract import collect_states, logits_from_states, chunk_texts
     _HAS_EXTRACT = True
@@ -47,14 +22,8 @@ except Exception:
     _HAS_EXTRACT = False
 
 
-# ----------------------------------------------------------------- cache I/O
+                                                                             
 def load_cache(path: str) -> dict:
-    """Deferral-paper OVA_ARR schema: one dict per cell with paired rows.
-        h_correct (N,d) -> h+ (right answer, y_model=0 = no error)
-        h_wrong   (N,d) -> h- (hallucinated,  y_model=1 = error)
-        lp_correct (N,) / lp_wrong (N,)  generion logprobs (confidence foil)
-    Returns {(model,dataset): {h_pos, h_neg, lp_pos, lp_neg}}.
-    """
     import torch
     d = torch.load(path, map_location="cpu", weights_only=False)
 
@@ -71,11 +40,8 @@ def load_cache(path: str) -> dict:
     return {(model, dataset): cell}
 
 
-# --------------------------------------------------------- live-model collection
+                                                                                 
 def load_live_model(model_id: str, device: str = "cuda", dtype: str | None = None):
-    """Load a HF AutoModelForCausalLM + tokenizer for live state collection.
-    Wraps the transformers import so the cached-.pt path doesn't require it.
-    dtype: 'fp16' / 'bf16' / 'fp32' / None (model default)."""
     if not _HAS_EXTRACT:
         raise ImportError("rsuq.extract not available; cannot use --model mode")
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -93,19 +59,12 @@ def collect_qa_cells(tok, model, texts_correct, texts_wrong,
                      batch_size: int = 32, pool: str = "last",
                      max_blocks: int | None = None,
                      model_key: str = "live", dataset_key: str = "qa"):
-    """Build the deferral cell schema {h_pos, h_neg, lp_pos, lp_neg} from
-    paired correct/wrong text lists, using rsuq.extract.collect_states and
-    logits_from_states.
-
-    h_*  : (N, d)  hidden states from teacher-forced blocks
-    lp_* : (N,)    per-token logprob of the gold next-token under the model
-    """
-    # chunk and collect (h, gold) for each arm
+                                              
     blocks_c = chunk_texts(tok, texts_correct, block_size, max_blocks)
     blocks_w = chunk_texts(tok, texts_wrong, block_size, max_blocks)
     sc = collect_states(model, blocks_c, batch_size, device, pool)
     sw = collect_states(model, blocks_w, batch_size, device, pool)
-    # per-token logprob of the gold token under the model
+                                                         
     def _lp(sc):
         z = logits_from_states(model, sc.h.to(device))
         logp = _torch_log_softmax(z, dim=-1)
@@ -124,12 +83,11 @@ def collect_qa_cells(tok, model, texts_correct, texts_wrong,
 
 
 def _torch_log_softmax(z, dim=-1):
-    """Lazy import wrapper to avoid module-level torch dependency."""
     import torch
     return torch.log_softmax(z, dim=dim)
 
 
-# ----------------------------------------------------------------- rep-space frame
+                                                                                   
 def build_repspace_frame(H_all: np.ndarray, K: int, seed: int):
     from sklearn.cluster import KMeans
     km = KMeans(K, random_state=seed, n_init=5).fit(H_all)
@@ -139,12 +97,6 @@ def build_repspace_frame(H_all: np.ndarray, K: int, seed: int):
 
 
 def mass_geometric(H, frame, tau=1.0):
-    """Softmin-over-distance mass assignment: m_k ∝ exp(-(d_k - min_j d_j)/tau).
-
-    Distances via cdist rather than an (N, K, d) broadcast — the broadcast
-    form allocates N*K*d floats, which is ~86 GB at N=13k, K=200, d=4096 and
-    OOMs on any real cache. cdist is O(N*K) memory and numerically identical.
-    """
     from scipy.spatial.distance import cdist
     d = cdist(H, frame["centroids"])
     e = np.exp(-(d - d.min(-1, keepdims=True)) / tau)
@@ -156,7 +108,6 @@ def width_from_mass(M, frame):
 
 
 def train_mass_head(H_tr, frame, mode, y_tr=None, seed=0):
-    """H -> mass(N,K).  mode in {supervised, unsupervised}."""
     from sklearn.neural_network import MLPClassifier, MLPRegressor
     geo = mass_geometric(H_tr, frame)
     if mode == "unsupervised":
@@ -179,40 +130,32 @@ def train_mass_head(H_tr, frame, mode, y_tr=None, seed=0):
     return f
 
 
-# ---- FIX 5: shape/label sanity asserts (call at top of run_cell) ---------
+                                                                            
 def assert_cell_ok(h_pos, h_neg, y, lp_pos=None, lp_neg=None):
     assert h_pos.shape == h_neg.shape, "pos/neg must be paired, equal shape"
     assert set(np.unique(y).tolist()) == {0, 1}, "y must be the contrastive split"
-    # memo trap: y must come from pos/neg split, never y_expert (==1 on HaluEval)
+                                                                                 
     N = len(h_pos)
     assert (y[:N] == 0).all() and (y[N:] == 1).all(), "label/order mismatch"
     if lp_pos is not None:
         assert len(lp_pos) == N and len(lp_neg) == N, "logprob foil misaligned"
 
 
-# ----------------------------------------------------------------- per-cell run
+                                                                                
 def run_cell(h_pos, h_neg, K, seed, head_mode, lp_pos=None, lp_neg=None):
-    """Compute width signals and the conf-vs-conf+W AURC gap on one cell.
-
-    Returns a dict keyed by arm (geometric, trained_supervised,
-    trained_unsupervised). Each arm carries:
-        STC, aurc_conf, aurc_conf_plus_W, aurc_W_alone,
-        gap_mean, gap_lo, gap_hi, verdict.
-    The geometric arm is computed once here regardless of head_mode.
-    """
     N, d = h_pos.shape
     H_all = np.vstack([h_pos, h_neg])
-    y = np.r_[np.zeros(N), np.ones(N)].astype(int)        # 1 = error (h_neg)
+    y = np.r_[np.zeros(N), np.ones(N)].astype(int)                           
     assert_cell_ok(h_pos, h_neg, y, lp_pos, lp_neg)
 
-    # single split (60/40) — same split used for every arm, so arms are
-    # directly comparable on the same test items.
+                                                                       
+                                                 
     rng = np.random.default_rng(seed)
     idx = rng.permutation(2 * N)
     n_tr = int(1.2 * N)
     tr, te = idx[:n_tr], idx[n_tr:]
 
-    # confidence foil: real logprobs if provided, else logistic probe on H.
+                                                                           
     from sklearn.linear_model import LogisticRegression
     if lp_pos is not None and lp_neg is not None:
         conf = -np.r_[lp_pos, lp_neg]
@@ -220,13 +163,13 @@ def run_cell(h_pos, h_neg, K, seed, head_mode, lp_pos=None, lp_neg=None):
         fpred = LogisticRegression(max_iter=500).fit(H_all[tr], y[tr])
         conf = -fpred.decision_function(H_all)
 
-    # --- FIX 4: geometric once ---
+                                   
     frame = build_repspace_frame(H_all, K, seed)
     W_geo = width_from_mass(mass_geometric(H_all, frame), frame)
 
     res = {}
 
-    # ---- geometric arm ----
+                             
     a_conf, unc_conf = compose_aurc_fixed([conf[tr]], y[tr], [conf[te]], y[te])
     a_cw,  unc_confW = compose_aurc_fixed([conf[tr], W_geo[tr]], y[tr],
                                           [conf[te], W_geo[te]], y[te])
@@ -244,7 +187,7 @@ def run_cell(h_pos, h_neg, K, seed, head_mode, lp_pos=None, lp_neg=None):
                     "verdict": "NULL (train single-class)"})
     res["geometric"] = arm
 
-    # ---- trained arms (supervised / unsupervised) ----
+                                                        
     modes = (["supervised", "unsupervised"] if head_mode == "both"
              else [head_mode])
     for mode in modes:
@@ -272,13 +215,8 @@ def run_cell(h_pos, h_neg, K, seed, head_mode, lp_pos=None, lp_neg=None):
     return res
 
 
-# ----------------------------------------------------------------- aggregation
+                                                                               
 def aggregate_arms(seed_rows):
-    """Pull each arm across seeds; report bootstrap-gap summary.
-    The per-seed verdict is itself a CI verdict; the aggregate verdict below
-    uses the across-seed mean gap and the fraction of seeds whose own CI
-    excludes zero and clears the noise floor.
-    """
     arms = seed_rows[0].keys()
     agg = {}
     for arm in arms:
@@ -315,9 +253,6 @@ def aggregate_arms(seed_rows):
 
 
 def verdict_aggregate(agg_row, noise_floor=0.02):
-    """Cross-seed verdict. Requires both a positive mean gap AND at least
-    half of the seeds to individually return a HELPS verdict (so a single
-    lucky seed can't carry the cell)."""
     mean_gap = agg_row["gap_mean_across_seeds"]
     n_helps  = agg_row["n_seeds_gap_helps"]
     n_seeds  = agg_row["n_seeds"]
@@ -334,10 +269,8 @@ def verdict_aggregate(agg_row, noise_floor=0.02):
             f"(mean gap {mean_gap:+.4f}).")
 
 
-# ----------------------------------------------------------------- main
+                                                                        
 def _parse_k_sweep(raw):
-    """Parse --k_sweep: either a comma-separated list ('20,50,100') or
-    a Python-style range spec ('20:201:40' -> start,stop,step)."""
     if raw is None:
         return None
     raw = raw.strip()
@@ -393,7 +326,7 @@ def main():
 
     ks = _parse_k_sweep(args.k_sweep) or [args.k]
 
-    # ---- gather cells: from cache (.pt) or from a live HF model ----
+                                                                      
     cells = {}
     if args.model:
         if not _HAS_EXTRACT:
@@ -402,7 +335,7 @@ def main():
                 "Run from the rsuq/ directory or pip install -e .")
         print(f"loading live model: {args.model} ({args.dtype or 'default'})")
         tok, model = load_live_model(args.model, args.device, args.dtype)
-        # caller must supply texts; placeholder: raise with guidance
+                                                                    
         raise NotImplementedError(
             "Live-model collection requires a QA data loader to provide "
             "texts_correct / texts_wrong. Wire collect_qa_cells to your "
@@ -459,7 +392,7 @@ def main():
                     "STC_mean": a["STC_mean"],
                 })
 
-    # ---- K-sweep summary table ----
+                                     
     print("\n" + "=" * 78)
     print("K-SWEEP SUMMARY  (gap = AURC_conf - AURC_conf+W;  positive = W helps)")
     print("=" * 78)
@@ -471,7 +404,7 @@ def main():
         gap_str = f"{gap:+.4f}" if gap is not None else "n/a"
         stc_str = (f"{v['STC_mean']:+.4f}"
                    if v["STC_mean"] is not None else "n/a")
-        # short verdict tag
+                           
         vtag = ("DEFER" if v["verdict"].startswith("DEFER")
                 else "MARG" if v["verdict"].startswith("MARGINAL")
                 else "ABST")

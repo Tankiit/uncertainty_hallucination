@@ -1,34 +1,3 @@
-"""analyse_hf.py — consumes extract_hf.py's volume. Run after extraction.
-
-Replaces analyse.py, which was written against the old `/vol/raw/**/items/*.pt`
-torch-pickle layout and cannot read the safetensors cells. Five things changed
-and all of them are load-bearing:
-
-  path       /vol/raw/{model}/{dataset}  ->  /vol/hf/cells/{model}__{dataset}
-  format     items/*.pt (list[dict])     ->  {states,logits,attn}/shard-*.safetensors
-  layers     h[<absolute layer>]         ->  h[<POSITION in captured_layers>]
-  arm name   r["h"] for unpaired         ->  "{i}.main.h"
-  labels     in the record               ->  index.parquet, JSON-encoded
-
-The layer one silently returned the WRONG layer under the old indexing, so it
-is resolved explicitly here via captured_layers.index(layer).
-
-FOUR ANALYSES, in order of what they can establish
---------------------------------------------------
-  A1  DISPERSION VALIDATION (disagreement cells)  <- the strongest
-        Does W predict HUMAN annotator disagreement? Annotators cannot see the
-        hidden states, so a W~entropy correlation cannot be density in disguise.
-  A2  LAYER SWEEP        at which depth does W behave differently?
-  A3  DECODER FRAMES     focal sets from top-k tokens; small sets => the
-                         cardinality coefficient finally has range.
-  A4  DENSITY CONTROLS   run on every construction; any frame reproducing the
-                         ~0.999 size-lookup correlation is measuring density.
-
-    modal run analyse_hf.py::dispersion --model llama3_8b --dataset chaosnli
-    modal run analyse_hf.py::layer_sweep --model llama3_8b --dataset chaosnli
-    modal run analyse_hf.py::decoder_frame --model llama3_8b --dataset halueval_qa
-    modal run analyse_hf.py::report
-"""
 import modal, json, os, glob
 
 app = modal.App("rsuq-analyse-hf")
@@ -40,7 +9,7 @@ image = (modal.Image.debian_slim(python_version="3.11")
 CELLS = "/vol/hf/cells"
 
 
-# --------------------------------------------------------------- helpers
+                                                                         
 def _root(model, dataset):
     return f"{CELLS}/{model}__{dataset}"
 
@@ -55,25 +24,18 @@ def _index(root):
 
 
 def _pool(span, scheme):
-    """span: (n_tok, d) -> (d,)"""
     return {"first": span[0], "last": span[-1],
             "span_mean": span.mean(0), "span_max": span.max(0)}[scheme]
 
 
 def _arms(meta_or_idx_cols):
-    """Paired cells store correct/wrong; unpaired store a single 'main' arm."""
     return ("correct", "wrong")
 
 
 def load_states(root, meta, layer, arm, scheme):
-    """-> (item_ids, H) for one layer/arm, streamed shard by shard.
-
-    Uses safe_open + get_slice so only the requested layer is materialised;
-    a Tier-A shard is ~GBs and load_file() would pull all layers into RAM.
-    """
     import numpy as np
     from safetensors import safe_open
-    li = meta["captured_layers"].index(layer)      # POSITION, not absolute
+    li = meta["captured_layers"].index(layer)                              
     ids, vecs = [], []
     for p in sorted(glob.glob(f"{root}/states/shard-*.safetensors")):
         with safe_open(p, framework="np") as f:
@@ -81,9 +43,9 @@ def load_states(root, meta, layer, arm, scheme):
                 i, a, field = k.split(".")
                 if a != arm or field != "h":
                     continue
-                span = f.get_slice(k)[li]           # (n_tok, d)
+                span = f.get_slice(k)[li]                       
                 span = np.asarray(span, dtype=np.float32)
-                if span.shape[0] == 0:              # the old empty-span bug
+                if span.shape[0] == 0:                                      
                     continue
                 ids.append(int(i)); vecs.append(_pool(span, scheme))
     if not vecs:
@@ -96,7 +58,6 @@ def load_states(root, meta, layer, arm, scheme):
 
 
 def load_logits(root, arm, field):
-    """-> {item_id: array} for one logits field."""
     import numpy as np
     from safetensors.numpy import load_file
     out = {}
@@ -109,12 +70,10 @@ def load_logits(root, arm, field):
 
 
 def has_dispersion(meta):
-    """extract_hf.py writes `kind`, not the old `has_dispersion_target`."""
     return meta.get("kind") == "disagreement" or meta.get("has_dispersion_target", False)
 
 
 def annotator_entropy_from_index(idx):
-    """Labels now live in index.parquet as JSON strings, not in the records."""
     import numpy as np
     col = ("soft_labels" if "soft_labels" in idx.columns
            else "annotator_labels" if "annotator_labels" in idx.columns else None)
@@ -149,12 +108,6 @@ def soft_mass(H, centroids, tau=1.0):
 
 
 def auc(x_correct, x_wrong):
-    """Marginal two-sample Mann-Whitney AUC = P(wrong > correct) + .5 P(tie).
-
-    Replaces the old paired `(Wv[n:] > Wv[:n]).mean()`, which (a) assumed a
-    pairing that break-pairing showed is inert and (b) put ties in the
-    denominator, biasing the null below 0.5.
-    """
     import numpy as np
     from scipy.stats import rankdata
     n1, n2 = len(x_wrong), len(x_correct)
@@ -165,12 +118,9 @@ def auc(x_correct, x_wrong):
 
 
 def boot_rho(s, ent, B=500, seed=0):
-    """Bootstrap CI for Spearman rho. The rng is hoisted OUT of the loop —
-    building default_rng(seed) inside the comprehension (as analyse.py did)
-    redraws the SAME indices every iteration and yields a zero-width CI."""
     import numpy as np
     from scipy.stats import spearmanr
-    rng = np.random.default_rng(seed)                 # <- once, not per draw
+    rng = np.random.default_rng(seed)                                        
     n = len(s)
     out = np.empty(B)
     for b in range(B):
@@ -180,21 +130,6 @@ def boot_rho(s, ent, B=500, seed=0):
 
 
 def pooled_gain_ci(per_seed, ent, B=2000, seed=0):
-    """Pooled CI for the SEED-AVERAGED gain |rho(W)| - |rho(size_only)|.
-
-    Averaging the per-seed CI ENDPOINTS is not a valid interval: it reports a
-    width driven only by within-seed item noise and ignores how much the KMeans
-    frame seed moves the estimate. If the seeds disagree, that averaged
-    interval is too narrow — which matters most exactly where the CI is
-    tightest and a claim is resting on it.
-
-    Here ONE item-resample index is drawn per replicate and applied to EVERY
-    seed's frame; the gain is averaged across seeds inside the replicate. The
-    resulting distribution carries both item noise and seed disagreement.
-
-    per_seed: list of (W, size_only) array pairs, one per frame seed.
-    Returns (obs, lo, hi, between_seed_sd, n_seeds_individually_positive).
-    """
     import numpy as np
     from scipy.stats import spearmanr
 
@@ -210,10 +145,10 @@ def pooled_gain_ci(per_seed, ent, B=2000, seed=0):
     n = len(ent)
     out = np.empty(B)
     for b in range(B):
-        i = rng.integers(0, n, n)                    # shared across seeds
+        i = rng.integers(0, n, n)                                         
         out[b] = float(np.mean([gain(w, so, i) for w, so in per_seed]))
-    # how many seeds would individually clear zero — a stricter, conservative
-    # read than the pooled interval
+                                                                             
+                                   
     n_pos = sum(1 for g in per_seed_obs if g > 0)
     return (obs, float(np.nanpercentile(out, 2.5)),
             float(np.nanpercentile(out, 97.5)),
@@ -221,23 +156,13 @@ def pooled_gain_ci(per_seed, ent, B=2000, seed=0):
 
 
 def boot_rho_gain(w, so, ent, B=2000, seed=0):
-    """Paired bootstrap of the GAIN  |rho(W,ent)| - |rho(size_only,ent)|.
-
-    The verdict is a claim about the DIFFERENCE of two correlations, not about
-    either one, so a CI on each separately does not test it. W and size_only
-    are computed on identical items, so the same resample index must be applied
-    to both — that pairing cancels most of the shared sampling noise and is the
-    whole reason this is worth doing rather than eyeballing overlapping CIs.
-
-    Returns (gain, lo, hi, frac_positive).
-    """
     import numpy as np
     from scipy.stats import spearmanr
     rng = np.random.default_rng(seed)
     n = len(ent)
     g = np.empty(B)
     for b in range(B):
-        i = rng.integers(0, n, n)                     # ONE index, both signals
+        i = rng.integers(0, n, n)                                              
         g[b] = abs(spearmanr(w[i], ent[i])[0]) - abs(spearmanr(so[i], ent[i])[0])
     obs = abs(spearmanr(w, ent)[0]) - abs(spearmanr(so, ent)[0])
     return (float(obs), float(np.nanpercentile(g, 2.5)),
@@ -249,15 +174,14 @@ def _signals(m, sizes):
     return {"credal_width": credal_width(m, sizes),
             "mass_entropy": -(m * np.log(np.clip(m, 1e-12, None))).sum(-1),
             "one_minus_max": 1 - m.max(-1),
-            "size_only": 1 - 1 / sizes[m.argmax(-1)]}      # the density null
+            "size_only": 1 - 1 / sizes[m.argmax(-1)]}                        
 
 
-# ================================================================ A1
+                                                                     
 @app.function(image=image, volumes={"/vol": vol}, timeout=60 * 60 * 2)
 def dispersion(model: str, dataset: str, scheme: str = "span_mean",
                layer: int = -1, n_clusters: int = 200, taus: str = "0.5,1,2",
                seeds: str = "0,1,2", arm: str = "main"):
-    """A1 — does W predict HUMAN disagreement? The validation experiment."""
     import numpy as np, pandas as pd
     from sklearn.cluster import KMeans
     from scipy.stats import spearmanr
@@ -266,7 +190,7 @@ def dispersion(model: str, dataset: str, scheme: str = "span_mean",
     assert has_dispersion(meta), f"{dataset} is not a disagreement cell"
     if layer < 0:
         layer = meta["n_total_layers"] + 1 + layer
-    assert layer in meta["captured_layers"], \
+    assert layer in meta["captured_layers"],\
         f"layer {layer} not captured; have {meta['captured_layers']}"
 
     ids_h, H = load_states(root, meta, layer, arm, scheme)
@@ -277,8 +201,8 @@ def dispersion(model: str, dataset: str, scheme: str = "span_mean",
     print(f"{len(keep)} items | H={H.shape} | layer={layer} arm={arm}")
     if ent.std() < 1e-6:
         raise RuntimeError("annotator entropy is constant — no dispersion target")
-    # A std > 0 is not enough: if the target is concentrated, every rho is
-    # noise around a weak signal. Show the actual distribution.
+                                                                          
+                                                               
     q = np.percentile(ent, [0, 5, 25, 50, 75, 95, 100])
     print(f"  annot-entropy mean={ent.mean():.4f} std={ent.std():.4f}  "
           f"pcts 0/5/25/50/75/95/100 = " + "/".join(f"{x:.3f}" for x in q))
@@ -289,8 +213,8 @@ def dispersion(model: str, dataset: str, scheme: str = "span_mean",
     seed_list = [int(s) for s in seeds.split(",")]
     tau_list = [float(t) for t in taus.split(",")]
     rows = []
-    # cache (W, size_only) per (tau, seed) so the bootstrap can pool ACROSS
-    # seeds with a shared item index rather than averaging per-seed intervals
+                                                                           
+                                                                             
     cache = {tau: [] for tau in tau_list}
     for sd in seed_list:
         km = KMeans(n_clusters, random_state=sd, n_init=4).fit(H)
@@ -299,9 +223,9 @@ def dispersion(model: str, dataset: str, scheme: str = "span_mean",
         for tau in tau_list:
             m = soft_mass(H, km.cluster_centers_, tau)
             sig = _signals(m, sizes)
-            # R1 inside A1: how close is W to the size lookup at THIS tau?
-            # Where this is ~1, rho(W,ent) and rho(size_only,ent) are the same
-            # number by algebra and the A1 comparison carries no information.
+                                                                          
+                                                                              
+                                                                             
             r_ws = float(np.corrcoef(sig["credal_width"], sig["size_only"])[0, 1])
             cache[tau].append((sig["credal_width"], sig["size_only"]))
             for name, s in sig.items():
@@ -311,7 +235,7 @@ def dispersion(model: str, dataset: str, scheme: str = "span_mean",
                                  corr_W_vs_size_only=r_ws,
                                  median_max_mass=float(np.median(m.max(-1)))))
 
-    # pooled interval per tau, computed once over all seeds
+                                                           
     pooled = {}
     for tau in tau_list:
         pooled[tau] = pooled_gain_ci(cache[tau], ent, seed=0)
@@ -320,18 +244,18 @@ def dispersion(model: str, dataset: str, scheme: str = "span_mean",
     dst = f"/vol/derived/{model}__{dataset}"; os.makedirs(dst, exist_ok=True)
     df.to_parquet(f"{dst}/A1_dispersion_L{layer}_{scheme}.parquet"); vol.commit()
 
-    # ---- verdict PER TAU, never averaged over it -------------------------
-    # size_only is EXACTLY tau-invariant: argmax_k m_k = argmin_k d_k for any
-    # tau, since exp is monotonic. Averaging W over tau and comparing it to a
-    # tau-constant baseline is not a comparison — it washes out any tau where
-    # W might decouple from density.
-    #
-    # It is also only a MEANINGFUL comparison where the mass is not peaked.
-    # With near-one-hot mass, W = sum_k m_k(1-1/|F_k|) -> 1-1/|F_argmax| =
-    # size_only ALGEBRAICALLY, so rho(W,ent) == rho(size_only,ent) is an
-    # identity, not evidence. R1 measured exactly this: r = 0.9997/0.9987/
-    # 0.9947 at tau = 0.1/0.5/1. Rows with high max-mass are uninformative
-    # by construction and are flagged as such rather than scored.
+                                                                            
+                                                                             
+                                                                             
+                                                                             
+                                    
+     
+                                                                           
+                                                                          
+                                                                        
+                                                                          
+                                                                          
+                                                                 
     print("\n=== per-tau verdict (never averaged over tau) ===")
     print(f"{'tau':>6} {'med max_m':>10} {'r(W,size)':>10} {'rho(W)':>9} "
           f"{'rho(size)':>10} {'gain':>8} {'pooled 95% CI':>18} {'seedSD':>7}  status")
@@ -365,7 +289,7 @@ def dispersion(model: str, dataset: str, scheme: str = "span_mean",
         print(f"{tau:6.2f} {mm:10.4f} {rws:10.4f} {cw:+9.4f} {so:+10.4f} "
               f"{gain:+8.4f} [{glo:+.4f},{ghi:+.4f}] {seed_sd:7.4f}  {status}")
 
-    # must match the UNINFORMATIVE criterion above on BOTH counts
+                                                                 
     informative = [v for v in verdicts
                    if v["median_max_mass"] <= 0.90
                    and v["corr_W_vs_size_only"] <= 0.98]
@@ -380,27 +304,11 @@ def dispersion(model: str, dataset: str, scheme: str = "span_mean",
     return {"rows": df.to_dict("records"), "verdicts": verdicts}
 
 
-# ================================================================ A1b
+                                                                      
 @app.function(image=image, volumes={"/vol": vol}, timeout=60 * 60 * 3)
 def uq_panel(model: str, dataset: str, scheme: str = "span_mean",
              layer: int = -1, n_clusters: int = 200, tau: float = 10.0,
              seeds: str = "0,1,2", arm: str = "correct", knn_k: int = 10):
-    """A1b — credal width vs STANDARD UQ baselines on the same target.
-
-    A1 only asked whether W beats the density null. The sharper question a
-    reviewer asks is whether W beats the uncertainty metrics anyone would
-    reach for first. If token-level predictive entropy — free, no frame, no
-    clustering — tracks human disagreement as well as W, the random-set
-    construction earns nothing regardless of the density story.
-
-    Baselines are grouped by what they read:
-      mass-based   (need the frame)   credal_width, mass_entropy, one_minus_max
-      density      (frame, no mass)   size_only, knn_dist
-      token-level  (need only logits) pred_entropy, pred_maxprob, pred_margin,
-                                      neg_mean_logprob
-    tau defaults to 10 — an INFORMATIVE setting per A1, not the peaked regime
-    where W is algebraically the size lookup.
-    """
     import numpy as np, pandas as pd
     from sklearn.cluster import KMeans
     from sklearn.neighbors import NearestNeighbors
@@ -422,20 +330,20 @@ def uq_panel(model: str, dataset: str, scheme: str = "span_mean",
     order = [int(i) for i in keep]
     print(f"{len(keep)} items | layer={layer} arm={arm} tau={tau}")
 
-    # ---- token-level metrics from the stored top-k -----------------------
-    # The stored logprobs are a top-50 truncation of a full-vocab log-softmax,
-    # so the tail is NOT renormalised away: it is kept as a single bucket of
-    # mass (1 - sum p_topk). Renormalising instead would inflate entropy for
-    # peaked distributions and understate it for flat ones.
+                                                                            
+                                                                              
+                                                                            
+                                                                            
+                                                           
     pe, pm, pg, nl = [], [], [], []
     for i in order:
-        L = np.asarray(lp[i], dtype=np.float64)          # (a, k)
+        L = np.asarray(lp[i], dtype=np.float64)                  
         if L.shape[0] == 0:
             pe.append(np.nan); pm.append(np.nan); pg.append(np.nan)
             nl.append(np.nan); continue
         p = np.exp(L)
         tail = np.clip(1.0 - p.sum(-1), 1e-12, None)
-        H_tok = -(p * np.log(np.clip(p, 1e-12, None))).sum(-1) \
+        H_tok = -(p * np.log(np.clip(p, 1e-12, None))).sum(-1)\
                 - tail * np.log(tail)
         srt = np.sort(p, -1)[:, ::-1]
         pe.append(float(np.mean(H_tok)))
@@ -444,13 +352,13 @@ def uq_panel(model: str, dataset: str, scheme: str = "span_mean",
         r = np.asarray(rl[i], dtype=np.float64)
         nl.append(float(-np.mean(r)) if r.size else np.nan)
 
-    # ---- density, frame-free ---------------------------------------------
+                                                                            
     nn = NearestNeighbors(n_neighbors=min(knn_k + 1, len(H)),
                           algorithm="brute").fit(H)
     dist, _ = nn.kneighbors(H)
     knn = dist[:, 1:].mean(1)
 
-    # ---- frame-based, averaged over seeds --------------------------------
+                                                                            
     acc = {}
     for sd in [int(s) for s in seeds.split(",")]:
         km = KMeans(n_clusters, random_state=sd, n_init=4).fit(H)
@@ -489,7 +397,7 @@ def uq_panel(model: str, dataset: str, scheme: str = "span_mean",
         print(f"{r.metric:18s} {r.group:8s} {r.rho:+9.4f} "
               f"[{r.ci_lo:+.4f},{r.ci_hi:+.4f}] {r.abs_rho:8.4f}")
 
-    # ---- W vs each baseline, paired ---------------------------------------
+                                                                             
     print(f"\n=== credal_width vs each baseline (paired bootstrap of the "
           f"difference in |rho|) ===")
     w = metrics["credal_width"]
@@ -510,29 +418,12 @@ def uq_panel(model: str, dataset: str, scheme: str = "span_mean",
     return {"panel": df.to_dict("records"), "vs_width": comp}
 
 
-# ================================================================ A1d
+                                                                      
 @app.function(image=image, volumes={"/vol": vol}, timeout=60 * 60 * 4)
 def uq_panel_correctness(model: str, dataset: str, scheme: str = "span_mean",
                          layer: int = -1, n_clusters: int = 200,
                          tau: float = 10.0, seeds: str = "0,1,2",
                          knn_k: int = 10, match_len: bool = True):
-    """A1d — the SAME multi-baseline panel, on the correctness-ranking task.
-
-    uq_panel scores metrics against human disagreement and is gated to the
-    disagreement cells. The correctness task had no equivalent: layer_sweep
-    reports theta for credal_width and nothing else, so 15 cells carried a
-    headline number with no baseline beside it.
-
-    Statistic is the marginal Mann-Whitney theta = P(metric_wrong >
-    metric_correct); 0.5 is no discrimination. Metrics are ranked by
-    |theta - 0.5| so a signal that discriminates in the INVERTED direction
-    still counts as discrimination, and the sign is reported separately.
-
-    match_len additionally reports theta on the subset where both arms have
-    equal answer-token counts. On label-word cells the arms differ in length
-    ("neutral"=1 token, "entailment"=3), and length correlates with the label,
-    so an unmatched theta can be reading answer format rather than the model.
-    """
     import numpy as np, pandas as pd
     from sklearn.cluster import KMeans
     from sklearn.neighbors import NearestNeighbors
@@ -546,7 +437,7 @@ def uq_panel_correctness(model: str, dataset: str, scheme: str = "span_mean",
     keep = np.intersect1d(ids_c, ids_w)
     Hc = Hc[np.isin(ids_c, keep)]; Hw = Hw[np.isin(ids_w, keep)]
     n = len(keep)
-    H = np.vstack([Hc, Hw])                      # frame over BOTH pools
+    H = np.vstack([Hc, Hw])                                             
     print(f"{n} paired items | H={H.shape} | layer={layer} tau={tau}")
 
     def token_metrics(arm):
@@ -590,7 +481,7 @@ def uq_panel_correctness(model: str, dataset: str, scheme: str = "span_mean",
     for k in tok_c:
         pairs[k] = (tok_c[k], tok_w[k])
 
-    # length-matched subset
+                           
     sub = None
     if match_len and {"n_ans_tok_correct", "n_ans_tok_wrong"} <= set(idx.columns):
         j = idx.set_index("item_id").loc[[int(x) for x in keep]]
@@ -651,30 +542,11 @@ def uq_panel_correctness(model: str, dataset: str, scheme: str = "span_mean",
     return df.to_dict("records")
 
 
-# ================================================================ A1c
+                                                                      
 @app.function(image=image, volumes={"/vol": vol}, timeout=60 * 60 * 2)
 def ensemble_disagreement(dataset: str, models: str = "llama3_8b,mistral_7b,qwen2_5_7b",
                           scheme: str = "span_mean", layer: int = -1,
                           n_clusters: int = 200, tau: float = 10.0, seed: int = 0):
-    """A1c — CROSS-MODEL ensemble disagreement vs annotator disagreement.
-
-    Usually filed under "needs new extraction": ensemble methods want several
-    models or several stochastic passes per item. But the cells are keyed on a
-    shared item_id and every model saw identical inputs, so the three extracted
-    models ARE an ensemble — cross-architecture rather than stochastic, which
-    is the more diverse kind.
-
-    Per model, preference = mean logprob(correct) - mean logprob(wrong): how
-    strongly that model favours the gold answer. Models are z-scored before
-    combining, because tokenizers differ and raw logprob scales are not
-    comparable across them; skipping that lets whichever model has the largest
-    magnitudes dominate the variance.
-
-    Two disagreement signals:
-      pref_std   spread of the z-scored preferences (continuous)
-      vote_entropy  entropy of the binary "prefers correct" vote (coarse: with
-                    3 models it takes 2 values, so it is reported but weak)
-    """
     import numpy as np, pandas as pd
     from scipy.stats import spearmanr
 
@@ -692,7 +564,7 @@ def ensemble_disagreement(dataset: str, models: str = "llama3_8b,mistral_7b,qwen
     ids_e, ent = annotator_entropy_from_index(_index(_root(ms[0], dataset)))
     common = sorted(common & set(int(i) for i in ids_e))
     ent = ent[np.isin(ids_e, np.array(common))]
-    P = np.stack([[prefs[m][i] for i in common] for m in ms])      # (M, N)
+    P = np.stack([[prefs[m][i] for i in common] for m in ms])              
     print(f"{dataset}: {len(common)} items shared across {len(ms)} models")
 
     Z = (P - P.mean(1, keepdims=True)) / (P.std(1, keepdims=True) + 1e-12)
@@ -714,7 +586,7 @@ def ensemble_disagreement(dataset: str, models: str = "llama3_8b,mistral_7b,qwen
                         ci_lo=lo, ci_hi=hi, n=len(ent)))
         print(f"  {name:22s} rho={rho:+.4f} CI[{lo:+.4f},{hi:+.4f}] p={p:.2e}")
 
-    # head-to-head against credal_width on the first model's frame
+                                                                  
     from sklearn.cluster import KMeans
     root = _root(ms[0], dataset); meta = _meta(root)
     lay = meta["n_total_layers"] + 1 + layer if layer < 0 else layer
@@ -733,11 +605,10 @@ def ensemble_disagreement(dataset: str, models: str = "llama3_8b,mistral_7b,qwen
     return out
 
 
-# ================================================================ A2
+                                                                     
 @app.function(image=image, volumes={"/vol": vol}, timeout=60 * 60 * 4)
 def layer_sweep(model: str, dataset: str, scheme: str = "span_mean",
                 n_clusters: int = 200, tau: float = 1.0, seed: int = 0):
-    """A2 — behaviour across depth. Carries the A4 density control per layer."""
     import numpy as np, pandas as pd
     from sklearn.cluster import KMeans
     from scipy.stats import spearmanr
@@ -765,11 +636,11 @@ def layer_sweep(model: str, dataset: str, scheme: str = "span_mean",
         r = dict(layer=L, median_max_mass=float(np.median(m.max(-1))),
                  size_min=float(sizes.min()), size_med=float(np.median(sizes)),
                  size_max=float(sizes.max()),
-                 # A4: is W just the size lookup at this depth?
+                                                               
                  corr_W_sizeonly=float(np.corrcoef(
                      Wv, 1 - 1 / sizes[m.argmax(-1)])[0, 1]))
         if paired:
-            r["theta_marginal"] = auc(Wv[:n], Wv[n:])   # NOT the paired form
+            r["theta_marginal"] = auc(Wv[:n], Wv[n:])                        
         if ent is not None and len(ent) == len(Wv):
             r["rho_W_annotator_entropy"] = float(spearmanr(Wv, ent)[0])
         rows.append(r)
@@ -785,11 +656,10 @@ def layer_sweep(model: str, dataset: str, scheme: str = "span_mean",
     return df.to_dict("records")
 
 
-# ================================================================ A3
+                                                                     
 @app.function(image=image, volumes={"/vol": vol}, timeout=60 * 60 * 2,
               secrets=[modal.Secret.from_name("huggingface")])
 def decoder_frame(model: str, dataset: str, topk: int = 20):
-    """A3 — focal sets from TOP-K TOKENS rather than hidden-state clusters."""
     import numpy as np, pandas as pd
     from transformers import AutoTokenizer
 
@@ -799,7 +669,7 @@ def decoder_frame(model: str, dataset: str, topk: int = 20):
     paired = "degenerate_first_token" in idx.columns
     arms = ("correct", "wrong") if paired else ("main",)
 
-    # one tokenizer lookup per distinct id, not per occurrence
+                                                              
     cache = {}
     def norm(t):
         t = int(t)
@@ -852,7 +722,7 @@ def decoder_frame(model: str, dataset: str, topk: int = 20):
     return df.head(20).to_dict("records")
 
 
-# ================================================================ report
+                                                                         
 @app.function(image=image, volumes={"/vol": vol})
 def report():
     import pandas as pd
@@ -863,7 +733,6 @@ def report():
 
 @app.function(image=image, volumes={"/vol": vol})
 def cells():
-    """What has actually been extracted, and is it usable?"""
     import pandas as pd
     rows = []
     for mp in sorted(glob.glob(f"{CELLS}/*/meta.json")):

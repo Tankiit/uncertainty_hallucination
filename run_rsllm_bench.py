@@ -1,33 +1,4 @@
 #!/usr/bin/env python3
-"""run_rsllm_bench.py — AAAI experiment on RS-LLM's own benchmarks.
-
-Claim under test (the ONLY variable is frame membership):
-    On OBQA and CoQA, with the SAME model, SAME frame recipe (MiniBatch
-    K-means on embed_tokens), and SAME frozen mass head, does sense-routed
-    (context-dependent) credal width detect model error better than the
-    fixed-frame width — surgically, at positions whose answer token's
-    competitor set is context-sensitive (Stratum P), and not elsewhere (M)?
-
-What this deliberately is NOT: a head-to-head against RS-LLM's TRAINED LoRA
-belief head. We hold the head frozen for BOTH arms so the comparison isolates
-fixed-vs-context membership. RS-LLM's pipeline supplies the baseline recipe
-(prompts, frame from embed_tokens, answer-slot scoring); we cite it as the
-predecessor whose fixed frame we make context-dependent. Expressiveness is
-their head's advantage and is not contested here; single-pass + context is
-ours.
-
-Substrates (prompts mirror Shireen's notebooks exactly):
-  OBQA  '### Answer: {A/B/C/D}'  — ONE option-token position per question.
-        Cleanest: unambiguous label, one scored slot, option competitor set.
-  CoQA  '### Answer: {free text}' — answer-span tokens (offset-aligned).
-
-Model: Llama-2-7B 4-bit (their setup) via rsuq.loading; GPT-2 fallback for a
-laptop smoke test (--model gpt2). Frozen backbone, no LoRA, no head surgery.
-
-Run:
-  python run_rsllm_bench.py --model meta-llama/Llama-2-7b-hf --dataset obqa \\
-      --load_in_4bit --k 8000 --tau 0.5
-"""
 from __future__ import annotations
 import argparse, json, sys, os
 import numpy as np
@@ -35,9 +6,8 @@ import torch
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "rsuq"))
 
-# ----------------------------------------------------------------- prompts
+                                                                           
 def obqa_prompt(rec) -> tuple[str, str]:
-    """Mirror Shireen's OBQA template. Returns (prompt_without_answer, gold_letter)."""
     q = list(rec["question"].values())
     options = "".join(f"{o['label']}) {o['text']}\n" for o in q[1])
     text = (f"Fact:\n{rec['fact1']}\n\nAnswer the following question based on "
@@ -53,11 +23,11 @@ def coqa_prompt(rec, turn: int = 0) -> tuple[str, str]:
     return text, rec["answers"]["input_text"][turn]
 
 
-# ----------------------------------------------------- OBQA: option-token scoring
+                                                                                  
 @torch.inference_mode()
 def score_obqa(model, tok, frame, ctx_frame, head, recs, device, pool="last4_mean"):
     from rsuq.core.signals import credal_width
-    # Llama option-letter token ids (single tokens after a space)
+                                                                 
     letters = ["A", "B", "C", "D"]
     rows = []
     poly = set(ctx_frame.poly_tokens.tolist())
@@ -65,12 +35,12 @@ def score_obqa(model, tok, frame, ctx_frame, head, recs, device, pool="last4_mea
         prompt, gold = obqa_prompt(rec)
         ids = tok(prompt, return_tensors="pt").input_ids.to(device)
         out = model(ids, output_hidden_states=(pool == "last4_mean"))
-        logits = out.logits[0, -1]                      # answer-slot logits
+        logits = out.logits[0, -1]                                          
         if pool == "last4_mean":
             h = torch.stack(out.hidden_states[-4:], 0).mean(0)[0, -1]
         else:
             h = out.hidden_states[-1][0, -1]
-        # option-token ids (leading space, as generated)
+                                                        
         opt_ids = [tok.encode(" " + L, add_special_tokens=False)[-1]
                    for L in letters]
         opt_logits = logits[opt_ids]
@@ -89,7 +59,7 @@ def score_obqa(model, tok, frame, ctx_frame, head, recs, device, pool="last4_mea
     return rows
 
 
-# ----------------------------------------------------- CoQA: answer-span scoring
+                                                                                 
 @torch.inference_mode()
 def score_coqa(model, tok, frame, ctx_frame, head, recs, device,
                pool="last4_mean", span_mode="first"):
@@ -112,9 +82,9 @@ def score_coqa(model, tok, frame, ctx_frame, head, recs, device,
         H = (torch.stack(out.hidden_states[-4:], 0).mean(0)[0]
              if pool == "last4_mean" else out.hidden_states[-1][0])
         logits = out.logits[0]
-        # CoQA error: greedy continuation vs gold (EM). Cheap proxy: gold-token
-        # NLL above a per-batch threshold; here label by whether gold token is
-        # the argmax at its slot (teacher-forced correctness).
+                                                                               
+                                                                              
+                                                              
         for t in tok_idx:
             p = torch.softmax(logits[t], -1).cpu()
             m = head.masses(H[t].to(device)).cpu()
@@ -129,7 +99,7 @@ def score_coqa(model, tok, frame, ctx_frame, head, recs, device,
     return rows
 
 
-# ----------------------------------------------------------------- analysis
+                                                                            
 def auroc_delta_ci(a, b, y, B=2000, seed=0):
     from sklearn.metrics import roc_auc_score
     a, b, y = map(np.asarray, (a, b, y))
@@ -168,7 +138,7 @@ def analyse(rows):
     from rsuq.deferral import deferral_battery
     out = {"n_total": len(rows),
            "accuracy": 1 - np.mean([r["error"] for r in rows])}
-    # OVERALL deferral table (headline metric, all positions)
+                                                             
     allf = [r["W_fixed"] for r in rows]; allc = [r["W_ctx"] for r in rows]
     allcf = [r["conf"] for r in rows]; alle = [r["error"] for r in rows]
     out["deferral_overall"] = deferral_battery(allcf, allf, allc, alle)
@@ -219,12 +189,12 @@ def main():
         args.model, load_in_4bit=args.load_in_4bit)
     d = model.config.hidden_size
 
-    # frame: OUR recipe (MiniBatch K-means) for both arms
+                                                         
     frame = FixedFrame.from_model(model, K=args.k)
 
-    # sense inventory built from the SAME benchmark's contexts (on-task!):
-    # use the stories/facts as the corpus so 'sense' = competitor shift under
-    # the actual task context, not generic WikiText.
+                                                                          
+                                                                             
+                                                    
     if args.dataset == "obqa":
         ds = load_dataset("json", data_files="OpenBookQA-V1-Sep2018/Data/"
                           "Additional/train_complete.jsonl")["train"]

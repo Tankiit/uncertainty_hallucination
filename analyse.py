@@ -1,32 +1,3 @@
-"""analyse.py — consumes extract.py's volume. Run after extraction.
-
-FOUR ANALYSES, in order of what they can establish
---------------------------------------------------
-  A1  DISPERSION VALIDATION  (disagreement cells only)   <- the strongest
-        Does W predict HUMAN annotator disagreement?
-        Immune to the density confound: annotators cannot see your hidden
-        states, so a W~entropy correlation cannot be explained by typicality.
-        This is the experiment that tests what RSUQ actually claims.
-
-  A2  LAYER SWEEP
-        At which depth (if any) does W behave differently? v1 discarded the
-        layer index so this was unanswerable. Spans across layers fix that.
-
-  A3  DECODER-INDUCED FRAMES
-        Focal sets from top-k token clusters instead of hidden-state KMeans.
-        Small focal sets -> the cardinality coefficient has RANGE, which the
-        saturation analysis says is the precondition W never had.
-
-  A4  DENSITY CONTROLS
-        Re-run the confound checks on every new construction. Any frame that
-        reproduces the ~0.999 size-lookup correlation is measuring density
-        again, whatever else changed.
-
-    modal run analyse.py::dispersion --model llama3_8b --dataset chaosnli
-    modal run analyse.py::layer_sweep --model llama3_8b --dataset chaosnli
-    modal run analyse.py::decoder_frame --model llama3_8b --dataset halueval_qa
-    modal run analyse.py::report
-"""
 import modal, json, os, glob
 
 app = modal.App("rsuq-analyse")
@@ -36,9 +7,8 @@ image = (modal.Image.debian_slim(python_version="3.11")
                       "scikit-learn", "scipy"))
 
 
-# --------------------------------------------------------------- helpers
+                                                                         
 def _load(root, need_ann=False):
-    """Stream shards -> list of records."""
     import torch
     out = []
     for p in sorted(glob.glob(f"{root}/items/*.pt")):
@@ -69,7 +39,6 @@ def soft_mass(H, centroids, tau=1.0):
 
 
 def annotator_entropy(rec):
-    """External dispersion target: entropy of the human label distribution."""
     import numpy as np
     if "soft_labels" in rec:
         p = np.asarray(rec["soft_labels"], float)
@@ -81,16 +50,11 @@ def annotator_entropy(rec):
     return float(-(p * np.log(np.clip(p, 1e-12, None))).sum())
 
 
-# ================================================================ A1
+                                                                     
 @app.function(image=image, volumes={"/vol": vol}, timeout=60 * 60)
 def dispersion(model: str, dataset: str, scheme: str = "span_mean",
                layer: int = -1, K: int = 200, taus: str = "0.5,1,2",
                seeds: str = "0,1,2"):
-    """A1 — does W predict HUMAN disagreement? The validation experiment.
-
-    Reports Spearman rho(W, annotator_entropy) with bootstrap CI, and the same
-    for cardinality-blind functionals so the DS channel is testable here too.
-    """
     import numpy as np, pandas as pd
     from sklearn.cluster import KMeans
     from scipy.stats import spearmanr
@@ -102,8 +66,8 @@ def dispersion(model: str, dataset: str, scheme: str = "span_mean",
     assert layer in meta["captured_layers"], meta["captured_layers"]
 
     recs = _load(root, need_ann=True)
-    # For NLI-style cells the 'answer' arm may be absent; use the question-side
-    # state if that is what was stored.
+                                                                               
+                                       
     arm = "correct" if "correct" in recs[0] else None
     H = np.stack([_pool(r[arm]["h"][layer].astype(np.float32), scheme)
                   if arm else r["h"][layer].astype(np.float32).mean(0)
@@ -126,7 +90,7 @@ def dispersion(model: str, dataset: str, scheme: str = "span_mean",
                 "credal_width": credal_width(m, sizes),
                 "mass_entropy": -(m * np.log(np.clip(m, 1e-12, None))).sum(-1),
                 "one_minus_max": 1 - m.max(-1),
-                "size_only": 1 - 1 / sizes[m.argmax(-1)],   # the density null
+                "size_only": 1 - 1 / sizes[m.argmax(-1)],                     
             }
             for name, s in sig.items():
                 rho, p = spearmanr(s, ent)
@@ -154,11 +118,10 @@ def dispersion(model: str, dataset: str, scheme: str = "span_mean",
     return df.to_dict("records")
 
 
-# ================================================================ A2
+                                                                     
 @app.function(image=image, volumes={"/vol": vol}, timeout=60 * 60 * 2)
 def layer_sweep(model: str, dataset: str, scheme: str = "span_mean",
                 K: int = 200, tau: float = 1.0, seed: int = 0):
-    """A2 — behaviour across depth. Unanswerable in v1 (layer index discarded)."""
     import numpy as np, pandas as pd
     from sklearn.cluster import KMeans
     from scipy.stats import spearmanr
@@ -185,7 +148,7 @@ def layer_sweep(model: str, dataset: str, scheme: str = "span_mean",
         r = {"layer": L, "median_max_mass": float(np.median(m.max(-1))),
              "size_min": float(sizes.min()), "size_med": float(np.median(sizes)),
              "size_max": float(sizes.max()),
-             # A4: is W just the size lookup at this layer?
+                                                           
              "corr_W_sizeonly": float(np.corrcoef(
                  Wv, 1 - 1 / sizes[m.argmax(-1)])[0, 1])}
         if paired:
@@ -205,19 +168,9 @@ def layer_sweep(model: str, dataset: str, scheme: str = "span_mean",
     return df.to_dict("records")
 
 
-# ================================================================ A3
+                                                                     
 @app.function(image=image, volumes={"/vol": vol}, timeout=60 * 60)
 def decoder_frame(model: str, dataset: str, topk: int = 20, seed: int = 0):
-    """A3 — focal sets from TOP-K TOKENS, not hidden-state clusters.
-
-    The frame is induced by the model's own decision (which tokens compete),
-    so focal sets are genuine alternatives AND small — the regime where
-    1 - 1/|F_k| has dynamic range. This is the construction the saturation
-    analysis predicts should work.
-
-    Focal sets here: group the top-k tokens by surface-form equivalence
-    (casing/whitespace/leading-space variants collapse to one alternative).
-    """
     import numpy as np, pandas as pd
     from transformers import AutoTokenizer
 
@@ -227,12 +180,10 @@ def decoder_frame(model: str, dataset: str, topk: int = 20, seed: int = 0):
     recs = _load(root)
     paired = "correct" in recs[0]
 
-    def norm(t):                      # surface-form equivalence class
+    def norm(t):                                                      
         return tok.convert_ids_to_tokens(int(t)).lstrip("Ġ▁ ").lower()
 
     def frame_width(tk_ids, tk_lp):
-        """Per position: group top-k into surface-form classes, mass = summed
-        prob, |F_k| = class size. Returns mean width over answer positions."""
         ws = []
         for pos in range(tk_ids.shape[0]):
             ids, lp = tk_ids[pos][:topk], tk_lp[pos][:topk].astype(np.float64)
@@ -266,7 +217,7 @@ def decoder_frame(model: str, dataset: str, topk: int = 20, seed: int = 0):
     return df.head(20).to_dict("records")
 
 
-# ================================================================ report
+                                                                         
 @app.function(image=image, volumes={"/vol": vol})
 def report():
     import pandas as pd

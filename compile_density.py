@@ -1,8 +1,4 @@
 #!/usr/bin/env python3
-"""compile_density.py — render results_density.json as the §1-§4 report.
-
-    python compile_density.py > DENSITY_PAPER_RESULTS.md
-"""
 from __future__ import annotations
 import json
 import numpy as np
@@ -31,7 +27,7 @@ def main(path="results_density.json"):
     P("Per §2, framing is marginal (two-sample), not paired, and no single τ "
       "is treated as the headline — the sweep is the result.\n")
 
-    # ------------------------------------------------------------------ §1
+                                                                           
     P("\n## §1 — Mechanism\n")
 
     P("### R1 — Is W numerically a landing-cluster-size lookup?\n")
@@ -95,7 +91,7 @@ def main(path="results_density.json"):
         r_, rs = agg(sub, "R4_corr_W_vs_neg_knn10")
         P(f"| {t} | {r_:+.4f} ± {rs:.4f} |")
 
-    # ------------------------------------------------------------------ §3A
+                                                                            
     P("\n## §3A — Saturation of the standard coefficient\n")
     P("Analytic: `1 − 1/|F_k|` as a function of size.\n")
     P("| \\|F_k\\| | " + " | ".join(R["S3A_saturation_curve"].keys()) + " |")
@@ -112,7 +108,7 @@ def main(path="results_density.json"):
           f"{v['frac_items_land_size_ge_10']:.4f} | "
           f"{v['frac_items_land_size_ge_100']:.4f} | {v['coef_median']:.4f} |")
 
-    # ------------------------------------------------------------------ §3B
+                                                                            
     P("\n## §3B — Rescaled coefficients\n")
     P("Each is a different size→[0,1] map applied to the same mass. "
       "`θ within strata` repeats R3 for that variant: if a rescaling decouples "
@@ -137,7 +133,7 @@ def main(path="results_density.json"):
             sd_ = float(np.mean([r["S3B_rescaled"][n]["std"] for r in sub]))
             P(f"| {t} | {n} | {a:.4f} | {sa:.4f} | {cc:.4f} | {sd_:.2e} |")
 
-    # ------------------------------------------------------------------ §3D
+                                                                            
     P("\n## §3D — Density-decoupled control (permuted cluster sizes)\n")
     P("Cluster→size correspondence is permuted, preserving the marginal "
       "distribution of coefficients but destroying the link between a cluster "

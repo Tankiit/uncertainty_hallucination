@@ -1,23 +1,11 @@
-"""rsuq.diagnostics — The shared evaluation battery.
-
-One battery, four papers:
-  orthogonality_gate   Stage II (Q2.3) and any two-signal decomposition claim
-  redundancy_screen    Token-Barycenter paper (signal vs probe), AAAI alignment claim
-  smoking_gun_pairs    NeurIPS E1 + token-level variant (matched BetP, differing W)
-  detection            AUROC / separation ratio / ECE (all papers' Table 1s)
-
-Everything reports bootstrap CIs; thresholds live in the papers' pre-registration
-docs, not here.
-"""
 
 from __future__ import annotations
 import numpy as np
 from scipy.stats import pearsonr, spearmanr, pointbiserialr
 
 
-# ----------------------------------------------------------------- core stats
+                                                                              
 def partial_corr(x, y, z) -> float:
-    """corr(x, y | z): linear-residualised Pearson. z: (n,) or (n, p)."""
     x, y = np.asarray(x, float), np.asarray(y, float)
     z = np.asarray(z, float)
     Z = np.column_stack([np.ones(len(x)), z if z.ndim > 1 else z[:, None]])
@@ -32,10 +20,8 @@ def bootstrap_ci(stat_fn, n: int, B: int = 1000, seed: int = 0, alpha=0.05):
     return float(np.quantile(vals, alpha / 2)), float(np.quantile(vals, 1 - alpha / 2))
 
 
-# ------------------------------------------------------------------ the gates
+                                                                              
 def orthogonality_gate(A, Bx, err, confounder, name_a="A", name_b="B") -> dict:
-    """Two signals A, B vs binary error, controlling each other + a confounder
-    (e.g. barycenter confidence). The Stage II gate, signal-name agnostic."""
     A, Bx, err = map(lambda v: np.asarray(v, float), (A, Bx, err))
     n = len(A)
     res = {
@@ -55,7 +41,6 @@ def orthogonality_gate(A, Bx, err, confounder, name_a="A", name_b="B") -> dict:
 
 
 def redundancy_screen(signal, probe, err) -> dict:
-    """Token-Barycenter / AAAI alignment battery: STC, signal-probe rho, BDD."""
     signal, probe, err = map(lambda v: np.asarray(v, float),
                              (signal, probe, err))
     n = len(signal)
@@ -69,12 +54,9 @@ def redundancy_screen(signal, probe, err) -> dict:
     }
 
 
-# ------------------------------------------------------------- smoking gun
+                                                                           
 def smoking_gun_pairs(conf, W, gt_eu, eps: float = 0.02, delta: float = 0.05,
                       max_pairs: int = 5000, seed: int = 0) -> dict:
-    """Matched-confidence pairs with differing W; does W order ground-truth EU?
-    conf: matched statistic (max BetP / max BetP_R); gt_eu: any GT EU proxy
-    (ensemble disagreement, surprisal, hallucination label)."""
     conf, W, gt = map(lambda v: np.asarray(v, float), (conf, W, gt_eu))
     order = np.argsort(conf)
     cs, Ws, gs = conf[order], W[order], gt[order]
@@ -95,7 +77,7 @@ def smoking_gun_pairs(conf, W, gt_eu, eps: float = 0.02, delta: float = 0.05,
             "W_discrimination_rate": correct / pairs if pairs else None}
 
 
-# ---------------------------------------------------------------- detection
+                                                                            
 def auroc(scores, labels) -> float:
     from sklearn.metrics import roc_auc_score
     return float(roc_auc_score(labels, scores))

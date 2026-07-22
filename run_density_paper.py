@@ -1,25 +1,4 @@
 #!/usr/bin/env python3
-"""run_density_paper.py — Density_paper.md sections 1-4.
-
-  §1  R1  is W numerically a landing-cluster-size lookup?
-      R2  does size alone reproduce the pool gap?
-      R3  does the gap survive conditioning on size?   <-- DECISIVE
-      R4  density directly, via kNN distance (no clustering intermediary)
-  §2  marginal (two-sample) framing throughout; full tau sweep, no headline tau
-  §3  A saturation analysis   B rescaled coefficients
-      C tau regime characterisation   D density-decoupled frames
-  §4  drop list is editorial — nothing to compute
-
-Everything is a MARGINAL two-sample comparison (break-pairing showed the
-pairing is inert). The statistic is the Mann-Whitney AUC
-
-    theta = P(X_wrong > X_correct) + 0.5 P(equal)
-
-over ALL cross-pool pairs — the exact version of the doc's random-cross-pool
-draw, with no sampling noise. theta = 0.5 is the null.
-
-    python run_density_paper.py --k 200 --seeds 0,1,2
-"""
 from __future__ import annotations
 import argparse, json, time
 import numpy as np
@@ -31,15 +10,13 @@ def log(m):
     print(f"[{time.time()-T0:7.1f}s] {m}", flush=True)
 
 
-# ------------------------------------------------------------------ statistic
+                                                                              
 def auc(x_correct, x_wrong):
-    """theta = P(x_wrong > x_correct) + 0.5 P(tie), via rank sums. Exactly the
-    Mann-Whitney U statistic normalised to [0,1]; 0.5 = no separation."""
     n1, n2 = len(x_wrong), len(x_correct)
     if n1 == 0 or n2 == 0:
         return float("nan")
     r = np.concatenate([x_wrong, x_correct]).argsort().argsort().astype(float)
-    # average ranks for ties
+                            
     from scipy.stats import rankdata
     r = rankdata(np.concatenate([x_wrong, x_correct]))
     return float((r[:n1].sum() - n1 * (n1 + 1) / 2) / (n1 * n2))
@@ -60,7 +37,7 @@ def split_pools(v, N):
     return v[:N], v[N:]
 
 
-# --------------------------------------------------------------------- frames
+                                                                              
 def fit_frame(H, K, seed):
     from sklearn.cluster import KMeans
     km = KMeans(K, random_state=seed, n_init=5).fit(H)
@@ -75,10 +52,8 @@ def masses(H, centroids, tau):
     return e / e.sum(-1, keepdims=True)
 
 
-# ------------------------------------------------------- coefficient variants
+                                                                              
 def coefs(sizes):
-    """The standard coefficient plus the §3B rescalings. All are functions of
-    |F_k| alone; they differ only in how they map size -> [0,1]."""
     s = np.maximum(sizes, 1.0)
     rank = np.argsort(np.argsort(s)).astype(float)
     return {
@@ -113,16 +88,16 @@ def main():
          "config": {"K": args.k, "seeds": seeds, "taus": taus,
                     "statistic": "Mann-Whitney AUC, theta=P(wrong>correct)"}}
 
-    # ===================================================== R4 (frame-free) ===
-    # Density without the clustering intermediary. Done once: independent of
-    # K, seed and tau.
+                                                                               
+                                                                            
+                      
     log("=== R4  kNN density (frame-free) ===")
     from sklearn.neighbors import NearestNeighbors
     r4 = {}
     nn = NearestNeighbors(n_neighbors=51, algorithm="brute").fit(H)
     dist, _ = nn.kneighbors(H)
     for k in (10, 50):
-        knn = dist[:, 1:k + 1].mean(1)          # exclude self
+        knn = dist[:, 1:k + 1].mean(1)                        
         c_, w_ = split_pools(knn, N)
         th, lo, hi = auc_ci(c_, w_)
         r4[f"knn{k}"] = {"auc_wrong_gt_correct": th, "ci": [lo, hi],
@@ -133,7 +108,7 @@ def main():
     R["R4_knn_density"] = r4
     knn10 = dist[:, 1:11].mean(1)
 
-    # ===================================================== §3A saturation ====
+                                                                               
     log("=== §3A  saturation of 1 - 1/|F_k| ===")
     tbl = {str(s): 1 - 1 / s for s in (2, 5, 10, 30, 100, 1000)}
     log("  coefficient by size: " +
@@ -146,8 +121,8 @@ def main():
         t = time.time()
         cent, sizes, labels = fit_frame(H, args.k, sd)
         per_seed_frames[sd] = (cent, sizes, labels)
-        # fraction of ITEMS whose landing cluster is in the saturated regime,
-        # and fraction of clusters
+                                                                             
+                                  
         land_sz = sizes[labels]
         sat[str(sd)] = {
             "frac_items_land_size_ge_10": float((land_sz >= 10).mean()),
@@ -164,31 +139,31 @@ def main():
             f"clusters with |F|<10: {sat[str(sd)]['frac_clusters_size_lt_10']:.4f}")
     R["S3A_empirical_saturation"] = sat
 
-    # ============================================ R1 / R2 / R3 / §3B / §3D ===
+                                                                               
     rows = []
     for sd in seeds:
         cent, sizes, labels = per_seed_frames[sd]
         CO = coefs(sizes)
         for tau in taus:
             m = masses(H, cent, tau)
-            land = m.argmax(-1)                    # landing cluster
+            land = m.argmax(-1)                                     
             land_sz = sizes[land]
             W = m @ CO["standard 1-1/|F|"]
             coef_land = CO["standard 1-1/|F|"][land]
 
-            # ---- R1: is W a size lookup? ----
+                                               
             from scipy.stats import pearsonr, spearmanr
             r1_p = float(pearsonr(W, coef_land)[0])
             r1_s = float(spearmanr(W, coef_land)[0])
 
-            # ---- R2: does size alone reproduce the gap? ----
+                                                              
             c_sz, w_sz = split_pools(land_sz, N)
-            th_sz = auc(c_sz, w_sz)                 # P(size_wrong > size_correct)
+            th_sz = auc(c_sz, w_sz)                                               
             c_W, w_W = split_pools(W, N)
             th_W, loW, hiW = auc_ci(c_W, w_W, seed=sd)
 
-            # ---- R3: does the gap survive conditioning on size? ----
-            # decile strata of landing-cluster size; within-stratum AUC of W
+                                                                      
+                                                                            
             qs = np.quantile(land_sz, np.linspace(0, 1, 11))
             qs[-1] += 1e-9
             strata, pooled_num, pooled_den = [], 0.0, 0.0
@@ -207,23 +182,23 @@ def main():
                 pooled_den += wgt
             r3_pooled = pooled_num / pooled_den if pooled_den else float("nan")
 
-            # ---- §3D: permuted-size control ----
-            # Break the correspondence between a cluster and its true size,
-            # keeping the marginal distribution of coefficients identical.
-            # If the gap is carried by true landing size, it must vanish here.
+                                                  
+                                                                           
+                                                                          
+                                                                              
             rng = np.random.default_rng(500 + sd)
             perm_coef = CO["standard 1-1/|F|"][rng.permutation(len(sizes))]
             W_perm = m @ perm_coef
             th_perm = auc(*split_pools(W_perm, N))
 
-            # ---- §3B: rescaled coefficients ----
+                                                  
             resc = {}
             for name, cf in CO.items():
                 if name == "standard 1-1/|F|":
                     continue
                 Wr = m @ cf
                 th_r = auc(*split_pools(Wr, N))
-                # and the same size-conditioning test
+                                                     
                 num = den = 0.0
                 for i in range(10):
                     sel = (land_sz >= qs[i]) & (land_sz < qs[i + 1])
@@ -237,7 +212,7 @@ def main():
                               "corr_with_coef_land": float(pearsonr(Wr, cf[land])[0]),
                               "std": float(Wr.std())}
 
-            # ---- R4 correlation at this tau ----
+                                                  
             r4_corr = float(pearsonr(W, -knn10)[0])
 
             row = {"seed": sd, "tau": tau,

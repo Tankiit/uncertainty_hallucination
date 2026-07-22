@@ -1,29 +1,9 @@
 #!/usr/bin/env python3
-"""load_ensemble_lp.py — build the aligned_items dict for ensemble_credal_width.
-
-Plain script, no Modal app. Reads the extraction cells from a local directory
-(sync them once with:  modal volume get rsuq-latent /hf/cells ./cells) and
-produces exactly what compute_ensemble_width() wants:
-
-    item_id -> {"lp_correct": [M vals], "lp_wrong": [M vals], "models": [...]}
-
-where M = number of models and each lp is the MEAN realised-token logprob of
-that arm (length-normalized; matches analyse_hf.ensemble_disagreement / §7.2).
-
-A1 (alignment) is CONFIRMED, not assumed: the {model}__{dataset} cells share an
-item_id, and we align by the intersection. The run PRINTS the per-model counts
-and the intersection size so the assumption is visible before you trust it.
-
-    python load_ensemble_lp.py --cells_dir ./cells/hf/cells --dataset halueval_qa
-    python load_ensemble_lp.py --cells_dir ./cells/hf/cells --dataset chaosnli \
-        --models llama3_8b,mistral_7b,qwen2_5_7b --out ensemble_lp_chaosnli.json
-"""
 import argparse, json, glob, os
 import numpy as np
 
 
 def load_field(root, arm, field):
-    """-> {item_id: np.array} for one (arm, logits-field) across all shards."""
     from safetensors.numpy import load_file
     out = {}
     for p in sorted(glob.glob(f"{root}/logits/shard-*.safetensors")):
@@ -35,7 +15,6 @@ def load_field(root, arm, field):
 
 
 def annotator_entropy(root):
-    """soft-label -> Shannon entropy per item; None if the cell has no target."""
     import pandas as pd
     idx = pd.read_parquet(f"{root}/index.parquet")
     col = ("soft_labels" if "soft_labels" in idx.columns
@@ -56,7 +35,6 @@ def annotator_entropy(root):
 
 
 def ans_tok_lengths(root):
-    """n_ans_tok_* from index.parquet if present (for the length-confound check)."""
     import pandas as pd
     idx = pd.read_parquet(f"{root}/index.parquet")
     cc = [c for c in idx.columns if "n_ans_tok" in c]
@@ -124,7 +102,7 @@ def main():
     aligned, models, common, has_disp = build_aligned(
         args.cells_dir, args.dataset, args.models.split(","), args.reduce)
     out = args.out or f"ensemble_lp_{args.dataset}.json"
-    # keys -> str for JSON; load back with {int(k): v for k, v in ...}
+                                                                      
     json.dump({str(k): v for k, v in aligned.items()}, open(out, "w"), indent=2)
     print(f"\nwrote {out}  ({len(common)} items, dispersion_target={has_disp})")
 

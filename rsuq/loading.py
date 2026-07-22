@@ -1,8 +1,3 @@
-"""rsuq.loading — Model-agnostic, memory-aware loading.
-
-Handles GPT-2 (M2/MPS, fp32) through Llama-8B (fp16/4-bit) behind one call,
-so the second-model run is a config change, not a refactor.
-"""
 from __future__ import annotations
 import torch
 
@@ -19,7 +14,7 @@ def load_model_and_tokenizer(model_id: str, device: str | None = None,
     else:
         torch_dtype = getattr(torch, dtype)
     kw["torch_dtype"] = torch_dtype
-    if load_in_4bit:                       # large second model on a CUDA box
+    if load_in_4bit:                                                         
         from transformers import BitsAndBytesConfig
         kw["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True)
         kw["device_map"] = "auto"

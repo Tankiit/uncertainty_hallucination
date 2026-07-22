@@ -1,30 +1,9 @@
 #!/usr/bin/env python3
-"""run_tier01.py — Tier 0 + Tier 1 of Priority Experiments.md.
-
-Runs on the completed HaluEval cell (llama3_8b / halueval_qa) that already
-exists on disk. Everything is scored through screen.py — THE PROTOCOL — so
-the numbers here are directly comparable to run_repspace_deferral.py output.
-
-  TIER 0 (prerequisites; each can invalidate downstream work)
-    T0.1  rho(W, err | conf) per arm      — width vs supervised probe
-    T0.2  focal-set size distribution     — is the cardinality channel alive?
-    T0.3  geometric vs recon mass         — are two arms secretly one arm?
-
-  TIER 1 (theory-testing; decides what the paper may claim)
-    T1.1  A7: cardinality vs cardinality-blind functionals off the SAME m
-    T1.2  A3: W vs permuted-W and moment-matched Gaussian
-    T1.3  same-conf stratum: does W order correct-vs-wrong at matched conf?
-
-Usage:
-    python run_tier01.py --cache outputs/llama3_8b/halueval_qa/hidden_states.pt
-
-Outputs results_tier01.json plus a human-readable summary on stdout.
-"""
 from __future__ import annotations
 import argparse, json, time, warnings
 import numpy as np
 
-# THE PROTOCOL — imported, never re-implemented (see screen.py header).
+                                                                       
 from screen import (aurc, stc, compose_aurc_fixed, aurc_gap_bootstrap,
                     verdict_from_ci, partial_corr_W_given_conf,
                     single_split_indices, NOISE_FLOOR, N_BOOT)
@@ -40,26 +19,22 @@ def log(msg):
     print(f"[{time.time()-T0:7.1f}s] {msg}", flush=True)
 
 
-# ------------------------------------------------------- scalar functionals
-# All take the SAME mass matrix m (N, K). They differ ONLY in whether the
-# focal-set cardinality |F_k| enters. That contrast is the A7 experiment.
+                                                                            
+                                                                         
+                                                                         
 def f_credal_width(m, frame):
-    """USES cardinality: sum_k m_k (1 - 1/|F_k|)."""
     return width_from_mass(m, frame)
 
 
 def f_mass_entropy(m, frame):
-    """Cardinality-blind: Shannon entropy of the mass vector."""
     return -(m * np.log(np.clip(m, 1e-12, None))).sum(-1)
 
 
 def f_one_minus_max(m, frame):
-    """Cardinality-blind: 1 - max_k m_k."""
     return 1.0 - m.max(-1)
 
 
 def f_gini(m, frame):
-    """Cardinality-blind: 1 - sum_k m_k^2."""
     return 1.0 - (m ** 2).sum(-1)
 
 
@@ -72,8 +47,6 @@ FUNCTIONALS = {
 
 
 def screen_signal(sig, conf, y, tr, te, seed, label):
-    """Score one scalar signal through the frozen screen: does conf+sig beat
-    conf alone on held-out AURC? Returns the standard arm dict."""
     a_conf, unc_conf = compose_aurc_fixed([conf[tr]], y[tr], [conf[te]], y[te])
     a_cs,   unc_cs   = compose_aurc_fixed([conf[tr], sig[tr]], y[tr],
                                           [conf[te], sig[te]], y[te])
@@ -97,13 +70,6 @@ def screen_signal(sig, conf, y, tr, te, seed, label):
 
 
 def signed_verdict(gap_mean, lo, hi, noise_floor=NOISE_FLOOR):
-    """Adjunct to screen.verdict_from_ci, which only tests `lo > 0` and so
-    labels a CI lying ENTIRELY BELOW zero as 'NULL (CI includes 0)'. That
-    conflates 'no effect' with 'the signal actively hurts' — a distinction
-    T1.1 depends on (a cardinality-blind functional that degrades AURC is not
-    a tie with W). screen.py is frozen by its own header, so the finer label
-    lives here instead. The protocol verdict is still reported verbatim.
-    """
     if lo > 0:
         return ("HELPS" if gap_mean > noise_floor
                 else "SIGNIFICANT-BUT-TINY")
@@ -114,7 +80,6 @@ def signed_verdict(gap_mean, lo, hi, noise_floor=NOISE_FLOOR):
 
 
 def boot_ci(vals, stat, B=2000, seed=0):
-    """Nonparametric bootstrap CI of `stat` over items."""
     rng = np.random.default_rng(seed)
     n = len(vals[0])
     out = np.empty(B)
@@ -125,7 +90,7 @@ def boot_ci(vals, stat, B=2000, seed=0):
     return float(np.nanmean(out)), float(lo), float(hi)
 
 
-# =========================================================================
+                                                                           
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cache",
@@ -140,15 +105,15 @@ def main():
     seeds = [int(s) for s in args.seeds.split(",")]
     k_sweep = [int(k) for k in args.k_sweep.split(",")]
 
-    # ------------------------------------------------------------- load
+                                                                        
     cells = load_cache(args.cache)
     (model_key, dataset_key), c = next(iter(cells.items()))
     h_pos, h_neg = c["h_pos"], c["h_neg"]
     N, d = h_pos.shape
     H_all = np.vstack([h_pos, h_neg])
-    y = np.r_[np.zeros(N), np.ones(N)].astype(int)      # 1 = error (h_wrong)
+    y = np.r_[np.zeros(N), np.ones(N)].astype(int)                           
     assert "lp_pos" in c, "cache has no logprob foil; conf would be a probe"
-    conf = -np.r_[c["lp_pos"], c["lp_neg"]]             # higher = less confident
+    conf = -np.r_[c["lp_pos"], c["lp_neg"]]                                      
     log(f"cell=({model_key},{dataset_key}) N_pairs={N} H={H_all.shape} "
         f"conf=logprob-foil")
 
@@ -160,12 +125,12 @@ def main():
                     "conf_foil": "negative generation logprob",
                     "split": "single 60/40 via screen.single_split_indices"}}
 
-    # =================================================== T0.2 size distribution
-    # Cheapest and most decisive prerequisite: if |F_k| does not vary, W is
-    # constant and the whole DS framing is vacuous. Run this across the K sweep.
+                                                                                
+                                                                           
+                                                                                
     log("=== T0.2  focal-set size distribution ===")
     t02 = {}
-    frames = {}                       # (K, seed) -> frame, reused downstream
+    frames = {}                                                              
     for K in k_sweep:
         per_seed = []
         for sd in seeds:
@@ -198,11 +163,11 @@ def main():
         t02[str(K)] = per_seed
     R["T0.2_size_distribution"] = t02
 
-    # ------------------------------------------- build arms at the headline K
-    # An "arm" is a way of producing the mass vector m. All arms share the
-    # frame, the split, and the conf foil, so they are directly comparable.
+                                                                              
+                                                                          
+                                                                           
     log(f"=== building arms at headline K={args.k} ===")
-    arms = {}          # (arm, seed) -> dict(m=..., tr=..., te=...)
+    arms = {}                                                      
     for sd in seeds:
         fr = frames[(args.k, sd)]
         tr, te = single_split_indices(2 * N, sd)
@@ -216,10 +181,10 @@ def main():
         log(f"  seed={sd} arms built in {time.time()-t:.1f}s")
     arm_names = ["geometric", "trained_unsupervised", "trained_supervised"]
 
-    # ======================================= T0.1 partial correlation per arm
-    # Is the arm's gain a genuine width result, or a supervised probe in
-    # disguise? Computed on the TEST split only: the supervised head saw the
-    # train labels, so train-split rho would be contaminated by construction.
+                                                                              
+                                                                        
+                                                                            
+                                                                             
     log("=== T0.1  rho(W, err | conf) per arm ===")
     t01 = {}
     for arm in arm_names:
@@ -244,9 +209,9 @@ def main():
         t01[arm] = rows
     R["T0.1_partial_corr_per_arm"] = t01
 
-    # ================================== T0.3 geometric vs recon mass divergence
-    # The unsupervised head regresses onto the geometric mass, so it IS the
-    # reconstruction arm. If m_recon ~= m_geo the middle rung of A1 is vacuous.
+                                                                                
+                                                                           
+                                                                               
     log("=== T0.3  geometric vs recon (unsupervised) mass divergence ===")
     t03 = []
     for sd in seeds:
@@ -254,8 +219,8 @@ def main():
         Rc = arms[("trained_unsupervised", sd)]
         te = G["te"]
         mg, mr = G["m"][te], Rc["m"][te]
-        l1 = np.abs(mg - mr).sum(-1)          # per-item L1 over the simplex
-        tv = 0.5 * l1                          # total variation distance
+        l1 = np.abs(mg - mr).sum(-1)                                        
+        tv = 0.5 * l1                                                    
         Wg = width_from_mass(G["m"], G["frame"])[te]
         Wr = width_from_mass(Rc["m"], Rc["frame"])[te]
         row = {"seed": sd,
@@ -275,9 +240,9 @@ def main():
             f"argmax agree={row['argmax_agreement']:.3f}")
     R["T0.3_geo_vs_recon"] = t03
 
-    # ============================ T1.1 A7: cardinality vs cardinality-blind
-    # The single most important theory experiment: all four scalars come off
-    # the SAME m and differ only in whether |F_k| is used.
+                                                                            
+                                                                            
+                                                          
     log("=== T1.1  A7 cardinality vs cardinality-blind functionals ===")
     t11 = {}
     for arm in arm_names:
@@ -296,9 +261,9 @@ def main():
             t11[arm][label] = rows
     R["T1.1_A7_cardinality"] = t11
 
-    # ================================ T1.2 A3: signal integrity vs controls
-    # Same screen, but W replaced by (i) a permutation of itself (same
-    # marginal, destroyed item-alignment) and (ii) moment-matched Gaussian.
+                                                                            
+                                                                      
+                                                                           
     log("=== T1.2  A3 signal integrity (W vs permuted / gaussian) ===")
     t12 = {}
     for arm in arm_names:
@@ -322,12 +287,12 @@ def main():
                     f"{r['gap_hi']:+.4f}] {r['verdict_signed']}")
     R["T1.2_A3_signal_integrity"] = t12
 
-    # ================================== T1.3 same-conf stratum (paired form)
-    # The cache is natively contrastive: question i yields (h_correct,
-    # h_wrong) with logprobs for both. That gives an exact matched-confidence
-    # design without epsilon-matching across unrelated items — restrict to
-    # pairs whose two confidences are close, then ask whether W still orders
-    # wrong above correct. Chance = 0.5.
+                                                                             
+                                                                      
+                                                                             
+                                                                          
+                                                                            
+                                        
     log("=== T1.3  same-conf stratum (within-question pairs) ===")
     conf_pos, conf_neg = conf[:N], conf[N:]
     dconf = np.abs(conf_pos - conf_neg)
@@ -338,9 +303,9 @@ def main():
             A = arms[(arm, sd)]
             W = width_from_mass(A["m"], A["frame"])
             W_pos, W_neg = W[:N], W[N:]
-            # restrict to test-split questions only (a question is a test
-            # question if BOTH of its items are on the test side), so the
-            # supervised arm cannot be scored on items it trained on.
+                                                                         
+                                                                         
+                                                                     
             on_te = np.zeros(2 * N, bool); on_te[A["te"]] = True
             q_te = on_te[:N] & on_te[N:]
             bands = {}

@@ -1,43 +1,21 @@
 #!/usr/bin/env python3
-"""run_EA_gate.py — E-A: the foundation gate (run FIRST, on M2).
-
-Two checks, both cheap, both falsifying:
-
-  E-A.1  Confusion alignment (frame foundation). Do embedding-clustered focal
-         sets align with the model's confusion structure? Top-k softmax
-         competitors should land in the same cluster more than a size-matched
-         random partition predicts. FAIL => the fixed frame is unsound and
-         NOTHING downstream (Stage I/II, AAAI fixed baseline) is trustworthy.
-
-  E-A.2  Sense-routing sanity. For a handful of classic polysemes, do the
-         per-context hidden states actually separate into sensible senses,
-         and do those senses route to DIFFERENT clusters? FAIL => the AAAI
-         mechanism has nothing to act on; rethink sense construction before
-         building E-C.
-
-Usage (M2):
-    pip install torch transformers datasets scikit-learn
-    python run_EA_gate.py --model gpt2 --k 200 --max_positions 20000
-
-Model-agnostic via AutoModelForCausalLM + get_input_embeddings().
-"""
 from __future__ import annotations
 import argparse, json, sys, os
 import numpy as np
 import torch
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "rsuq"))
-# from rsuq.core.frame import FixedFrame
-# from rsuq.extract import chunk_texts, embedding_matrix
+                                        
+                                                        
 
 DEVICE = ("mps" if torch.backends.mps.is_available()
           else "cuda" if torch.cuda.is_available() else "cpu")
 
-# Classic polysemes for E-A.2 (token must be single-piece in the tokenizer;
-# script checks and skips multi-piece ones).
+                                                                           
+                                            
 POLYSEMES = ["bank", "spring", "bat", "bark", "plant", "match", "rock",
              "court", "club", "seal", "light", "pitch", "fair", "mine"]
-# Disambiguating prefixes per token: (senseA_context, senseB_context)
+                                                                     
 CONTEXTS = {
     "bank":  ("I sat by the edge of the river",
               "I deposited the cheque at the"),
@@ -73,15 +51,15 @@ def confusion_alignment(model, tokenizer, frame, blocks, ks=(5, 10),
         if n >= max_positions:
             break
         ids = blocks[i:i+1].to(DEVICE)
-        logits = model(ids).logits[0]                      # (T, V)
+        logits = model(ids).logits[0]                              
         for k in ks:
-            top = logits.topk(k, -1).indices.cpu()         # (T, k)
+            top = logits.topk(k, -1).indices.cpu()                 
             c = kappa[top]
             eq = (c.unsqueeze(-1) == c.unsqueeze(-2)).float()
             same[k].extend(((eq.sum((-1, -2)) - k) / (k*(k-1))).tolist())
         n += ids.shape[1]
     szs = frame.sizes.numpy(); V = float(len(kappa))
-    base = float((szs*(szs-1)).sum() / (V*(V-1)))          # analytic baseline
+    base = float((szs*(szs-1)).sum() / (V*(V-1)))                             
     rng = np.random.default_rng(seed)
     out = {}
     for k in ks:
@@ -100,13 +78,6 @@ def confusion_alignment(model, tokenizer, frame, blocks, ks=(5, 10),
 
 @torch.inference_mode()
 def sense_routing_sanity(model, tokenizer, frame, pool="last4_mean"):
-    """For each polyseme with two disambiguating contexts, pool the token's
-    hidden state in each context and check (a) the two states are far apart
-    (senses separate) and (b) their nearest fixed-frame cluster-prototype
-    differs (routing would move the token). Prototype = mean wte of cluster
-    members projected to hidden space is unavailable here, so we use the
-    CHEAP proxy: does the token's top-competitor cluster differ by context?
-    Full prototype routing is the E-C pipeline."""
     model.eval()
     from rsuq.align import locate_word_positions
     kappa = frame.kappa
@@ -115,16 +86,16 @@ def sense_routing_sanity(model, tokenizer, frame, pool="last4_mean"):
         res = {"token": tok}
         ok = True
         for tag, ctx in (("A", ctxA), ("B", ctxB)):
-            # Put the word IN the context, then score the position just BEFORE
-            # it (the model's prediction of the word's slot). Robust to multi-
-            # piece words via offset mapping; no leading-space guessing.
+                                                                              
+                                                                              
+                                                                        
             full = ctx + " " + tok
             try:
                 loc = locate_word_positions(tokenizer, full, tok, which="first")
             except ValueError:
                 ok = False; break
             ids = loc["input_ids"].to(DEVICE)
-            pos = max(loc["score_index"] - 1, 0)           # predict-the-slot
+            pos = max(loc["score_index"] - 1, 0)                             
             logits = model(ids).logits[0, pos]
             top = logits.topk(10).indices.cpu()
             res[f"top_clusters_{tag}"] = sorted(set(kappa[top].tolist()))

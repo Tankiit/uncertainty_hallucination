@@ -1,11 +1,4 @@
 #!/usr/bin/env python3
-"""r3_confidence.py — bootstrap CI for the R3 pooled within-size-stratum AUC.
-
-R3 is Density_paper.md's stop condition ("gap vanishes -> (c); gap persists ->
-(a)"), so a point estimate is not enough to decide it. This re-runs R3 with a
-stratified item bootstrap and reports whether the pooled within-stratum theta
-is distinguishable from 0.5.
-"""
 from __future__ import annotations
 import argparse, json
 import numpy as np
@@ -21,7 +14,6 @@ def auc(xc, xw):
 
 
 def pooled_within(W, land_sz, N, qs, idx_c=None, idx_w=None):
-    """Size-weighted mean of per-decile AUC."""
     Wc, Ww = W[:N], W[N:]
     Sc, Sw = land_sz[:N], land_sz[N:]
     if idx_c is not None:

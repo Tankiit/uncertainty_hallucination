@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-# check_rescaled_coefficient.py
-# The other normalization idea worth ruling in/out explicitly (WP-B):
-# rescale the CARDINALITY COEFFICIENT itself (log/rank/norm of |F_k|)
-# instead of touching mass concentration at all. Different lever than tau --
-# restores dynamic range on the coefficient side rather than forcing mass
-# to spread. Then rerun R1's r(W_rescaled, size_only) and R5's
-# rho(W_rescaled, err | conf) with this in place of the original W.
+                               
+                                                                     
+                                                                     
+                                                                            
+                                                                         
+                                                              
+                                                                   
 
 import argparse
 import numpy as np
@@ -13,27 +13,18 @@ from scipy import stats
 
 
 def rescaled_width(m, sizes, mode="log"):
-    """
-    m: (n_items, K) mass matrix
-    sizes: (K,) focal set cardinalities
-    mode: 'log' -> log(|F_k|)/log(max|F_k|)
-          'rank' -> percentile rank of |F_k| among the K sets
-          'norm' -> (|F_k|-1)/(max|F_k|-1), same shape as original but
-                    rescaled to use the full [0,1] range regardless of
-                    the raw size distribution
-    """
     if mode == "log":
         coef = np.log(sizes) / np.log(sizes.max())
     elif mode == "rank":
         coef = stats.rankdata(sizes) / len(sizes)
     elif mode == "norm":
         coef = (sizes - 1) / (sizes.max() - 1)
-    elif mode == "orig":                       # the original 1 - 1/|F_k|
+    elif mode == "orig":                                                 
         coef = 1.0 - 1.0 / sizes
     return (m * coef[None, :]).sum(axis=1)
 
 
-# ------------------------------------------------------------ R5 diagnostic
+                                                                            
 def partial_corr(x, y, z):
     bx = np.polyfit(z, x, 1); rx = x - np.polyval(bx, z)
     by = np.polyfit(z, y, 1); ry = y - np.polyval(by, z)
@@ -56,7 +47,7 @@ def stratified(W, landing_size, target, conf, size_only, small_thresh=10):
     return out
 
 
-# ------------------------------------------------------------ frame + data
+                                                                           
 def fit_frame(H, K, seed):
     from sklearn.cluster import KMeans
     km = KMeans(K, random_state=seed, n_init=5).fit(H)
@@ -93,8 +84,8 @@ def main():
     lpw = d["lp_wrong"].float().numpy().astype(np.float64)
     N = len(hc)
     H = np.vstack([hc, hw])
-    target = np.concatenate([np.zeros(N), np.ones(N)])   # err
-    conf = np.concatenate([lpc, lpw])                    # generation logprob
+    target = np.concatenate([np.zeros(N), np.ones(N)])        
+    conf = np.concatenate([lpc, lpw])                                        
     print(f"cache: {args.cache}   {2*N} answer-rows, K={args.k}")
     print("size_only baseline = original 1 - 1/|F_landing| (the density null)")
     print("R1 = Pearson r(W_mode, size_only) over ALL rows")
@@ -105,7 +96,7 @@ def main():
 
     for tau in args.taus:
         print(f"================= tau = {tau} =================")
-        # accumulate across seeds
+                                 
         acc = {mode: {"r1": [], "small_rW": [], "small_rp": [],
                       "large_rW": [], "large_rp": [], "n_small": []}
                for mode in args.modes}
@@ -113,7 +104,7 @@ def main():
             centroids, sizes = frames[sd]
             m = soft_mass(H, centroids, tau)
             land = m.argmax(1)
-            size_only = (1.0 - 1.0 / sizes)[land]      # original density null
+            size_only = (1.0 - 1.0 / sizes)[land]                             
             Fland = sizes[land]
             for mode in args.modes:
                 W = rescaled_width(m, sizes, mode)

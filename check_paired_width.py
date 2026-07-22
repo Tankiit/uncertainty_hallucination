@@ -1,30 +1,10 @@
 #!/usr/bin/env python3
-"""check_paired_width.py — independent check of the paired contrastive finding.
-
-The claim under test (T1.3, geometric arm): for a question with a correct and
-a hallucinated answer, the random-set width W is HIGHER on the correct one —
-i.e. P(W_wrong > W_correct) sits significantly BELOW the chance value of 0.5.
-
-This script deliberately shares no code with run_tier01.py / screen.py /
-run_repspace_deferral.py: the frame, the mass, and the width are all re-derived
-here in a few lines. If the finding reproduces from an independent path, it is
-not an artifact of the shared harness.
-
-The geometric arm trains nothing, so there is no train/test split and no
-leakage: all pairs are usable, not just the both-items-on-test subset that
-T1.3 was restricted to.
-
-    python check_paired_width.py                       # K=200, tau=1.0
-    python check_paired_width.py --sweep_tau           # tau robustness
-    python check_paired_width.py --sweep_k             # K robustness
-"""
 from __future__ import annotations
 import argparse
 import numpy as np
 
 
 def load_pairs(path):
-    """-> (h_correct, h_wrong) as float64 arrays, one row per question."""
     import torch
     d = torch.load(path, map_location="cpu", weights_only=False)
     hc = d["h_correct"].float().numpy().astype(np.float64)
@@ -34,23 +14,12 @@ def load_pairs(path):
 
 
 def width(H, centroids, sizes, tau, min_size=1):
-    """W_i = sum_k m_ik (1 - 1/|F_k|), m = softmin over centroid distance.
-
-    Written out longhand rather than imported, so this is an independent
-    derivation of the same quantity.
-
-    min_size > 1 drops clusters with |F_k| < min_size and renormalises the
-    mass over what remains. Rationale: coef = 1 - 1/|F_k| is 0 for a
-    singleton, 0.5 for a doubleton and >= 0.967 by |F_k| = 30, so the whole
-    dynamic range of W lives in a handful of tiny clusters. Trimming asks
-    whether the paired effect is carried by those few clusters or by the bulk.
-    """
     from scipy.spatial.distance import cdist
-    d = cdist(H, centroids)                       # (N, K)
+    d = cdist(H, centroids)                               
     z = -(d - d.min(-1, keepdims=True)) / tau
     e = np.exp(z)
-    m = e / e.sum(-1, keepdims=True)              # rows sum to 1
-    coef = 1.0 - 1.0 / np.maximum(sizes, 1.0)     # the cardinality channel
+    m = e / e.sum(-1, keepdims=True)                             
+    coef = 1.0 - 1.0 / np.maximum(sizes, 1.0)                              
 
     keep = sizes >= min_size
     info = {"min_size": min_size, "n_clusters_kept": int(keep.sum()),
@@ -65,16 +34,14 @@ def width(H, centroids, sizes, tau, min_size=1):
 
 
 def paired_report(W_c, W_w, label, rng):
-    """Sign test on the natural pairs. Chance = 0.5 under the null that W
-    carries no correct-vs-wrong information."""
     from scipy.stats import binomtest, wilcoxon
     n = len(W_c)
     gt = int((W_w > W_c).sum())
     ties = int((W_w == W_c).sum())
-    # Standard sign test: ties carry no directional information and are
-    # DROPPED, not counted in the denominator. Keeping them would pull the
-    # null expectation down to (1 - tie_rate)/2 and make every result look
-    # mildly "below chance" for free.
+                                                                       
+                                                                          
+                                                                          
+                                     
     n_eff = n - ties
     p_hat = gt / n_eff
     bt = binomtest(gt, n_eff, 0.5)
@@ -96,7 +63,6 @@ def paired_report(W_c, W_w, label, rng):
 
 
 def fit_frame(H, K, seed):
-    """KMeans frame. Independent of tau, so a tau sweep reuses one fit."""
     from sklearn.cluster import KMeans
     km = KMeans(K, random_state=seed, n_init=5).fit(H)
     return km.cluster_centers_, np.bincount(km.labels_, minlength=K).astype(float)
@@ -127,16 +93,16 @@ def run_one(hc, hw, K, tau, seed, verbose=True, frame=None, min_size=1):
                 "W_mean": float(W.mean()), **info})
 
     if verbose:
-        # Control 1: randomly swap which member of each pair is called
-        # "correct". Destroys the correct/wrong assignment but preserves every
-        # W value and the pairing itself. Must land on 0.5.
+                                                                      
+                                                                              
+                                                           
         flip = rng.random(N) < 0.5
         c2 = np.where(flip, W_w, W_c)
         w2 = np.where(flip, W_c, W_w)
         res["control_swap"] = paired_report(c2, w2, "CONTROL swap-labels", rng)
 
-        # Control 2: break the pairing by shuffling the wrong-arm rows against
-        # the correct-arm rows. Kills the within-question matching.
+                                                                              
+                                                                   
         res["control_break"] = paired_report(
             W_c, W_w[rng.permutation(N)], "CONTROL break-pairing", rng)
     return res
@@ -176,8 +142,8 @@ def main():
         for K in (50, 100, 200, 400):
             for sd in seeds:
                 fr = fit_frame(np.vstack([hc, hw]), K, sd)
-                # untrimmed and trimmed off the SAME frame, so any difference
-                # is the trimming and not a different clustering
+                                                                             
+                                                                
                 for ms in (1, args.min_size) if args.min_size > 1 else (1,):
                     out.append(run_one(hc, hw, K, args.tau, sd, frame=fr,
                                        min_size=ms))
