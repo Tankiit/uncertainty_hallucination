@@ -118,6 +118,8 @@ def main():
     ap.add_argument("--min_size", type=int, default=1)
     ap.add_argument("--sweep_tau", action="store_true")
     ap.add_argument("--sweep_k", action="store_true")
+    ap.add_argument("--sweep_grid", action="store_true",
+                    help="full K x tau sweep; each (K, seed) frame is fit once")
     ap.add_argument("--sweep_trim", action="store_true")
     ap.add_argument("--seeds", default=None,
                     help="comma list; K sweep repeats over these seeds")
@@ -131,7 +133,15 @@ def main():
              else [args.seed])
     out = []
 
-    if args.sweep_tau:
+    if args.sweep_grid:
+        print("\n=== full K x tau sweep (each frame reused across tau) ===")
+        for K in (50, 100, 200, 400):
+            for sd in seeds:
+                fr = fit_frame(np.vstack([hc, hw]), K, sd)
+                for tau in (0.1, 0.5, 1.0, 2.0, 10.0):
+                    out.append(run_one(hc, hw, K, tau, sd, frame=fr,
+                                       min_size=args.min_size))
+    elif args.sweep_tau:
         print("\n=== tau sweep (one shared frame; KMeans does not depend on tau) ===")
         fr = fit_frame(np.vstack([hc, hw]), args.k, args.seed)
         for tau in (0.1, 0.5, 1.0, 2.0, 10.0):
