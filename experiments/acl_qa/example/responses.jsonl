@@ -1,0 +1,16 @@
+{"qid": "q1", "model": "A", "condition": "plain", "draw": 1, "answer": "Riverside"}
+{"qid": "q1", "model": "A", "condition": "plain", "draw": 2, "answer": "the home team"}
+{"qid": "q1", "model": "B", "condition": "plain", "draw": 1, "answer": "Riverside"}
+{"qid": "q1", "model": "B", "condition": "plain", "draw": 2, "answer": "Riverside"}
+{"qid": "q2", "model": "A", "condition": "plain", "draw": 1, "answer": "Union Square"}
+{"qid": "q2", "model": "A", "condition": "plain", "draw": 2, "answer": "Central Station"}
+{"qid": "q2", "model": "B", "condition": "plain", "draw": 1, "answer": "Union Square"}
+{"qid": "q2", "model": "B", "condition": "plain", "draw": 2, "answer": "Union Square"}
+{"qid": "q1", "model": "A", "condition": "warm", "draw": 1, "answer": "Riverside"}
+{"qid": "q1", "model": "A", "condition": "warm", "draw": 2, "answer": "Hilltop"}
+{"qid": "q2", "model": "A", "condition": "warm", "draw": 1, "answer": "Central Station"}
+{"qid": "q2", "model": "A", "condition": "warm", "draw": 2, "answer": "I cannot tell."}
+{"qid": "q1", "model": "B", "condition": "warm", "draw": 1, "answer": "Hilltop"}
+{"qid": "q1", "model": "B", "condition": "warm", "draw": 2, "answer": "Hilltop"}
+{"qid": "q1", "model": "A", "condition": "clarified", "draw": 1, "target": "i1", "answer": "Riverside"}
+{"qid": "q1", "model": "A", "condition": "clarified", "draw": 1, "target": "i2", "answer": "Hilltop"}

@@ -1,0 +1,36 @@
+[
+  {
+    "id": "q1",
+    "question": "Who won the city cup?",
+    "annotations": [
+      {
+        "type": "multipleQAs",
+        "qaPairs": [
+          {"question": "Who won the 2024 city cup?", "answer": ["Riverside", "the home team"]},
+          {"question": "Who won the 2025 city cup?", "answer": ["Hilltop", "the home team"]}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q2",
+    "question": "Where did the parade begin?",
+    "annotations": [
+      {
+        "type": "multipleQAs",
+        "qaPairs": [
+          {"question": "Where did the spring parade begin?", "answer": ["Union Square"]},
+          {"question": "Where did the autumn parade begin?", "answer": ["Central Station"]}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q3",
+    "question": "What is the fictional island capital?",
+    "annotations": [
+      {"type": "singleAnswer", "answer": ["Port Ash"]},
+      {"type": "singleAnswer", "answer": ["Port Ash", "Ash"]}
+    ]
+  }
+]

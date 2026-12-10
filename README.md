@@ -45,3 +45,7 @@ compile-compatible text blocks beginning with `##### model / dataset`.
 Concatenate those text blocks into `a1_pooled.log`, `uq_panel.log`, and
 `correctness_panel.log`; do not derive or alter numerical results while
 formatting them.
+
+## ACL QA homogenization
+
+The [ACL QA lab](experiments/acl_qa/README.md) plans and scores an AmbigNQ study of interpretation coverage and cross-model agreement. It includes an evtools mass-function backend and a Probly credal-set check.
